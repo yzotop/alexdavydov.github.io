@@ -123,6 +123,33 @@ function shortResult(c) {
     c.evidence
   );
 }
+function renderMoneyComparison(c) {
+  const rows = c.results.filter((r) => r.base_amount != null);
+  if (!rows.length) return "";
+  const money = (value) => value.toLocaleString("ru-RU", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2,
+  });
+  const exact = (value) => value.toLocaleString("ru-RU", { maximumFractionDigits: 2 });
+  return '<section class="money-comparison" aria-label="Денежная метрика">' +
+    '<h3>Деньги на 1 000 показов баннера</h3>' +
+    '<p>Наш пересчёт по таблице источника. A — форма 2010 года, B — новая белая форма. Все суммы в долларах США.</p>' +
+    rows.map((r) => '<h4>' + esc(r.metric) + '</h4>' +
+      table(["A", "B", "B − A"], [[money(r.baseline), money(r.treatment),
+        (r.absolute > 0 ? "+" : "") + money(r.absolute)]]) +
+      '<p>Относительно A: <strong>' + esc(r.relative_pct.toLocaleString("ru-RU", {
+        maximumFractionDigits: 1, signDisplay: "exceptZero",
+      })) + '%</strong>. ' + (r.cap_usd == null
+        ? "По полному сбору наблюдаемое значение выше у A."
+        : "После ограничения каждой суммы наблюдаемое значение выше у B.") + '</p>'
+    ).join("") +
+    '<p><strong>Смена знака не доказывает, что B лучше.</strong> ' + esc(c.money_note) + '</p>' +
+    '<details class="facts"><summary>Исходные суммы и расчёт</summary>' +
+    rows.map((r) => '<p><strong>' + esc(r.source_column) + '</strong>: A — ' +
+      exact(r.base_amount) + ' / ' + exact(r.base_n) + ' × 1 000 = ' + money(r.baseline) +
+      '; B — ' + exact(r.variant_amount) + ' / ' + exact(r.variant_n) + ' × 1 000 = ' +
+      money(r.treatment) + ' USD на 1 000 показов.</p>').join("") +
+    '<p>amount50: каждое пожертвование свыше $50 учитывается как $50. Пожертвования не исключаются. Разницы рассчитаны до округления; доверительные интервалы не рассчитаны.</p></details></section>';
+}
 function renderCard(c) {
   const fields = [
     ["Задача пользователя", c.task],
@@ -214,7 +241,7 @@ function renderCard(c) {
           "Разница, п.п.",
           "Относительно контроля",
         ],
-        c.results.map((r) => [
+        c.results.filter((r) => r.base_events != null).map((r) => [
           c.variant_count > 2 ? r.metric + " · " + r.comparison : r.metric,
           arm(r.base_events, r.base_n, r.baseline),
           arm(r.variant_events, r.variant_n, r.treatment),
@@ -296,7 +323,7 @@ function renderCard(c) {
     caseSummary(c.company, c.title, shortResult(c), reports, c.id) +
     '<div class="body">' + reports.map((report) => renderAnalysis(report, c.id)).join("") + "<p>" +
     esc(c.design) +
-    "</p><h3>" +
+    "</p>" + renderMoneyComparison(c) + "<h3>" +
     esc(c.evidence) +
     "</h3>" +
     results +
@@ -323,7 +350,7 @@ function renderCard(c) {
 }
 
 async function init() {
-  const response = await fetch(new URL("cases.json?v=a9fc186d4c5d", import.meta.url));
+  const response = await fetch(new URL("cases.json?v=88c0e093e859", import.meta.url));
   if (!response.ok) throw new Error("Не удалось загрузить подборку");
   const cards = await response.json();
   const full = new Map(cards.map((card) => [card.id, card]));
