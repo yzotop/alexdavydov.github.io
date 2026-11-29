@@ -50,6 +50,17 @@ class PublicationChecks(unittest.TestCase):
         html.write_text(html.read_text().replace("Найдёт ошибку и сохранит верный заказ?", "Ручная правка контрольной пары", 1))
         with self.assertRaisesRegex(AssertionError, "Generated pair block drift"):
             check(self.root)
+        html.write_text(html.read_text().replace("Ручная правка контрольной пары", "Найдёт ошибку и сохранит верный заказ?", 1))
+        for name in ("before/raw/case-237-review-answer.json", "after/raw/case-237-review-answer.json", "inputs/case-237-draft.json", "outputs/case-237-final.json"):
+            original = target / "approval-gate" / name
+            saved = original.read_bytes()
+            original.write_bytes(saved + b"\n")
+            with self.assertRaisesRegex(AssertionError, "Changed gate original"):
+                check(self.root)
+            original.write_bytes(saved)
+        html.write_text(html.read_text().replace("Одобрили — не переписываем</h2>", "Ручная правка gate</h2>", 1))
+        with self.assertRaisesRegex(AssertionError, "Generated gate block drift"):
+            check(self.root)
 
     @classmethod
     def setUpClass(cls):
