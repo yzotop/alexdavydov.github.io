@@ -39,6 +39,8 @@
   `/search/` и `/site-map/` — на каталог. Старые адреса статей сохраняются.
 - **Меню:** AI-мастерская · Материалы | Преподаю · Менторство | Обо мне · ∅ Сад.
   Для компаний и результаты менторства — во втором уровне шторки.
+- **Доклады — на `/teaching/`.** `/talks/` ведёт на `/teaching/#mm26`;
+  PDF `/talks/mm26-slides.pdf` сохраняет прежний адрес.
 - **Подпись бренда — Δ davydov.** Имя в представлении — Саша Давыдов.
   AI-first — направление внутри бренда, ∅ — знак Сада.
 
@@ -93,7 +95,7 @@
 | инженерный проект Саша | `.dvy.sr` → `.sr-intro`, `.sr-walk`, `.sr-step` | `/ai-first/workshop/sasha/` |
 | сохранённый разбор | `.dvy.sx` → `.sx-board`, `.sx-before`, `.sx-after`, `.sx-review` | `/ai-first/workshop/sasha/returns-r7/` |
 | преподавание и менторство | `.section-frame` → H1, `.page-lead`, компоненты раздела | `/teaching/`, `/career/` |
-| текстовая | `.section-frame` → H1, `.page-lead`, `.prose`, по месту `.timeline`, `.case-block`, `.cta-strip` | `/talks/`, `/companies/` |
+| текстовая | `.section-frame` → H1, `.page-lead`, `.prose`, по месту `.timeline`, `.case-block`, `.cta-strip` | `/companies/` |
 | интерактивная | своя разметка и свой `<style>`; шапка и подвал из шаблона | симуляторы, карта `question-paths/map`, `/workspace/mechanics/` |
 
 Каркас новой статьи — `.article` из `style.css`. `.ags` и `.qp` —
