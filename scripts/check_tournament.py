@@ -84,6 +84,8 @@ DRAFT_EXPECTED = {
 def check(root=ROOT):
     page = root / "ai-first/workshop/tournament"
     allowed = {"index.html", "season.css", "season.js", "RESULTS.json", "repeat/RESULTS.json", "review-pair/RESULTS.json", *EXPECTED, *REPEAT_EXPECTED, *CONDITION_EXPECTED, *PAIR_EXPECTED, *DRAFT_EXPECTED}
+    from check_tournament_gate import EXPECTED as GATE_EXPECTED, check as check_gate
+    allowed |= {"approval-gate/RESULTS.json", "approval-gate.js", *GATE_EXPECTED}
     actual = {str(p.relative_to(page)) for p in page.rglob("*") if p.is_file()}
     assert actual == allowed, ("Unexpected or missing public files", actual ^ allowed)
     data = json.loads((page / "RESULTS.json").read_text())
@@ -179,6 +181,8 @@ def check(root=ROOT):
     from render_tournament_pair import render as render_pair
     pair_block = re.search(r'<!-- pair:start -->\n?(.*?)<!-- pair:end -->', html, re.S)
     assert pair_block and pair_block[1].strip() == render_pair(root).strip(), "Generated pair block drift"
+    check_gate(root)
+    print("Tournament: 75 model answers plus 6 shared gate inputs and 6 process outputs PASS")
     print("Tournament: 54 model answers + 2 prepared inputs; unchanged correct draft, exact injected delta and pair generator PASS")
     print("Tournament: 40 frozen originals + 10 repeat originals, original conditions and repeat generator PASS")
     print("Tournament: 40 frozen originals, public-only files/data, scores and preliminary caveats PASS")
