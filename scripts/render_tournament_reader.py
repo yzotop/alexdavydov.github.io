@@ -24,7 +24,7 @@ def render(root=ROOT):
 def workshop_entry():
     return '''<section class="wh-landing-section" id="tournament" aria-labelledby="tournament-heading">
 <h2 id="tournament-heading">Турнир AI-команд</h2>
-<a class="wh-landing-item" href="/ai-first/workshop/tournament/"><h3>Когда полезен проверяющий?</h3><p>От неоднозначного условия — к проверке ревью и возврату одобренного исходника. История сохранённых экспериментов: выводы, первые ответы и оригиналы. Сайт не запускает модели.</p><span class="wh-landing-action">Открыть турнир →</span></a>
+<a class="wh-landing-item" href="/ai-first/workshop/tournament/"><h3>Когда полезен проверяющий?</h3><p>Сравниваю способы исполнения и ревью: когда проверяющий помогает, а когда добавляет лишнюю работу. Сохранённые ответы и проверки процесса; сайт не запускает модели.</p><span class="wh-landing-action">Открыть турнир →</span></a>
 </section>'''
 
 
