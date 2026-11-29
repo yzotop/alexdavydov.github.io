@@ -52,7 +52,7 @@ def check(root=ROOT):
     assert not re.search(r'<details[^>]*data-trn-protocol[^>]*\bopen\b',page)
     assert page.index('id="season-takeaway"')<page.index('<!-- repeat:start -->'),'Old takeaway escaped first season'
     final=re.search(r'<section id="conclusions".*?</section>',page,re.S)[0]
-    assert 'ясное условие' in final and '15' not in final
+    assert 'Зафиксируйте, что считается правильным результатом.' in final and '15' not in final
     print('Reader: four compact chapters, two entries, mixed-series bridge, frozen sources and all legacy anchors PASS')
 
 
