@@ -287,3 +287,9 @@ $("edition").textContent=`Пробный сезон · ${season.config.model} ·
 $("season-takeaway").textContent=stockProse(season.takeaway);
 rounds();
 scores();
+
+// Explicit deep links to saved answers bypass the exercise, without changing stored choices.
+document.addEventListener("trn:show-saved-answers", () => {
+  state.mode = "watch";
+  rounds();
+});

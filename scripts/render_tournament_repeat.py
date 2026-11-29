@@ -9,7 +9,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def render(root=ROOT):
+def render_repeat_evidence(root=ROOT):
     page = root / "ai-first/workshop/tournament"
     repeat = page / "repeat"
     data = json.loads((repeat / "RESULTS.json").read_text())
@@ -56,6 +56,11 @@ def render(root=ROOT):
 <p class="trn-ranking-note">Один повтор: влияние формулировки и случайность генерации не разделены. Смысловая оценка организатора не слепая. Этот результат не устанавливает надёжность конфигураций и не доказывает превосходство архитектуры.</p>
 <p><a href="repeat/RESULTS.json">Публичная сводка повтора · JSON</a> · <a href="#scoreboard">Вернуться к первому сезону</a></p></div>
 </section>'''
+
+
+def render(root=ROOT):
+    from tournament_reader_parts import render_repeat_chapter
+    return render_repeat_chapter(root, render_repeat_evidence(root))
 
 
 def main():

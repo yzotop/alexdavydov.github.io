@@ -6,7 +6,7 @@ import argparse,json,re
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def render(root=ROOT):
+def render_gate_evidence(root=ROOT):
     base=root/'ai-first/workshop/tournament/approval-gate'
     data=json.loads((base/'RESULTS.json').read_text())
     def money(n):return f'{n//10:,}'.replace(',', '\u00a0')+' ₽'
@@ -74,6 +74,11 @@ def render(root=ROOT):
 </details>
 <p class="trn-repeat-part"><a href="approval-gate/RESULTS.json">Публичная сводка и происхождение файлов · JSON</a> · <a href="#review-pair">Контрольная пара</a> · <a href="#stocks-repeat">Предыдущий повтор</a> · <a href="#scoreboard">Первый сезон</a></p>
 </section>'''
+
+
+def render(root=ROOT):
+    from tournament_reader_parts import render_gate_chapter
+    return render_gate_chapter(root, render_gate_evidence(root))
 
 
 def main():

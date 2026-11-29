@@ -88,6 +88,8 @@ def check(root=ROOT):
     allowed |= {"approval-gate/RESULTS.json", "approval-gate.js", *GATE_EXPECTED}
     actual = {str(p.relative_to(page)) for p in page.rglob("*") if p.is_file()}
     assert actual == allowed, ("Unexpected or missing public files", actual ^ allowed)
+    for filename, sha in GATE_EXPECTED.items():
+        assert hashlib.sha256((page / filename).read_bytes()).hexdigest() == sha, ("Changed gate original", filename)
     data = json.loads((page / "RESULTS.json").read_text())
     html = (page / "index.html").read_text()
     embedded = re.search(r'<script type="application/json" id="season-data">(.*?)</script>', html, re.S)
@@ -182,6 +184,8 @@ def check(root=ROOT):
     pair_block = re.search(r'<!-- pair:start -->\n?(.*?)<!-- pair:end -->', html, re.S)
     assert pair_block and pair_block[1].strip() == render_pair(root).strip(), "Generated pair block drift"
     check_gate(root)
+    from render_tournament_reader import check as check_reader
+    check_reader(root)
     print("Tournament: 75 model answers plus 6 shared gate inputs and 6 process outputs PASS")
     print("Tournament: 54 model answers + 2 prepared inputs; unchanged correct draft, exact injected delta and pair generator PASS")
     print("Tournament: 40 frozen originals + 10 repeat originals, original conditions and repeat generator PASS")

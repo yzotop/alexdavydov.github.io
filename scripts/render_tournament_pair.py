@@ -9,7 +9,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def render(root=ROOT):
+def render_pair_evidence(root=ROOT):
     page = root / 'ai-first/workshop/tournament'
     source = page / 'review-pair'
     data = json.loads((source / 'RESULTS.json').read_text())
@@ -63,6 +63,11 @@ def render(root=ROOT):
 <p>Общие исходные материалы: <a href="repeat/conditions/after-stocks.txt">полное задание</a>, <a href="repeat/conditions/after-stock-clarification.txt">уточнение</a>, <a href="raw/stocks-T4-final-answer.json">прежняя первая заявка</a>. Оригиналы, суммы в фунтах.</p>
 <p><a href="review-pair/RESULTS.json">Публичная сводка пары · JSON</a> · <a href="#stocks-repeat">Предыдущий повтор</a> · <a href="#scoreboard">Предварительный итог первого сезона</a></p>
 </div></section>'''
+
+
+def render(root=ROOT):
+    from tournament_reader_parts import render_pair_chapter
+    return render_pair_chapter(root, render_pair_evidence(root))
 
 
 def main():
