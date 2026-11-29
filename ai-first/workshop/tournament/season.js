@@ -293,3 +293,14 @@ document.addEventListener("trn:show-saved-answers", () => {
   state.mode = "watch";
   rounds();
 });
+
+// History restores the viewed round/team, never the reader's saved answers.
+document.addEventListener("trn:capture-view", event => { event.detail.view = { ...state }; });
+document.addEventListener("trn:restore-view", event => {
+  const view = event.detail.view;
+  if (!scenarios.some(round => round.id === view.round) || !teams.includes(view.main)
+      || view.other && !teams.includes(view.other) || !Object.hasOwn(stageNames, view.stage)
+      || !["reader", "watch"].includes(view.mode)) return;
+  Object.assign(state, view);
+  rounds();
+});

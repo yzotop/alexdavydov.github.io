@@ -92,6 +92,8 @@ if __name__ == "__main__":
         try:
             for width in (320, 375, 901, 1280, 1440):
                 check_pages(browser, f"http://127.0.0.1:{server.server_port}", width)
+            from test_tournament_history import check_history
+            check_history(browser, f"http://127.0.0.1:{server.server_port}")
         finally:
             browser.close()
             server.shutdown()
