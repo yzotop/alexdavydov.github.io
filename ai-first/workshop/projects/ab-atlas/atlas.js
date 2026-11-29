@@ -350,7 +350,7 @@ function renderCard(c) {
 }
 
 async function init() {
-  const response = await fetch(new URL("cases.json?v=88c0e093e859", import.meta.url));
+  const response = await fetch(new URL("cases.json?v=dd3845caf954", import.meta.url));
   if (!response.ok) throw new Error("Не удалось загрузить подборку");
   const cards = await response.json();
   const full = new Map(cards.map((card) => [card.id, card]));
