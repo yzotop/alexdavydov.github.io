@@ -1,0 +1,103 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Какую форму подписки выбрать? — Саша Давыдов</title><meta name="author" content="Саша Давыдов"><meta name="description" content="Выберите цель кампании и сравните старую и новую формы на 1 000 обращений: регистрации и выручка. Учебный сценарий по семидневной таблице MarketingExperiments."><link rel="canonical" href="https://davydov.my/ai-first/workshop/projects/ab-atlas/subscription/"><meta property="og:type" content="website"><meta property="og:title" content="Какую форму подписки выбрать? — Саша Давыдов"><meta property="og:description" content="Выберите цель кампании и сравните формы подписки по семидневной таблице: регистрации, выручка и ограничения вывода."><meta property="og:url" content="https://davydov.my/ai-first/workshop/projects/ab-atlas/subscription/"><meta property="og:image" content="https://davydov.my/assets/og/articles.png"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=fd9a4d20811b"><link rel="stylesheet" href="/assets/entry-pages.css"><link rel="stylesheet" href="subscription.css?v=32e15afbf7ca"></head><body><!-- header:start -->
+<nav class="nav" aria-label="Основное меню">
+  <a href="/" class="logo">
+    <div class="logo-mark"><span>Δ</span></div>
+    <span class="logo-wordmark">davydov</span>
+  </a>
+  <div class="nav-links">
+    <span class="nav-group">
+      <a href="/ai-first/workshop/">AI-мастерская</a>
+      <a href="/materials/">Материалы</a>
+    </span>
+    <span class="nav-group">
+      <a href="/teaching/">Преподаю</a>
+      <a href="/career/">Менторство</a>
+    </span>
+    <span class="nav-group">
+      <a href="/about/">Обо мне</a>
+      <a href="https://null.davydov.my/" rel="noopener">∅ Сад</a>
+    </span>
+  </div>
+  <button type="button" class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</nav>
+<div class="nav-drawer-backdrop" id="nav-drawer-backdrop"></div>
+<nav class="nav-drawer" id="nav-drawer" aria-label="Мобильное меню">
+  <div class="nav-drawer-section nav-drawer-section--primary">
+    <div class="nav-drawer-group">
+      <a href="/ai-first/workshop/">AI-мастерская</a>
+      <a href="/materials/">Материалы</a>
+    </div>
+    <div class="nav-drawer-group">
+      <a href="/teaching/">Преподаю</a>
+      <a href="/career/">Менторство</a>
+    </div>
+    <div class="nav-drawer-group">
+      <a href="/about/">Обо мне</a>
+      <a href="https://null.davydov.my/" rel="noopener">∅ Сад</a>
+    </div>
+  </div>
+  <hr class="nav-drawer-divider" aria-hidden="true"/>
+  <div class="nav-drawer-section nav-drawer-section--secondary">
+    <a href="/companies/">Для компаний</a>
+    <a href="/career/results/">Результаты менторства</a>
+  </div>
+</nav>
+<!-- header:end --><main class="section-frame subscription-practice"><p class="sp-atlas-back"><a href="../#LA-me-paid-content-site-shorter-registration">← К эксперименту в Атласе</a></p>
+  <section class="sp-hero" aria-labelledby="title">
+    <h1 id="title">Какую форму подписки выбрать?</h1>
+    <p class="sp-lede">Подписное медиа семь дней сравнивало старую форму A и новую B. Какой результат для следующей кампании важнее?</p>
+  </section>
+  <section class="sp-exercise" aria-label="Выбор главного показателя">
+    <fieldset>
+      <legend>Выберите главную метрику</legend>
+      <div class="sp-choices">
+        <label class="sp-choice"><input name="metric" type="radio" value="free" autocomplete="off"> Бесплатные регистрации</label>
+        <label class="sp-choice"><input name="metric" type="radio" value="paid" autocomplete="off"> Платные регистрации</label>
+        <label class="sp-choice"><input name="metric" type="radio" value="revenue" autocomplete="off"> Выручка</label>
+      </div>
+    </fieldset>
+    <button class="sp-reset-choice" type="button" id="reset-choice">Сбросить выбор</button><p id="prompt">Сравним варианты на 1 000 обращений к форме.</p>
+    <noscript><p>Для переключения метрик включите JavaScript. Исходные числа доступны ниже.</p></noscript>
+    <p id="announcement" class="sp-visually-hidden" role="status"></p>
+    <div id="result" class="sp-result" hidden>
+      <p class="sp-kicker" id="metric-label"></p>
+      <h2 id="decision"></h2>
+      <p class="sp-reason" id="reason"></p>
+      <dl class="sp-metric-pair" aria-label="Значения метрики для форм A и B">
+        <div class="sp-metric-row" id="row-a"><dt>A</dt><dd class="sp-track" aria-hidden="true"><div class="sp-bar"></div></dd><dd class="sp-value"></dd></div>
+        <div class="sp-metric-row" id="row-b"><dt>B</dt><dd class="sp-track" aria-hidden="true"><div class="sp-bar"></div></dd><dd class="sp-value"></dd></div>
+      </dl>
+      <p id="tradeoff" class="sp-tradeoff"></p>
+      <table class="sp-other-metrics"><caption>Остальные показатели на 1 000 обращений</caption><thead><tr><th scope="col">Показатель</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody id="other-metrics"></tbody></table>
+      <p class="sp-note">Выбор по цели кампании — учебный сценарий на наблюдениях семидневной таблицы. Разницы рассчитаны до округления значений A и B.</p>
+    </div>
+  </section>
+  <section class="sp-limits" aria-labelledby="limits-title">
+    <h2 id="limits-title">Как читать результат</h2>
+    <p>Делим каждый итог на число обращений к своей версии и умножаем на 1 000. Обращение — посещение страницы формы, количество уникальных людей неизвестно. Выбор относится к заданной цели и этому семидневному срезу. Из этих агрегатов нельзя установить причинный эффект формы или её долгосрочное преимущество.</p>
+    <details><summary>Исходные числа</summary>
+      <table><thead><tr><th scope="col">За семь дней</th><th scope="col">Форма A</th><th scope="col">Форма B</th></tr></thead><tbody>
+        <tr><th scope="row">Обращения к форме</th><td>3 388</td><td>3 631</td></tr>
+        <tr><th scope="row">Бесплатные регистрации</th><td>1 670</td><td>2 084</td></tr>
+        <tr><th scope="row">Платные регистрации</th><td>33</td><td>26</td></tr>
+        <tr><th scope="row">Выручка, USD</th><td>1 263,50</td><td>1 187,00</td></tr>
+      </tbody></table>
+      <p class="sp-note">Разницы рассчитаны до округления значений A и B.</p>
+    </details>
+    <p class="sp-source">Исторические данные — MarketingExperiments, таблица Seven-Day A/B Split Test за конец февраля 2004 года. Выбор цели следующей кампании — учебный сценарий Атласа. <a href="https://marketingexperiments.com/value-proposition/ideal-subscription-path-tested">Оригинальная публикация</a>.</p>
+  </section>
+</main><!-- footer:start -->
+<footer class="footer">
+  <nav class="footer-links" aria-label="Подвал">
+    <!-- footer:contacts:start -->
+    <a href="https://t.me/Datalake">Telegram</a>
+    <a href="https://www.linkedin.com/in/alexanderdavydow/">LinkedIn</a>
+    <!-- footer:contacts:end -->
+    <a href="/companies/">Для компаний</a>
+  </nav>
+  <span class="footer-center">DAVYDOV.MY — SINCE 2020</span>
+  <span class="footer-right">© 2026</span>
+</footer>
+<script data-goatcounter="https://davydov.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<!-- footer:end --><script src="subscription.js?v=e8112d48137a" defer></script><script src="/main.js" defer></script></body></html>
