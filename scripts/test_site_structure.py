@@ -61,6 +61,10 @@ class PublicationChecks(unittest.TestCase):
         html.write_text(html.read_text().replace("Одобрили — не переписываем</h2>", "Ручная правка gate</h2>", 1))
         with self.assertRaisesRegex(AssertionError, "Generated gate block drift"):
             check(self.root)
+        html.write_text(html.read_text().replace("Ручная правка gate</h2>", "Одобрили — не переписываем</h2>", 1))
+        html.write_text(html.read_text().replace("Когда проверяющий помогает, а когда добавляет лишнюю работу?", "Ручная правка читательского входа", 1))
+        with self.assertRaisesRegex(AssertionError, "Generated reader route drift"):
+            check(self.root)
 
     @classmethod
     def setUpClass(cls):
