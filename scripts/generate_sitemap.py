@@ -32,7 +32,6 @@ EXTRA_PATHS = (
     "/ai-first/workshop/projects/ab-atlas/practice/",
     "/ai-first/workshop/projects/ab-atlas/goal-clarification/",
     "/ai-first/workshop/projects/ab-atlas/independent-checks/",
-    "/talks/",
     "/teaching/",
 )
 
@@ -42,6 +41,8 @@ def repo_root() -> str:
 
 
 def normalize_loc(path: str) -> str:
+    from urllib.parse import urlsplit
+    path = urlsplit(path).path
     if not path.startswith("/"):
         path = "/" + path
     if path.endswith(".html") or path.endswith(".htm"):

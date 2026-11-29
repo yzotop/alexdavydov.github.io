@@ -13,6 +13,11 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class PublicationChecks(unittest.TestCase):
+    def test_sitemap_sections_use_the_canonical_page(self):
+        from generate_sitemap import normalize_loc
+        for path in ("/teaching/", "/teaching/#mm26", "/teaching/?utm_campaign=mm26#mm26"):
+            self.assertEqual(normalize_loc(path), "https://davydov.my/teaching/")
+
     def test_tournament_preserves_originals_and_public_only_projection(self):
         from check_tournament import check
         check()
