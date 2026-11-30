@@ -37,14 +37,15 @@ const show = key => {
   const lead = scores.B > scores.A ? "B" : "A";
   const other = lead === "A" ? "B" : "A";
   document.getElementById("metric-label").textContent = metric.label;
-  const decision = "По этой метрике выбираем " + lead;
+  const decision = "По этой метрике лидирует " + lead;
   const reason = "У формы " + lead + " на " + valueText(key, scores[lead] - scores[other]) + " " + metric.advantage + ".";
   document.getElementById("decision").textContent = decision;
-  document.getElementById("reason").textContent = reason;
+  document.getElementById("effect-value").textContent = "+" + valueText(key, scores[lead] - scores[other]);
+  document.getElementById("effect-unit").textContent = metric.advantage;
   document.getElementById("announcement").textContent = decision + ". " + reason;
   document.getElementById("tradeoff").textContent = metric.tradeoff;
   const labels = {free:"Бесплатные регистрации",paid:"Платные регистрации",revenue:"Выручка, USD"};
-  document.getElementById("other-metrics").replaceChildren(...Object.keys(metrics).filter(k=>k!==key).map(k=>{
+  document.getElementById("other-metrics").replaceChildren(...Object.keys(metrics).map(k=>{
     const tr=document.createElement("tr"),th=document.createElement("th");th.scope="row";th.textContent=labels[k];tr.append(th);
     for(const arm of ["A","B"]){const td=document.createElement("td");td.textContent=valueText(k,forms[arm][k]/forms[arm].hits*1000);tr.append(td);}return tr;
   }));

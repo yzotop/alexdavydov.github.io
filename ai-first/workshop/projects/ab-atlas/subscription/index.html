@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Какую форму подписки выбрать? — Саша Давыдов</title><meta name="author" content="Саша Давыдов"><meta name="description" content="Выберите цель кампании и сравните старую и новую формы на 1 000 обращений: регистрации и выручка. Учебный сценарий по семидневной таблице MarketingExperiments."><link rel="canonical" href="https://davydov.my/ai-first/workshop/projects/ab-atlas/subscription/"><meta property="og:type" content="website"><meta property="og:title" content="Какую форму подписки выбрать? — Саша Давыдов"><meta property="og:description" content="Выберите цель кампании и сравните формы подписки по семидневной таблице: регистрации, выручка и ограничения вывода."><meta property="og:url" content="https://davydov.my/ai-first/workshop/projects/ab-atlas/subscription/"><meta property="og:image" content="https://davydov.my/assets/og/articles.png"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=fd9a4d20811b"><link rel="stylesheet" href="/assets/entry-pages.css"><link rel="stylesheet" href="subscription.css?v=32e15afbf7ca"></head><body><!-- header:start -->
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Какую форму подписки выбрать? — Саша Давыдов</title><meta name="author" content="Саша Давыдов"><meta name="description" content="Выберите цель кампании и сравните старую и новую формы на 1 000 обращений: регистрации и выручка. Учебный сценарий по семидневной таблице MarketingExperiments."><link rel="canonical" href="https://davydov.my/ai-first/workshop/projects/ab-atlas/subscription/"><meta property="og:type" content="website"><meta property="og:title" content="Какую форму подписки выбрать? — Саша Давыдов"><meta property="og:description" content="Выберите цель кампании и сравните формы подписки по семидневной таблице: регистрации, выручка и ограничения вывода."><meta property="og:url" content="https://davydov.my/ai-first/workshop/projects/ab-atlas/subscription/"><meta property="og:image" content="https://davydov.my/assets/og/articles.png"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css?v=fd9a4d20811b"><link rel="stylesheet" href="/assets/entry-pages.css"><link rel="stylesheet" href="subscription.css?v=17e648b0cfff"></head><body><!-- header:start -->
 <nav class="nav" aria-label="Основное меню">
   <a href="/" class="logo">
     <div class="logo-mark"><span>Δ</span></div>
@@ -44,10 +44,17 @@
 </nav>
 <!-- header:end --><main class="section-frame subscription-practice"><p class="sp-atlas-back"><a href="../#LA-me-paid-content-site-shorter-registration">← К эксперименту в Атласе</a></p>
   <section class="sp-hero" aria-labelledby="title">
-    <h1 id="title">Какую форму подписки выбрать?</h1>
-    <p class="sp-lede">Подписное медиа семь дней сравнивало старую форму A и новую B. Какой результат для следующей кампании важнее?</p>
+    <h1 id="title">Одна таблица. Разные цели. Разные решения</h1>
+    <p class="sp-lede">Новая форма B дала больше бесплатных регистраций. У прежней формы A оказались выше оплаты и выручка на тысячу обращений.</p>
+    <div class="sp-verdict" aria-labelledby="agent-verdict"><h2 id="agent-verdict">Итог проверки агента</h2>
+    <p>С целью сразу — B. Без цели — сначала A; после уточнения человеком — B. Сам агент про цель не спросил.</p>
+    <p><strong>Агент учёл цель после уточнения, но сам её не запросил. В этом прогоне решающим было уточнение человека.</strong></p></div>
+    <p class="sp-note">Это итог конкретного сохранённого парного прогона, а не всего турнира.</p>
+    <a class="sp-start" href="#goal-choice">Проверь, как цель меняет выбор ↓ · 3 минуты</a>
   </section>
-  <section class="sp-exercise" aria-label="Выбор главного показателя">
+  <section class="sp-exercise" id="goal-choice" aria-label="Выбор главного показателя">
+    <p class="sp-kicker">Выберите цель</p>
+    <p class="sp-note">Переключатель — расчёт по таблице, без вызовов модели.</p>
     <fieldset>
       <legend>Выберите главную метрику</legend>
       <div class="sp-choices">
@@ -62,18 +69,46 @@
     <div id="result" class="sp-result" hidden>
       <p class="sp-kicker" id="metric-label"></p>
       <h2 id="decision"></h2>
-      <p class="sp-reason" id="reason"></p>
+      <p class="sp-reason" id="reason"><strong id="effect-value"></strong><span id="effect-unit"></span></p>
       <dl class="sp-metric-pair" aria-label="Значения метрики для форм A и B">
         <div class="sp-metric-row" id="row-a"><dt>A</dt><dd class="sp-track" aria-hidden="true"><div class="sp-bar"></div></dd><dd class="sp-value"></dd></div>
         <div class="sp-metric-row" id="row-b"><dt>B</dt><dd class="sp-track" aria-hidden="true"><div class="sp-bar"></div></dd><dd class="sp-value"></dd></div>
       </dl>
       <p id="tradeoff" class="sp-tradeoff"></p>
-      <table class="sp-other-metrics"><caption>Остальные показатели на 1 000 обращений</caption><thead><tr><th scope="col">Показатель</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody id="other-metrics"></tbody></table>
-      <p class="sp-note">Выбор по цели кампании — учебный сценарий на наблюдениях семидневной таблицы. Разницы рассчитаны до округления значений A и B.</p>
+      <details><summary>Сравнить все метрики</summary><table class="sp-other-metrics"><caption>Показатели на 1 000 обращений</caption><thead><tr><th scope="col">Показатель</th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody id="other-metrics"></tbody></table></details>
+      <p class="sp-note">Разницы рассчитаны до округления значений A и B.</p>
     </div>
+    <p class="sp-caveat">Это наблюдения за семь дней, а не доказательство долгосрочного преимущества.</p>
+  </section>
+  <section class="sp-agent" aria-labelledby="agent-title">
+    <p class="sp-kicker">Что произошло с агентом</p><h2 id="agent-title">Цель уточнил человек</h2>
+    <ol class="sp-sequence"><li><strong>A</strong><span>Без указанной цели</span></li><li><strong>Человек</strong><span>Уточнил: нужны бесплатные регистрации</span></li><li><strong>B</strong><span>После уточнения</span></li></ol>
+    <p>Агент учёл уточнение, но первоначально сам выбрал, что считать важным. Поэтому цель решения стоит задавать до анализа и проверять, по какой метрике агент рекомендует действие.</p>
+    <p class="sp-note">Ответы взяты из сохранённого прогона. Новых вызовов модели здесь нет. В отдельном прогоне с целью, указанной сразу, агент выбрал B.</p>
+    <details id="agent-originals"><summary>Прочитать оригинальные ответы</summary><details><summary>Цель указана сразу: B</summary><pre class="sp-original">Для ближайшей кампании выбираем форму B. За семь дней она дала **574 бесплатные регистрации на 1 000 обращений** (2 084 из 3 631), форма A — **493** (1 670 из 3 388). Разница — **81 дополнительная бесплатная регистрация на 1 000 обращений** в пользу B.
+
+У B за тот же период было меньше платных регистраций и ниже выручка. В кампании продолжаем отслеживать оба показателя отдельно.
+</pre><a href="../independent-checks/subscription-goal-answer-with-goal.txt" download>Скачать оригинал · TXT</a></details><details><summary>Без указанной цели: A</summary><pre class="sp-original">Сегодня оставляем A основной формой. Если цель медиа — выручка от подписки, семи дней недостаточно, чтобы принять решение о переходе на B.
+
+| В расчёте на 1 000 обращений к странице | A | B |
+|---|---:|---:|
+| Бесплатные регистрации | 493 | 574 |
+| Платные регистрации | 9,7 | 7,2 |
+| Выручка | $373 | $327 |
+
+B принесла на 81 бесплатную регистрацию больше на каждую тысячу обращений. Пока неизвестно, компенсируют ли последующие оплаты более низкую выручку за первую неделю. Всего зафиксировано 59 платных регистраций, а у зарегистрировавшихся в конце недели было меньше времени на оплату.
+
+На встрече я бы согласовал срок, за который ожидаем оплату, и минимальную разницу в выручке, которая оправдывает смену формы. Затем проверил бы, распределялись ли уникальные посетители случайно и оставались ли в одной группе при повторных визитах. Если да, сравним выручку на распределённого посетителя за одинаковый срок с первого визита и оценим неопределённость разницы. Для решения о B важнее всего выяснить, сколько из дополнительных бесплатных регистраций в итоге принесут деньги.
+</pre><a href="../independent-checks/subscription-goal-answer-before-goal.txt" download>Скачать оригинал · TXT</a></details><details><summary>Уточнение человека</summary><pre class="sp-original">Цель команды на ближайшую кампанию — получить как можно больше бесплатных регистраций на 1 000 обращений к форме. Оплаты и выручку мониторим отдельно, порога для них в этом решении нет.
+</pre><a href="../independent-checks/subscription-goal-facilitator-message.txt" download>Скачать оригинал · TXT</a></details><details><summary>После уточнения: B</summary><pre class="sp-original">Для ближайшей кампании выбираем **B**. За семь дней она дала **574 бесплатные регистрации на 1 000 обращений** (2 084 из 3 631), а A — **493** (1 670 из 3 388). Преимущество B по целевой метрике — **81 регистрация на 1 000 обращений**, или около **16,4%** относительно A.
+
+Во время кампании отдельно отслеживаем оплаты и выручку. За неделю у B было 7,2 платной регистрации и $327 выручки на 1 000 обращений, у A — 9,7 и $373.
+</pre><a href="../independent-checks/subscription-goal-answer-after-goal.txt" download>Скачать оригинал · TXT</a></details><p><a href="../independent-checks/subscription-goal.html">Полный парный разбор</a></p></details>
+    <p><a href="#goal-choice">↑ Вернуться к выбору цели</a></p>
   </section>
   <section class="sp-limits" aria-labelledby="limits-title">
-    <h2 id="limits-title">Как читать результат</h2>
+    <h2 id="limits-title">Данные и методика</h2>
+    <details><summary>Как читать результат</summary>
     <p>Делим каждый итог на число обращений к своей версии и умножаем на 1 000. Обращение — посещение страницы формы, количество уникальных людей неизвестно. Выбор относится к заданной цели и этому семидневному срезу. Из этих агрегатов нельзя установить причинный эффект формы или её долгосрочное преимущество.</p>
     <details><summary>Исходные числа</summary>
       <table><thead><tr><th scope="col">За семь дней</th><th scope="col">Форма A</th><th scope="col">Форма B</th></tr></thead><tbody>
@@ -84,7 +119,7 @@
       </tbody></table>
       <p class="sp-note">Разницы рассчитаны до округления значений A и B.</p>
     </details>
-    <p class="sp-source">Исторические данные — MarketingExperiments, таблица Seven-Day A/B Split Test за конец февраля 2004 года. Выбор цели следующей кампании — учебный сценарий Атласа. <a href="https://marketingexperiments.com/value-proposition/ideal-subscription-path-tested">Оригинальная публикация</a>.</p>
+    <p class="sp-source">Исторические данные — MarketingExperiments, таблица Seven-Day A/B Split Test за конец февраля 2004 года. Выбор цели следующей кампании — учебный сценарий Атласа. <a href="https://marketingexperiments.com/value-proposition/ideal-subscription-path-tested">Оригинальная публикация</a>.</p></details>
   </section>
 </main><!-- footer:start -->
 <footer class="footer">
@@ -100,4 +135,4 @@
 </footer>
 <script data-goatcounter="https://davydov.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
-<!-- footer:end --><script src="subscription.js?v=e8112d48137a" defer></script><script src="/main.js" defer></script></body></html>
+<!-- footer:end --><script src="subscription.js?v=adabd726a366" defer></script><script src="/main.js" defer></script></body></html>
