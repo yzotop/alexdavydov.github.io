@@ -48,7 +48,12 @@ def check(root=ROOT):
     assert len(re.findall(r'<section[^>]+class="trn-reader-chapter"',page))==4
     hero=re.search(r'<section class="trn-reader-hero".*?</section>',page,re.S)[0]
     assert hero.count('class="trn-button')==2 and 'id="edition"' not in hero and 'id="roster"' not in hero
-    assert 'Посмотреть выводы' in hero and 'Попробовать самому' in hero and 'не запускает модели' in hero
+    assert 'Как мы это проверили' in hero and 'Попробовать самому' in hero and 'не запускает модели' in hero
+    summary=re.search(r'<div class="trn-summary".*?</div>',hero,re.S)[0]
+    assert hero.index('id="summary-results"') < hero.index('class="trn-actions"')
+    assert 'Что показал турнир' in summary and summary.count('<tr>')==5
+    assert all(text in summary for text in ['0/3 → 3/3','12 → 9','не рейтинг моделей','3 специально внесённые ошибки'])
+    assert 'href="#chapters">Как мы это проверили' in hero
     assert not re.search(r'<details[^>]*data-trn-protocol[^>]*\bopen\b',page)
     assert page.index('id="season-takeaway"')<page.index('<!-- repeat:start -->'),'Old takeaway escaped first season'
     final=re.search(r'<section id="conclusions".*?</section>',page,re.S)[0]
