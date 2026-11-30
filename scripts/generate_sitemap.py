@@ -25,6 +25,8 @@ EXTRA_PATHS = (
     "/ai-first/workshop/book/",
     "/ai-first/workshop/inventory/",
     "/ai-first/workshop/tournament/",
+    "/ai-first/workshop/tournament/number-and-decision/",
+    "/ai-first/workshop/tournament/review-made-it-longer/",
     "/ai-first/workshop/projects/cookie-cats/",
     "/ai-first/workshop/projects/upworthy/",
     "/ai-first/workshop/projects/ab-atlas/",

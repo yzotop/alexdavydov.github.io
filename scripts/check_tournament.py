@@ -86,6 +86,9 @@ def check(root=ROOT):
     allowed = {"index.html", "season.css", "season.js", "RESULTS.json", "repeat/RESULTS.json", "review-pair/RESULTS.json", *EXPECTED, *REPEAT_EXPECTED, *CONDITION_EXPECTED, *PAIR_EXPECTED, *DRAFT_EXPECTED}
     from check_tournament_gate import EXPECTED as GATE_EXPECTED, check as check_gate
     allowed |= {"approval-gate/RESULTS.json", "approval-gate.js", *GATE_EXPECTED}
+    from check_tournament_cases import PUBLIC_FILES, check as check_cases
+    allowed |= PUBLIC_FILES
+    check_cases(root)
     actual = {str(p.relative_to(page)) for p in page.rglob("*") if p.is_file()}
     assert actual == allowed, ("Unexpected or missing public files", actual ^ allowed)
     for filename, sha in GATE_EXPECTED.items():
