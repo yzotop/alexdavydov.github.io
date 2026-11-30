@@ -66,3 +66,14 @@ for (const choice of choices) {
 }
 
 document.getElementById("reset-choice").addEventListener("click",()=>{for(const choice of choices)choice.checked=false;document.getElementById("result").hidden=true;document.getElementById("prompt").hidden=false;document.getElementById("announcement").textContent="Выберите главную метрику";choices[0].focus();});
+
+// Native hash navigation must reveal the saved replies without selecting a goal.
+function revealOriginals() {
+  if (location.hash === "#agent-originals") {
+    const replies = document.getElementById("agent-originals");
+    replies.open = true;
+    requestAnimationFrame(() => replies.scrollIntoView({block: "start"}));
+  }
+}
+window.addEventListener("hashchange", revealOriginals);
+revealOriginals();
