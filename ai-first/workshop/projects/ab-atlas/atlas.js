@@ -80,7 +80,7 @@ function renderAnalysis(report, caseId) {
     ${(report.details ?? []).map((detail, index) => `<details class="analysis-reply"${report.kind === "paired_goal" && index === 0 ? ` id="${esc(caseId)}-paired-goal-answers"` : ""}><summary>${esc(detail.label)}</summary>${renderReply(detail.text)}<a href="${esc(detail.href)}">Исходная реплика · TXT</a></details>`).join("")}
     <a href="${esc(report.href)}">${esc(report.link_label ?? series.link)}</a></section>`;
 }
-function caseSummary(company, title, note, reports, caseId) {
+function caseSummary(company, title, note, reports, caseId, practiceUrl) {
   const pairedGoal = reports.find((report) => report.kind === "paired_goal");
   const status = reports.length
     ? reports.map((r) => analysisSeries[r.kind].label).join(" · ")
@@ -91,6 +91,8 @@ function caseSummary(company, title, note, reports, caseId) {
     '</span><span class="case-name">' +
     esc(title) +
     '</span>' +
+    (caseId === "LA-me-paid-content-site-shorter-registration" && practiceUrl
+      ? `<a class="practice-entry" href="${esc(practiceUrl)}">Прими решение сам</a>` : "") +
     (pairedGoal
       ? `<a class="answer-jump" href="#${esc(caseId)}-paired-goal-answers">${esc(pairedGoal.jump_label ?? "Почему агент сменил A на B")}</a>`
       : "") +
@@ -320,7 +322,7 @@ function renderCard(c) {
     '<details id="' +
     esc(c.id) +
     '">' +
-    caseSummary(c.company, c.title, shortResult(c), reports, c.id) +
+    caseSummary(c.company, c.title, shortResult(c), reports, c.id, c.practice_url) +
     '<div class="body">' + reports.map((report) => renderAnalysis(report, c.id)).join("") + "<p>" +
     esc(c.design) +
     "</p>" + renderMoneyComparison(c) + "<h3>" +
@@ -331,7 +333,7 @@ function renderCard(c) {
     esc(c.note) +
     "</p>" +
     '<p><a href="decision/?case=' + encodeURIComponent(c.id) + '#memo">Подготовить решение по этому опыту</a></p>' +
-    (c.practice_url ? '<p><a href="' + esc(c.practice_url) + '">Прими решение сам</a></p>' : "") +
+    (c.practice_url && c.id !== "LA-me-paid-content-site-shorter-registration" ? '<p><a href="' + esc(c.practice_url) + '">Прими решение сам</a></p>' : "") +
     facts +
     '<p><a href="' +
     esc(c.source) +
