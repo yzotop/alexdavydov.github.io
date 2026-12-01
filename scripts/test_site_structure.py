@@ -67,7 +67,10 @@ class PublicationChecks(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "Generated gate block drift"):
             check(self.root)
         html.write_text(html.read_text().replace("Ручная правка gate</h2>", "Одобрили — не переписываем</h2>", 1))
-        html.write_text(html.read_text().replace('<p class="trn-reader-lead">Когда проверяющий помогает, а когда добавляет лишнюю работу?</p>', '<p class="trn-reader-lead">Ручная правка читательского входа</p>', 1))
+        saved = html.read_text()
+        changed = saved.replace('Открыть этап 2 →', 'Ручная правка читательского входа', 1)
+        self.assertNotEqual(saved, changed, "Negative test must change the current reader entry")
+        html.write_text(changed)
         with self.assertRaisesRegex(AssertionError, "Generated reader route drift"):
             check(self.root)
 

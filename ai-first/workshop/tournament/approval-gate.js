@@ -59,10 +59,14 @@
       save();
     });
   }
+  function chapterNavHeight() {
+    const stage = document.getElementById("stage-one-details");
+    return stage && !stage.open ? 0 : toc.getBoundingClientRect().height;
+  }
   function measure() {
     const header = document.querySelector(".nav");
     root.style.setProperty("--trn-nav-height", `${header?.getBoundingClientRect().height || 76}px`);
-    root.style.setProperty("--trn-toc-height", `${toc.getBoundingClientRect().height}px`);
+    root.style.setProperty("--trn-toc-height", `${chapterNavHeight()}px`);
   }
   function targetFor(hash) {
     try { return document.getElementById(decodeURIComponent(hash.replace(/^#/, ""))); }
@@ -85,6 +89,11 @@
     }
     let target = targetFor(hash);
     if (!target) { restoring = false; save(); return; }
+    // Stage two is a separate reading route; retain inner disclosures for Back.
+    if (target.id === "stage-2" || target.id === "follow-up-cases") {
+      const stageOne = document.getElementById("stage-one-details");
+      if (stageOne) stageOne.open = false;
+    }
     reveal(target);
     if (target.closest("#round-results")?.hidden) {
       document.dispatchEvent(new Event("trn:show-saved-answers"));
@@ -97,7 +106,7 @@
       if (current !== ticket) return;
       measure();
       const header = document.querySelector(".nav")?.getBoundingClientRect().height || 76;
-      const inset = header + toc.getBoundingClientRect().height + 16;
+      const inset = header + chapterNavHeight() + 16;
       window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - inset), behavior: "instant" });
       restoring = false;
       save();
