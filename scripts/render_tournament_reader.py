@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,re
 ROOT=Path(__file__).resolve().parents[1]
-DESCRIPTION='Когда проверяющий помогает, а когда добавляет лишнюю работу? От ясного условия — к проверке ревью и возврату одобренного исходника. Сохранённые эксперименты AI-мастерской.'
+DESCRIPTION='Два этапа турнира: как организовать работу агентов и как проверять аналитические решения. Результаты и сохранённые ответы, без запуска моделей на сайте.'
 
 
 def set_description(text):
@@ -47,13 +47,14 @@ def check(root=ROOT):
     assert set(json.loads((root/'_partials/tournament-legacy-ids.json').read_text()))<=set(ids),'Lost legacy anchor'
     assert len(re.findall(r'<section[^>]+class="trn-reader-chapter"',page))==4
     hero=re.search(r'<section class="trn-reader-hero".*?</section>',page,re.S)[0]
-    assert hero.count('class="trn-button')==2 and 'id="edition"' not in hero and 'id="roster"' not in hero
-    assert 'Как мы это проверили' in hero and 'Попробовать самому' in hero and 'не запускает модели' in hero
-    summary=re.search(r'<div class="trn-summary".*?</div>',hero,re.S)[0]
-    assert hero.index('id="summary-results"') < hero.index('class="trn-actions"')
-    assert 'Что показал турнир' in summary and summary.count('<tr>')==5
+    assert 'id="edition"' not in hero and 'id="roster"' not in hero
+    assert hero.count('class="trn-stage-entry"')==2
+    assert 'href="#stage-1"' in hero and 'href="#stage-2"' in hero
+    assert 'Как организовать работу агентов' in hero and 'Как проверять аналитические решения' in hero
+    summary=re.search(r'<div class="trn-summary".*?</div>',page,re.S)[0]
+    assert 'Что показал первый этап' in summary and summary.count('<tr>')==5
     assert all(text in summary for text in ['0/3 → 3/3','12 → 9','не рейтинг моделей','3 специально внесённые ошибки'])
-    assert 'href="#chapters">Как мы это проверили' in hero
+    assert 'href="#chapters">Как мы это проверили' in page and 'id="play" href="#rounds"' in page
     assert not re.search(r'<details[^>]*data-trn-protocol[^>]*\bopen\b',page)
     assert page.index('id="season-takeaway"')<page.index('<!-- repeat:start -->'),'Old takeaway escaped first season'
     final=re.search(r'<section id="conclusions".*?</section>',page,re.S)[0]
