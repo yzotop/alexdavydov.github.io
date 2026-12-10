@@ -67,7 +67,7 @@ def projects_block() -> str:
                      f'          <p>{html.escape(project["text"])}</p>\n'
                      '          <span class="dv-read">Открыть проект <span aria-hidden="true">↗</span></span>\n'
                      '        </a>')
-    return ('      <div class="dv-section-heading"><h2 id="practice-title">Проекты</h2></div>\n'
+    return ('      <div class="dv-section-heading"><h2 id="practice-title">Другие проекты</h2></div>\n'
             '      <div class="dv-work-grid">\n' + "\n".join(cards) + '\n      </div>')
 
 
