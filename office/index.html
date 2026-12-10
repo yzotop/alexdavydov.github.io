@@ -4,13 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="author" content="Саша Давыдов">
-  <meta name="description" content="Учебный выпуск на синтетических данных за 23–29 ноября 2026 года и его проверка.">
-  <title>Поздняя корректировка выпуска · Аналитический офис — Саша Давыдов</title>
+  <meta name="description" content="Статический срез текущего выпуска и серий наблюдения на 10 декабря 2026 года.">
+  <title>Аналитический офис — Саша Давыдов</title>
   <link rel="canonical" href="https://davydov.my/office/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=24be32c9b3bd">
-  <link rel="stylesheet" href="/office/release.css">
-  <link rel="stylesheet" href="/assets/office-preview.css">
+  <link rel="stylesheet" href="/office/overview.css">
   <script src="/main.js" defer></script>
 </head>
 <body>
@@ -58,50 +57,42 @@
   </div>
 </nav>
 <!-- header:end -->
-<main class="dvy late-release office-release">
+<main class="dvy office-overview">
   <div class="section-frame">
-    <header class="late-release__intro">
-      <h1>Поздняя корректировка выпуска</h1>
-      <p class="late-release__scope" id="training-scope"><strong>Учебный прогон</strong> · синтетические данные · <span>23–29 ноября 2026</span></p>
-      <p class="late-release__lead">Аналитический офис вернул вывод на пересмотр после уточнения данных.</p>
-      <nav class="office-release__actions" aria-label="Выпуск и доказательство">
-        <a class="btn btn-primary office-preview__primary" href="#release-comparison">Смотреть разбор</a>
-        <a class="btn btn-ghost office-preview__secondary" id="receipt-link" href="/office/receipt/">Квитанция</a>
-      </nav>
-    </header>
-
-    <article class="late-release__card" aria-labelledby="week-average">
-      <section tabindex="-1" id="release-comparison" aria-labelledby="week-average">
-        <h2 class="late-release__metric" id="week-average">Средний чек одной недели <span>· у. е.</span></h2>
-        <dl class="late-release__versions">
-          <div>
-            <dt><b>V1</b> <span>На закрытие</span></dt>
-            <dd><span class="late-release__number">342,28</span><span class="late-release__orders">3 019 заказов</span></dd>
-          </div>
-          <div class="late-release__revision">
-            <dt><b>V2</b> <span>После поздней отсечки</span></dt>
-            <dd><span class="late-release__number">341,94</span><span class="late-release__orders">3 026 заказов</span></dd>
-          </div>
-        </dl>
+    <h1>Аналитический офис</h1>
+    <p class="page-lead">Офис готовит недельные отчёты розницы, сверяет расчёты и пересматривает выводы, когда поступают новые данные.</p>
+    <p class="office-overview__snapshot">Снимок на <time datetime="2026-12-10T12:30:22.198196+03:00">10.12.2026, 12:30 МСК</time></p>
+    <div class="office-overview__grid">
+      <section class="office-overview__release" id="current-release" aria-labelledby="current-release-title">
+        <p class="office-overview__eyebrow">Текущий выпуск</p>
+        <h2 id="current-release-title">30 ноября – 6 декабря 2026</h2>
+        <ul class="office-overview__facts">
+          <li><strong>7 стадий</strong> подтверждены по графику.</li>
+          <li>Подтверждено <strong>0 действий владельца.</strong></li>
+          <li id="no-credit"><strong>Зачёта нет.</strong> Цель 5 запусков неясна.</li>
+        </ul>
+        <a class="btn btn-primary office-overview__action" id="current-receipt-link" href="/office/weeks/week-20261130-final/receipt/">Квитанция выпуска</a>
       </section>
-      <div class="late-release__steps">
-        <section id="review-task" aria-labelledby="review-task-title">
-          <h2 id="review-task-title">Задача пересмотра</h2>
-          <p>Офис сам создал одну задачу по принятой V2. Повтор прошёл без дубля.</p>
-          <code>SAS-02-R-5d6c827fa31d380b</code>
+      <div class="office-overview__reference">
+        <section class="office-overview__streaks" id="streaks" aria-labelledby="streaks-title">
+          <p class="office-overview__window" id="observation-window"><strong id="streaks-title">Зачтённые недели подряд</strong><span>Предварительно · до <time datetime="2026-12-14T10:00:00+03:00">14 декабря, 10:00 МСК</time></span></p>
+          <dl>
+            <div class="office-overview__streak" id="technical-streak"><dt>Техническая автономность</dt><dd><strong>0</strong> недель</dd></div>
+            <div class="office-overview__streak" id="full-streak"><dt>Полный цикл без владельца</dt><dd><strong>0</strong> недель</dd></div>
+          </dl>
         </section>
-        <section id="review-decision" aria-labelledby="review-decision-title">
-          <h2 id="review-decision-title">Решение Жени</h2>
-          <p>Принят рост чека на <strong>+22,40&nbsp;у.&nbsp;е.</strong> между двумя одинаково дозревшими неделями. Независимая сверка raw и dbt, 24 магазина.</p>
-        </section>
-        <section id="review-method" aria-labelledby="review-method-title">
-          <h2 id="review-method-title">Обновление Юли</h2>
-          <p>В методике «Как разобрать изменение среднего чека» теперь равная зрелость, ожидание при нехватке доказательств и пример V1/V2.</p>
-        </section>
+        <a class="office-overview__year-link" id="year-link" href="/office/year/">
+          <strong>Год Офиса</strong><span>52 учебные недели</span>
+        </a>
+        <a class="office-overview__year-link" id="reports-link" href="/ai-first/workshop/sasha/#release-journal">
+          <strong>Архив отчётов Саши</strong>
+        </a>
       </div>
-    </article>
-    <p class="late-release__roles" id="review-roles">Женя и Юля — роли, исполненные кодом. Вызовов моделей в прогоне не было.</p>
-
+    </div>
+    <aside class="office-overview__previous" aria-label="Отдельный учебный кейс">
+      <p>Учебный кейс · 23–29 ноября 2026</p>
+      <a href="/office/late-release/" id="late-release-link">Поздняя корректировка выпуска</a>
+    </aside>
   </div>
 </main>
 <!-- footer:start -->
