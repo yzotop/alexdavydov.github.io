@@ -124,7 +124,9 @@ jobs:
 
   link-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Статья о чае добавила 117 внешних URL; полный прогон с повторами
+    # должен завершиться отчётом, а не обрываться через 10 минут.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - name: Link check (HTML)
@@ -148,6 +150,7 @@ jobs:
           # не данные из PR.
           args: >-
             --config lychee.toml
+            --verbose
             --cache=false
             --remap '^https://davydov\.my/(.*)$ file://${{ github.workspace }}/$1'
             './**/*.html'
