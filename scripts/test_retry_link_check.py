@@ -54,7 +54,7 @@ class RetryChecks(unittest.TestCase):
         self.report = Path(self.temp.name) / 'report.json'
         Handler.requests.clear()
         self.delay = patch.object(checker, 'sleep')
-        self.delay.start()
+        self.sleep = self.delay.start()
         self.addCleanup(self.delay.stop)
 
     def write_report(self, url, status=None, cached=False):
@@ -81,6 +81,7 @@ class RetryChecks(unittest.TestCase):
         self.write_report(self.origin + '/limited', {'code': 429, 'text': 'HTTP 429'})
         self.assertEqual(checker.verify(self.report, 2), 1)
         self.assertEqual(len(Handler.requests), 2)
+        self.sleep.assert_any_call(60)
 
     def test_404_410_and_redirect_to_404_fail_after_transport_fallback(self):
         for path in ['/gone', '/removed', '/redirect-gone']:

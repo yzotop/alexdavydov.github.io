@@ -14,6 +14,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 RETRYABLE_CODES = {408, 429, 500, 502, 503, 504}
 RETRY_DELAYS = (3, 8)
+RATE_LIMIT_DELAY = 60
 ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -134,6 +135,7 @@ def verify(report_path, exit_code):
     blocked = False
     failures = read_report(report_path, exit_code)
     transient = {url for _, url, status, timed_out in failures if retryable(url, status, timed_out)}
+    rate_limited = {url for _, url, status, _ in failures if status.get('code') == 429}
     redirect_404_targets = {}
     for source, url, status, timed_out in failures:
         if status.get('redirect_404_target'):
@@ -153,17 +155,25 @@ def verify(report_path, exit_code):
     for delay in RETRY_DELAYS:
         if not pending:
             break
+        # A burst of requests from the whole site can exhaust a host's quota.
+        # Without Retry-After, give 429 a full quiet minute instead of immediately
+        # consuming both retries inside the same rate-limit window.
+        delay = max(delay, RATE_LIMIT_DELAY if rate_limited.intersection(pending) else 0)
         print(f'Rechecking {len(pending)} external URL(s) after {delay}s', flush=True)
         sleep(delay)
         unresolved = {}
+        next_rate_limited = set()
         for _, url, status, timed_out in recheck(pending, redirect_404_targets):
             sources = pending[url]
             print(f'{", ".join(sorted(sources))}: {url} — {status["text"]}', flush=True)
             if retryable(url, status, timed_out):
                 unresolved[url] = sources
+                if status.get('code') == 429:
+                    next_rate_limited.add(url)
             else:
                 blocked = True
         pending = unresolved
+        rate_limited = next_rate_limited
     if blocked or pending:
         return 1
     print('Link check passed', flush=True)
