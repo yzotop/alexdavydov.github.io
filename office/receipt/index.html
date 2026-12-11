@@ -8,7 +8,7 @@
   <title>Квитанция пересмотра · Аналитический офис — Саша Давыдов</title>
   <link rel="canonical" href="https://davydov.my/office/receipt/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css?v=24be32c9b3bd">
+  <link rel="stylesheet" href="/style.css?v=c41a38686e0b">
   <link rel="stylesheet" href="/assets/office-preview.css">
   <script src="/main.js" defer></script>
 </head>
@@ -60,29 +60,32 @@
 <main class="dvy office-receipt">
   <div class="section-frame office-receipt__frame">
     <header>
-      <a class="dv-text-link office-receipt__back" href="/office/late-release/">К выпуску</a>
+      <a class="dv-text-link office-receipt__back office-cycle-back" href="/office/late-release/">К выпуску</a>
       <p class="office-receipt__scope">Учебный прогон · синтетические данные · <span>23–29 ноября 2026</span></p>
       <h1>Квитанция пересмотра</h1>
       <p class="office-receipt__lead">Агрегаты и идентификаторы из сохранённых квитанций учебного выпуска.</p>
     </header>
 
     <section class="office-receipt__section" aria-labelledby="receipt-versions">
-      <h2 id="receipt-versions">Две версии одной недели</h2>
+      <h2 id="receipt-versions">Две редакции недели 23–29 ноября</h2>
       <table class="office-receipt__table">
-        <thead><tr><th scope="col">Метрика</th><th scope="col">V1</th><th scope="col">V2</th></tr></thead>
+        <thead><tr><th scope="col">Метрика</th><th scope="col">V1 · закрытие</th><th scope="col">V2 · поздняя отсечка</th></tr></thead>
         <tbody>
           <tr><th scope="row">Средний чек, у. е.</th><td>342,28</td><td>341,94</td></tr>
           <tr><th scope="row">Заказы</th><td>3 019</td><td>3 026</td></tr>
-          <tr><th scope="row">Продажи, у. е.</th><td>1 033 333,12</td><td>1 034 724,26</td></tr>
         </tbody>
       </table>
+      <p>Продажи той же недели: V1 — 1 033 333,12 у. е.; V2 — 1 034 724,26 у. е.</p>
       <p>В поздней отсечке учли 7 заказов и 15 позиций из одного пакета. Шесть заказов уже были в raw за исходной отсечкой, один поступил после публикации. В обеих версиях агрегаты raw и dbt совпали.</p>
+    </section>
+    <section class="office-receipt__section" id="week-growth" aria-labelledby="receipt-growth">
+      <h2 id="receipt-growth">Рост к предыдущей неделе: +22,40&nbsp;у.&nbsp;е.</h2>
+      <p>Это отдельное сравнение двух недель при одинаковой зрелости данных: <strong>+11 ч 05 мин после закрытия каждой недели.</strong> Женя принял рост по неокруглённым отношениям; независимая сверка raw подтвердила расчёт dbt по 24 магазинам.</p>
     </section>
     <section class="office-receipt__section" aria-labelledby="receipt-decision">
       <h2 id="receipt-decision">Задача, приёмка и методика</h2>
       <ul class="office-receipt__facts">
         <li>Офис создал одну задачу пересмотра <code>SAS-02-R-5d6c827fa31d380b</code>. После повтора задача осталась одна.</li>
-        <li>Женя принял рост чека между двумя неделями на <strong>+22,40 у. е.</strong> по неокруглённым отношениям. В обеих неделях использовали отсечку +11 ч 05 мин после конца окна. Проверка по raw независимо подтвердила расчёт dbt по 24 магазинам.</li>
         <li>Юля обновила методику «Как разобрать изменение среднего чека». В ней закреплены равная зрелость и переход в ожидание при нехватке доказательств. V1 и V2 приложены как учебный пример.</li>
       </ul>
       <p>Роли Жени и Юли исполнены кодом. Вызовов моделей в учебном прогоне не было.</p>
