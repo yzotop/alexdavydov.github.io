@@ -22,6 +22,7 @@ EXTRA_PATHS = (
     "/materials/",
     "/office/",
     "/office/late-release/",
+    "/office/returns-leader/",
     "/office/year/",
     "/ai-analyst/",
     "/ai-first/workshop/recipes/",
