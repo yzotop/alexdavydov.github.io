@@ -21,12 +21,12 @@ class Handler(BaseHTTPRequestHandler):
         type(self).requests.append((self.path, self.request_version))
         count = sum(path == self.path for path, _ in type(self).requests)
         code = {'/gone': 404, '/removed': 410, '/redirect-gone': 302,
-                '/limited': 429}.get(self.path, 200)
+                '/limited': 429, '/forbidden': 403, '/redirect-apology': 302}.get(self.path, 200)
         if self.path == '/flaky' and count == 1:
             code = 429
         self.send_response(code)
         if code == 302:
-            self.send_header('Location', '/gone')
+            self.send_header('Location', '/apology' if self.path == '/redirect-apology' else '/gone')
         self.send_header('Content-Length', '0')
         self.end_headers()
 
@@ -115,6 +115,31 @@ class RetryChecks(unittest.TestCase):
             checker.verify(self.report, 2)
         with self.assertRaises(ValueError):
             checker.verify(self.report, 143)
+
+    def test_native_unsupported_count_is_not_mistaken_for_a_truncated_report(self):
+        data = {'total': 4, 'successful': 1, 'excludes': 0, 'unsupported': 3,
+                'unknown': 0, 'errors': 0, 'timeouts': 0, 'error_map': {}, 'timeout_map': {}}
+        self.report.write_text(json.dumps(data))
+        self.assertEqual(checker.verify(self.report, 0), 0)
+
+    def redirected_404_report(self, path, target):
+        url = self.origin + path
+        data = self.write_report(url, {'code': 404, 'text': '404 Not Found'})
+        data['error_map']['article.html'][0]['redirects'] = {
+            'origin': url, 'redirects': [{'url': self.origin + target, 'code': 302}]}
+        self.report.write_text(json.dumps(data))
+
+    def test_redirected_reader_block_needs_real_200_at_original_content(self):
+        self.redirected_404_report('/ok', '/apology')
+        self.assertEqual(checker.verify(self.report, 2), 0)
+        self.assertEqual(Handler.requests, [('/ok', 'HTTP/1.1')])
+
+    def test_redirected_404_cannot_pass_with_403_or_a_200_error_page(self):
+        for path, target in [('/redirect-gone', '/gone'), ('/forbidden', '/apology'),
+                             ('/redirect-apology', '/apology')]:
+            with self.subTest(path=path):
+                self.redirected_404_report(path, target)
+                self.assertEqual(checker.verify(self.report, 2), 1)
 
     def test_invalid_tls_certificate_cannot_pass_even_when_server_would_return_200(self):
         cert = Path(self.temp.name) / 'cert.pem'
