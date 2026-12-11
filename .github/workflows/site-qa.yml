@@ -124,9 +124,13 @@ jobs:
 
   link-check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Первый проход проверяет все ссылки один раз; следующий шаг повторяет
+    # временные внешние ошибки через HTTP/1.1, сохраняя проверку TLS и кодов.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Link retry negative tests
+        run: python3 scripts/test_retry_link_check.py
       - name: Link check (HTML)
         id: lychee
         uses: lycheeverse/lychee-action@v2
@@ -148,7 +152,9 @@ jobs:
           # не данные из PR.
           args: >-
             --config lychee.toml
+            --verbose
             --cache=false
+            --max-retries 0
             --remap '^https://davydov\.my/(.*)$ file://${{ github.workspace }}/$1'
             './**/*.html'
       - name: Retry transient external link failures and check result
