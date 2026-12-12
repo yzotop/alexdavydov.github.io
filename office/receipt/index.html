@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="author" content="Саша Давыдов">
-  <meta name="description" content="Сохранённое синтетическое доказательство для выпуска за 23–29 ноября 2026 года.">
+  <meta name="description" content="Доказательства расчёта среднего чека в двух редакциях учебной недели 23–29 ноября 2026 года.">
   <title>Квитанция пересмотра · Аналитический офис — Саша Давыдов</title>
   <link rel="canonical" href="https://davydov.my/office/receipt/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=c41a38686e0b">
-  <link rel="stylesheet" href="/assets/office-preview.css">
+  <link rel="stylesheet" href="/office/experience.css?v=8968bd78571b">
   <script src="/main.js" defer></script>
+  <script src="/office/experience.js" defer></script>
 </head>
-<body>
+<body class="office-v4-page">
 <!-- header:start -->
 <nav class="nav" aria-label="Основное меню">
   <a href="/" class="logo">
@@ -57,51 +58,50 @@
   </div>
 </nav>
 <!-- header:end -->
-<main class="dvy office-receipt">
-  <div class="section-frame office-receipt__frame">
-    <header>
-      <a class="dv-text-link office-receipt__back office-cycle-back" href="/office/late-release/">К выпуску</a>
-      <p class="office-receipt__scope">Учебный прогон · синтетические данные · <span>23–29 ноября 2026</span></p>
-      <h1>Квитанция пересмотра</h1>
-      <p class="office-receipt__lead">Агрегаты и идентификаторы из сохранённых квитанций учебного выпуска.</p>
-    </header>
-
-    <section class="office-receipt__section" aria-labelledby="receipt-versions">
-      <h2 id="receipt-versions">Две редакции недели 23–29 ноября</h2>
-      <table class="office-receipt__table">
-        <thead><tr><th scope="col">Метрика</th><th scope="col">V1 · закрытие</th><th scope="col">V2 · поздняя отсечка</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Средний чек, у. е.</th><td>342,28</td><td>341,94</td></tr>
-          <tr><th scope="row">Заказы</th><td>3 019</td><td>3 026</td></tr>
-        </tbody>
+<main id="receipt" class="office-v4">
+  <a class="skip" href="#office-content">К содержанию Офиса</a>
+  <nav class="office-v4-local" aria-label="Разделы Офиса">
+    <div class="frame">
+      <a href="/office/">Офис</a>
+      <a href="/office/#cases">Кейсы</a>
+      <a href="/office/how-it-works/">Как устроен</a>
+      <a href="/office/year/">Результаты</a>
+    </div>
+  </nav>
+  <div id="office-content"></div>
+  <article class="frame doc">
+    <a id="back-to-case" class="text-link" href="/office/late-release/">← К разбору недели</a>
+    <p class="eyebrow kicker">Учебный прогон · 23–29 ноября 2026</p>
+    <h1>Квитанция пересмотра</h1>
+    <p class="lead">Числа из двух сохранённых редакций и результат их сверки.</p>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Метрики и редакции квитанции">
+      <table class="proof-table">
+        <thead><tr><th scope="col">Показатель</th><th scope="col">V1</th><th scope="col">V2</th></tr></thead>
+        <tbody><tr><th scope="row">Продажи, у. е.</th><td>1 033 333,12</td><td>1 034 724,26</td></tr><tr><th scope="row">Заказы</th><td>3 019</td><td>3 026</td></tr><tr><th scope="row">Средний чек, у. е.</th><td>342,28</td><td>341,94</td></tr></tbody>
       </table>
-      <p>Продажи той же недели: V1 — 1 033 333,12 у. е.; V2 — 1 034 724,26 у. е.</p>
-      <p>В поздней отсечке учли 7 заказов и 15 позиций из одного пакета. Шесть заказов уже были в raw за исходной отсечкой, один поступил после публикации. В обеих версиях агрегаты raw и dbt совпали.</p>
+    </div>
+    <section>
+      <h2>Откуда взялось число</h2>
+      <p>Сумму продаж делим на число завершённых заказов. В обеих редакциях агрегаты исходных данных и dbt совпали. Семь заказов и 15 позиций добавились в поздней отсечке.</p>
     </section>
-    <section class="office-receipt__section" id="week-growth" aria-labelledby="receipt-growth">
-      <h2 id="receipt-growth">Рост к предыдущей неделе: +22,40&nbsp;у.&nbsp;е.</h2>
-      <p>Это отдельное сравнение двух недель при одинаковой зрелости данных: <strong>+11 ч 05 мин после закрытия каждой недели.</strong> Женя принял рост по неокруглённым отношениям; независимая сверка raw подтвердила расчёт dbt по 24 магазинам.</p>
+    <section>
+      <h2 id="week-growth">Что проверили</h2>
+      <p>Рост +22,40 у. е. относится к отдельному сравнению двух недель при одинаковой зрелости данных — 11 ч 05 мин после закрытия каждой недели. Проверка подтвердила расчёт по 24 магазинам.</p>
     </section>
-    <section class="office-receipt__section" aria-labelledby="receipt-decision">
-      <h2 id="receipt-decision">Задача, приёмка и методика</h2>
-      <ul class="office-receipt__facts">
-        <li>Офис создал одну задачу пересмотра <code>SAS-02-R-5d6c827fa31d380b</code>. После повтора задача осталась одна.</li>
-        <li>Юля обновила методику «Как разобрать изменение среднего чека». В ней закреплены равная зрелость и переход в ожидание при нехватке доказательств. V1 и V2 приложены как учебный пример.</li>
-      </ul>
-      <p>Роли Жени и Юли исполнены кодом. Вызовов моделей в учебном прогоне не было.</p>
-    </section>
-    <section class="office-receipt__section" aria-labelledby="receipt-ids">
-      <h2 id="receipt-ids">Идентификаторы сохранённых артефактов</h2>
-      <dl class="office-receipt__ids">
+    <details class="terms" id="receipt-ids">
+      <summary>Идентификаторы результата</summary>
+      <dl class="facts">
         <div><dt>Выпуск</dt><dd><code>week-20261123-final</code></dd></div>
         <div><dt>Отчёт V1 · SHA-256</dt><dd><code>b878c3ae8b36110abd195a548fa90547bba139c947dbd77bc68b4de4ec1e7dd0</code></dd></div>
         <div><dt>Отчёт V2 · SHA-256</dt><dd><code>2d180423510c497a103c49c842999c42800122ae388385f415e7c2eab4573b86</code></dd></div>
         <div><dt>Ревизия V2 · SHA-256</dt><dd><code>6814c9913dd8fc6c24844e7e51ebbc6fbb1c35209215321c027abcbfda12244c</code></dd></div>
         <div><dt>Решение · SHA-256</dt><dd><code>4383e716cc46e5d6c57398431dcfaee7ee372fb77ae2942b96313c78026b24ce</code></dd></div>
         <div><dt>Обновлённая редакция методики · SHA-256</dt><dd><code>55435a1f4a20f971ecc410a1f2baa5e5090741ec76a4fbf9e844597d44917886</code></dd></div>
+        <div><dt>Задача пересмотра</dt><dd><code>SAS-02-R-5d6c827fa31d380b</code></dd></div>
       </dl>
-    </section>
-  </div>
+    </details>
+    <div class="actions"><a id="receipt-release" class="button" href="/office/weeks/week-20261123-final/">К выпуску 23–29 ноября</a><a class="text-link" href="#receipt-ids">Идентификаторы результата</a></div>
+  </article>
 </main>
 <!-- footer:start -->
 <footer class="footer">
