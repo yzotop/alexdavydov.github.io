@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="author" content="Саша Давыдов">
-  <meta name="description" content="Учебный кейс поздней корректировки и датированный снимок работы Аналитического офиса.">
+  <meta name="description" content="Аналитический офис сети магазинов на синтетических данных. Недельный выпуск, проверка расчётов, пересмотр решений и измерение автономности.">
   <title>Аналитический офис — Саша Давыдов</title>
   <link rel="canonical" href="https://davydov.my/office/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=c41a38686e0b">
-  <link rel="stylesheet" href="/office/overview.css">
+  <link rel="stylesheet" href="/office/experience.css?v=c65a7a792186">
   <script src="/main.js" defer></script>
+  <script src="/office/experience.js" defer></script>
 </head>
-<body>
+<body class="office-v4-page">
 <!-- header:start -->
 <nav class="nav" aria-label="Основное меню">
   <a href="/" class="logo">
@@ -57,75 +58,167 @@
   </div>
 </nav>
 <!-- header:end -->
-<main class="dvy office-overview">
-  <div class="section-frame">
-    <h1>Аналитический офис</h1>
-    <p class="page-lead">Недельная аналитика сети магазинов на учебных данных.</p>
-    <section class="office-overview__archive" aria-labelledby="capabilities-title">
-      <h2 id="capabilities-title">Что умеет Офис</h2>
-      <ul class="office-overview__facts">
-        <li><strong>Выпускает отчёт.</strong> Сверяет продажи, заказы и средний чек.</li>
-        <li><strong>Проверяет выводы.</strong> Разбирает возвраты и скидки, пересчитывает показатели при новых данных.</li>
-        <li><strong>Готовит решения по запасам.</strong> Предлагает, что пополнить или переместить. Спорные случаи передаёт человеку.</li>
-      </ul>
-    </section>
-    <nav class="ctas ctas--start" aria-label="Материалы Офиса">
-      <a class="btn btn-ghost" id="late-release-link" href="/office/late-release/">Посмотреть разбор</a>
-      <a class="btn dv-text-link" id="office-materials-link" href="#office-materials">Выпуски и архив</a>
-    </nav>
-    <section class="office-overview__case" id="late-release-feature" aria-labelledby="late-release-title">
-      <p class="office-overview__eyebrow">Учебный прогон · синтетические данные · <span>23–29 ноября 2026</span></p>
-      <h2 id="late-release-title">Поздняя корректировка выпуска</h2>
-      <div class="office-overview__case-grid">
-        <div>
-          <p class="office-overview__case-metric">Средний чек одной недели · у. е.</p>
-          <div class="office-overview__case-comparison" aria-label="Две редакции одной недели">
-            <p><span>V1 · на закрытие</span><strong>342,28</strong></p>
-            <span class="office-overview__case-arrow" aria-hidden="true">→</span>
-            <p><span>V2 · поздняя отсечка</span><strong>341,94</strong></p>
+<main id="office" class="office-v4">
+  <a class="skip" href="#office-content">К содержанию Офиса</a>
+  <nav class="office-v4-local" aria-label="Разделы Офиса">
+    <div class="frame">
+      <a href="/office/" aria-current="page">Офис</a>
+      <a href="/office/#cases">Кейсы</a>
+      <a href="/office/how-it-works/">Как устроен</a>
+      <a href="/office/year/">Результаты</a>
+    </div>
+  </nav>
+  <div id="office-content"></div>
+  <div class="frame">
+    <section class="hero" aria-labelledby="office-title">
+      <div>
+        <p class="eyebrow kicker">Эксперимент на синтетических данных</p>
+        <h1 id="office-title">Аналитический офис</h1>
+        <p class="lead">Выпускает проверенный отчёт по сети магазинов, разбирает отклонения и готовит решения по запасам. При новых данных проверяет, какие выводы надо пересмотреть.</p>
+        <p class="question">Сколько недель этот цикл может работать без вмешательства человека?</p>
+        <div class="actions">
+          <a id="show-week" class="button" href="/office/weeks/week-20261123-final/">Посмотреть одну неделю <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="#cases">Кейсы</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-labelledby="hero-example">
+        <p class="meta">23–29 ноября 2026 · Учебный выпуск</p>
+        <h2 id="hero-example">Средний чек после поздних заказов</h2>
+        <div class="versions" aria-label="Две редакции среднего чека в условных единицах">
+          <dl><dt>V1 · На закрытие</dt><dd>342,28</dd></dl>
+          <span class="arrow" aria-hidden="true">→</span>
+          <dl><dt>V2 · После уточнения</dt><dd>341,94</dd></dl>
+        </div>
+        <p class="panel-result">Учли ещё 7 заказов. <strong>Рост к прошлой неделе подтвердился.</strong></p>
+        <details class="number-proof" id="calc-overview">
+          <summary>Как посчитано</summary>
+          <div class="number-proof-body">
+            <p class="meta">23–29 ноября 2026 · V2 после уточнения</p>
+            <div class="formula" aria-label="Продажи 1 034 724,26 условных единиц разделить на 3 026 завершённых заказов равно 341,94 условных единиц на заказ">
+              <dl><dt>Продажи, у. е.</dt><dd>1 034 724,26</dd></dl>
+              <span aria-hidden="true">÷</span>
+              <dl><dt>Заказы</dt><dd>3 026</dd></dl>
+              <span aria-hidden="true">=</span>
+              <dl><dt>Чек, у. е.</dt><dd>341,94</dd></dl>
+            </div>
+            <p class="meta">Делим продажи после скидок на число завершённых заказов. Округляем до сотых. Сверка исходных данных и витрины dbt пройдена.</p>
+            <a class="text-link" href="/office/receipt/">Полная квитанция <span aria-hidden="true">↗</span></a>
           </div>
-        </div>
-        <div class="office-overview__case-summary">
-          <p>В поздней отсечке учли <strong>ещё 7 заказов.</strong> Офис открыл <strong>одну задачу пересмотра.</strong></p>
-          <p>Рост к предыдущей неделе сохранился после сверки обеих недель по одинаковой отсечке.</p>
-        </div>
+        </details>
+      </aside>
+    </section>
+
+    <section class="section" id="capabilities" aria-labelledby="capabilities-title">
+      <div class="section-heading"><h2 id="capabilities-title">Что умеет Офис</h2></div>
+      <div class="capabilities">
+        <article>
+          <h3>Закрывает неделю</h3>
+          <p>Сверяет продажи, заказы и средний чек. Выпускает отчёт со ссылками на расчёты.</p>
+          <a class="text-link" href="/office/weeks/week-20261123-final/">Посмотреть выпуск <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>Разбирает отклонения</h3>
+          <p>Проверяет возвраты и скидки. При новых данных показывает, какие выводы изменились.</p>
+          <a class="text-link" href="/office/returns-leader/">Разобрать смену лидера <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>Готовит решения по запасам</h3>
+          <p>Сравнивает пополнение, перемещение и ожидание. После согласования сверяет, что пришло к сроку.</p>
+          <a class="text-link" href="/office/stock-transfer/">Что пришло к сроку <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
-    <section class="office-overview__archive office-overview__previous" id="returns-leader-entry" aria-labelledby="returns-leader-heading">
-      <p class="office-overview__eyebrow">Учебный прогон · синтетические данные · 23 февраля – 1 марта 2026</p>
-      <h2 id="returns-leader-heading"><a id="returns-leader-link" href="/office/returns-leader/">Возвраты: лидер сменился с №16 на №17</a></h2>
-      <p>Офис пересчитал рейтинг, сохранил проверку №16 и открыл задачу владельцу.</p>
-    </section>
-    <section class="office-overview__archive" id="office-materials" aria-labelledby="office-materials-title">
-      <h2 id="office-materials-title">Выпуски и архив</h2>
-      <a class="office-overview__year-link" id="year-link" href="/office/year/">
-        <strong>Год Офиса</strong><span>Календарь 52 учебных недель</span>
-      </a>
-      <a class="office-overview__year-link" id="reports-link" href="/ai-first/workshop/sasha/#release-journal">
-        <strong>Архив отчётов Саши</strong><span>Разборы и журнал выпусков</span>
-      </a>
-      <p class="office-overview__snapshot">Состояние эксперимента на <time datetime="2026-12-10T12:30:22.198196+03:00">10.12.2026, 12:30 МСК</time></p>
-      <div class="office-overview__grid" id="observation-status" aria-label="Текущий выпуск и ход эксперимента">
-        <section class="office-overview__release" id="current-release" aria-labelledby="current-release-title">
-          <p class="office-overview__eyebrow">Текущий выпуск</p>
-          <h2 id="current-release-title">30 ноября – 6 декабря 2026</h2>
-          <ul class="office-overview__facts">
-            <li><strong>7 стадий</strong> подтверждены по графику.</li>
-            <li>Подтверждено <strong>0 действий владельца.</strong></li>
-            <li id="no-credit"><strong>Зачёта нет.</strong> Цель 5 запусков неясна.</li>
-          </ul>
-          <a class="btn btn-primary office-overview__action" id="current-receipt-link" href="/office/weeks/week-20261130-final/receipt/">Квитанция выпуска</a>
-        </section>
-        <div class="office-overview__reference">
-          <section class="office-overview__streaks" id="streaks" aria-labelledby="streaks-title">
-            <p class="office-overview__window" id="observation-window"><strong id="streaks-title">Зачтённые недели подряд</strong><span>Предварительно · до <time datetime="2026-12-14T10:00:00+03:00">14 декабря, 10:00 МСК</time></span></p>
-            <dl>
-              <div class="office-overview__streak" id="technical-streak"><dt>Техническая автономность</dt><dd><strong>0</strong> недель</dd></div>
-              <div class="office-overview__streak" id="full-streak"><dt>Полный цикл без владельца</dt><dd><strong>0</strong> недель</dd></div>
-            </dl>
-          </section>
-        </div>
+
+    <section class="section" id="week" aria-labelledby="week-title">
+      <div class="section-heading">
+        <h2 id="week-title">Одна неделя от данных до решения</h2>
+        <p class="meta period">23–29 ноября 2026 · Учебный пример</p>
       </div>
+      <div class="week-grid">
+        <ol class="timeline">
+          <li><h3>Сверили вход</h3><p>В V1 срез включает 3 019 завершённых заказов. Дата отсечки определяет, какие строки попадают в отчёт.</p></li>
+          <li><h3>Выпустили отчёт</h3><p>Из 1 033 333,12 у. е. продаж и 3 019 заказов получили средний чек 342,28 у. е. Расчёт привязан к V1.</p></li>
+          <li><h3>Получили поздние данные</h3><p>В V2 учли ещё 7 заказов той же недели. Чек стал 341,94, Офис открыл одну задачу пересмотра.</p></li>
+          <li><h3>Проверили прежний вывод</h3><p>Женя сравнил две недели при одинаковой зрелости данных. Рост остался. Юля сохранила правило сравнения.</p></li>
+        </ol>
+        <aside class="callout" aria-labelledby="compare-title">
+          <h3 id="compare-title">Что изменилось и что сохранилось</h3>
+          <p><strong>Число обновилось.</strong> Вывод о росте к предыдущей неделе подтвердился при сверке через одинаковое время после закрытия каждой недели.</p>
+          <p>В другом кейсе поздние данные меняют лидера по возвратам. Тогда выбор основания для следующей недели передаётся владельцу.</p>
+          <a id="open-late" class="button" href="/office/late-release/">Открыть разбор недели <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+      <details class="terms" id="terms">
+        <summary>Что такое прогон, выпуск и редакция</summary>
+        <dl>
+          <div><dt>Неделя</dt><dd>Период событий, которые анализируют.</dd></div>
+          <div><dt>Прогон</dt><dd>Одна попытка обработать данные. Может дать выпуск, подтвердить прежний результат или остановиться.</dd></div>
+          <div><dt>Выпуск</dt><dd>Сохранённый результат недели с показателями, задачами и доказательствами.</dd></div>
+          <div><dt>Редакция</dt><dd>Состояние выпуска на конкретной отсечке. V1 и V2 могут относиться к одной неделе.</dd></div>
+          <div><dt>Корректировка</dt><dd>Пересчёт и проверка зависимых выводов после новых данных.</dd></div>
+          <div><dt>Квитанция</dt><dd>Запись о конкретном расчёте, проверке или решении с версией и результатом.</dd></div>
+          <div><dt>Архив</dt><dd>Оглавление недель, выпусков и доступных материалов.</dd></div>
+        </dl>
+      </details>
+    </section>
+
+    <section class="section" id="cases" aria-labelledby="cases-title">
+      <div class="section-heading"><h2 id="cases-title">Кейсы Офиса</h2></div>
+      <div class="case-grid">
+        <article class="case-card">
+          <p class="meta">23–29 ноября 2026 · Средний чек</p>
+          <h3>Число стало другим, вывод сохранился</h3>
+          <p>Офис пересчитал чек после поздней отсечки и проверил, остался ли рост к предыдущей неделе.</p>
+          <a class="text-link" href="/office/late-release/">Разобрать поздние заказы <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="case-card">
+          <p class="meta">23 февраля – 1 марта 2026 · Возвраты</p>
+          <h3>Лидер сменился с №16 на №17</h3>
+          <p>Офис сохранил завершённую проверку №16. Владельцу передал выбор, на каком основании продолжать следующую неделю.</p>
+          <a class="text-link" href="/office/returns-leader/">Разобрать смену лидера <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="case-card">
+          <p class="meta">Учебный сценарий · Запасы</p>
+          <h3>Дошли ли 2 шт. к сроку?</h3>
+          <p>Три исхода согласованного перемещения №8 → №23. У каждого видны фактический приход и следующий шаг.</p>
+          <a class="text-link" href="/office/stock-transfer/">Разобрать перемещение <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="team" aria-labelledby="team-title">
+      <div class="section-heading"><h2 id="team-title">Кто что делает</h2><p class="meta">Пять ролей Офиса и человек, который задаёт правила и разбирает исключения</p></div>
+      <div class="people">
+        <article class="person"><h3>Миша</h3><p class="role">Данные</p><p>Сверяет снимок и отсечку. Подтверждает готовность или указывает, чего ждём.</p></article>
+        <article class="person"><h3>Ира</h3><p class="role">Постановка задачи</p><p>Превращает сигнал в вопрос. По проверенному ответу определяет следующий шаг в пределах правила.</p></article>
+        <article class="person"><h3>Саша</h3><p class="role">Аналитика</p><p>Считает показатель и готовит вывод со ссылкой на источник и ограничениями.</p></article>
+        <article class="person"><h3>Женя</h3><p class="role">Независимая проверка</p><p>Сверяет расчёт. Принимает ответ или возвращает его с причиной.</p></article>
+        <article class="person"><h3>Юля</h3><p class="role">Знания</p><p>Записывает проверенный вывод и связывает его с версией выпуска и решением.</p></article>
+        <article class="person person--owner"><h3>Александр</h3><p class="role">Человек-владелец</p><p>Задаёт полномочия и принимает решения, которые выходят за их пределы.</p></article>
+      </div>
+      <p class="meta labels">В поздней корректировке роли Жени и Юли исполнены кодом.</p>
+      <a class="text-link" href="/office/how-it-works/">От исходных данных до допуска <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="section" id="archive" aria-labelledby="archive-title">
+      <div id="office-materials"></div>
+      <div class="section-heading"><h2 id="archive-title">Как проверяем на дистанции</h2></div>
+      <div class="evidence-grid">
+        <article>
+          <h3>Наблюдение по расписанию</h3>
+          <strong class="stat">0 недель</strong>
+          <p>Пока зачтено 0 недель без ручного восстановления и 0 без участия человека в решениях. Первое окно ещё наблюдается.</p>
+          <p class="meta">Срез на 11 декабря 2026, 18:00 МСК</p>
+          <a class="text-link" href="https://davydov.my/office/weeks/week-20261130-final/receipt/">Квитанция наблюдаемого выпуска <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>Повтор на учебном архиве</h3>
+          <strong class="stat">52 недели</strong>
+          <p>В сценарии возвратов проверен 51 переход. В 50 сохранилось действие, в одном смена лидера потребовала пересмотра.</p>
+          <ul class="link-list"><li><a href="/office/returns-leader/">Смена лидера в феврале</a></li><li><a href="/office/late-release/">Поздние заказы в ноябре</a></li></ul>
+        </article>
+      </div>
+      <a class="text-link labels" href="/office/year/">Открыть результаты и архив <span aria-hidden="true">↗</span></a>
     </section>
   </div>
 </main>
