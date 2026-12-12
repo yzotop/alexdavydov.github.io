@@ -70,7 +70,15 @@ def check_pages(browser, origin, width):
         if path == REFERENCE:
             continue
         metrics = measure(path)
-        assert metrics == reference, (width, path, metrics, "expected", reference)
+        if path == "/office/":
+            # The Office's approved lead includes section navigation and its own heading scale.
+            # Its columns and typeface still align with the shared section frame.
+            for key in ("frameWidth", "left", "right", "headingLeft", "fontFamily", "overflow"):
+                assert metrics[key] == reference[key], (width, path, key, metrics, reference)
+            assert 32 <= float(metrics["fontSize"].removesuffix("px")) <= 78, (width, path, metrics)
+            assert reference["headingTop"] <= metrics["headingTop"] <= 250, (width, path, metrics)
+        else:
+            assert metrics == reference, (width, path, metrics, "expected", reference)
 
     # Breadcrumbs may push the H1 down. The frame and heading scale stay shared.
     reference.pop("headingTop")
