@@ -10,8 +10,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css?v=c41a38686e0b">
   <link rel="stylesheet" href="/office/experience.css?v=8968bd78571b">
+  <link rel="stylesheet" href="/office/decision-follow-up.css?v=4c40a8c2ad76">
   <script src="/main.js" defer></script>
   <script src="/office/experience.js" defer></script>
+  <script src="/office/decision-follow-up.js?v=5f137313f8ae" defer></script>
 </head>
 <body class="office-v4-page">
 <!-- header:start -->
@@ -72,21 +74,50 @@
   <div class="frame inner">
     <nav class="crumbs" aria-label="Путь к кейсу"><a href="/office/">Офис</a><span aria-hidden="true">/</span><a href="/office/#cases">Кейсы</a><span aria-hidden="true">/</span><span>Запасы</span></nav>
     <header class="inner-heading">
-      <p class="eyebrow kicker">Учебный сценарий · перемещение №8 → №23</p>
-      <h1>Дошли ли 2 шт. к сроку?</h1>
-      <p class="lead">Менеджер согласовал перемещение двух единиц. Офис проверил квитанцию магазина №23 и раздельно показал приход к сроку и общий приход.</p>
+      <p class="eyebrow kicker">Учебный сценарий · синтетические данные · перемещение №8 → №23</p>
+      <h1>Дошли ли 2&nbsp;шт. к&nbsp;сроку?</h1>
+      <p class="lead">Три учебных исхода одного согласованного перемещения.</p>
     </header>
-    <div class="scenario-grid">
-      <article><p class="eyebrow">Вовремя</p><h2>2 шт. к сроку</h2><p>Приёмка подтверждает все 2 шт. к сроку. Контроль доставки закрыт.</p></article>
-      <article><p class="eyebrow">С опозданием</p><h2>0 шт. к сроку</h2><p>Всего пришло 2 шт., обе после срока. Для оценки покрытия ждём срез спроса и доступных остатков.</p></article>
-      <article><p class="eyebrow">Без квитанции</p><h2>Неизвестно</h2><p>Доставка остаётся открытой. Приёмщик №23 должен подтвердить приход по этой операции.</p></article>
-    </div>
+    <section class="decision-card" aria-labelledby="stock-decision-title">
+      <h2 id="stock-decision-title">Что стало с решением</h2>
+      <div class="decision-tabs" role="tablist" aria-labelledby="stock-decision-title">
+        <button type="button" id="stock-decision-on_time-tab" role="tab" aria-controls="stock-decision-on_time-panel" aria-selected="false" tabindex="-1">Вовремя</button>
+        <button type="button" id="stock-decision-late-tab" role="tab" aria-controls="stock-decision-late-panel" aria-selected="true" tabindex="0">С опозданием</button>
+        <button type="button" id="stock-decision-waiting_receipt-tab" role="tab" aria-controls="stock-decision-waiting_receipt-panel" aria-selected="false" tabindex="-1">Без квитанции</button>
+      </div>
+      <div id="stock-decision-on_time-panel" role="tabpanel" aria-labelledby="stock-decision-on_time-tab" tabindex="0" hidden>
+        <dl class="decision-fields">
+          <div><dt>Что решили</dt><dd>Перевести 2 шт. из №8 в №23 к 00:00 26 февраля МСК. Менеджер согласовал V2.</dd></div>
+          <div><dt>Что подтвердилось</dt><dd>Квитанция подтверждает 2 из 2 шт. к сроку.</dd></div>
+          <div><dt>Чего ждём</dt><dd>Контроль доставки закрыт.</dd></div>
+          <div><dt>Кто следующий</dt><dd>По доставке действий больше нет.</dd></div>
+        </dl>
+      </div>
+      <div id="stock-decision-late-panel" role="tabpanel" aria-labelledby="stock-decision-late-tab" tabindex="0">
+        <dl class="decision-fields">
+          <div><dt>Что решили</dt><dd>Перевести 2 шт. из №8 в №23 к 00:00 26 февраля МСК. Менеджер согласовал V2.</dd></div>
+          <div><dt>Что подтвердилось</dt><dd>Всего пришло 2 шт., к сроку — 0. Приёмка подтверждена.</dd></div>
+          <div><dt>Чего ждём</dt><dd>Среза спроса и доступных остатков к сроку для оценки покрытия.</dd></div>
+          <div><dt>Кто следующий</dt><dd>Владелец данных передаёт срез для сверки покрытия.</dd></div>
+        </dl>
+      </div>
+      <div id="stock-decision-waiting_receipt-panel" role="tabpanel" aria-labelledby="stock-decision-waiting_receipt-tab" tabindex="0" hidden>
+        <dl class="decision-fields">
+          <div><dt>Что решили</dt><dd>Перевести 2 шт. из №8 в №23 к 00:00 26 февраля МСК. Менеджер согласовал V2.</dd></div>
+          <div><dt>Что подтвердилось</dt><dd>Приход и количество к сроку пока неизвестны.</dd></div>
+          <div><dt>Чего ждём</dt><dd>Квитанции приёмки по этой операции.</dd></div>
+          <div><dt>Кто следующий</dt><dd>Приёмщик магазина №23 подтверждает приход.</dd></div>
+        </dl>
+      </div>
+      <a class="text-link decision-proof" href="#stock-decision-proof">К квитанциям приёмки <span aria-hidden="true">↓</span></a>
+    </section>
     <section id="transfer-proof" class="section" aria-labelledby="transfer-proof-title">
       <div class="section-heading"><h2 id="transfer-proof-title">Что подтверждает приёмка</h2></div>
       <p class="narrative">В каждом варианте проверены одна операция, одна согласованная редакция и один срок. Меняется только событие приёмки. Поэтому у поздней доставки есть фактический приход, а при отсутствии квитанции ни фактический приход, ни приход к сроку не установлены.</p>
-      <details class="terms">
+      <details class="terms" id="stock-decision-proof">
         <summary>Квитанции и независимая проверка</summary>
         <dl class="facts">
+          <div><dt>Согласование V2</dt><dd><code>8fb36c3db3d7f9402b3f5f7f85b81b3955429b71f357d5bbf2d82bcf9870b713</code></dd></div>
           <div><dt>Срок в учебном прогоне</dt><dd>26 февраля 2026, 00:00 МСК.</dd></div>
           <div><dt>Приход вовремя</dt><dd>26 февраля, 00:00 МСК. <code>cc1bbfc22af171014e30522feea64dd996c0e53d1b349d727deb33ecd61ffa8a</code></dd></div>
           <div><dt>Опоздание</dt><dd>26 февраля, 02:00 МСК. <code>62fa56d8638bc069bc8bf849947fe90fcf8b67e86c424a41a51a3642ca6832f0</code></dd></div>
