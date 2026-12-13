@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="Саша Давыдов">
+  <meta name="description" content="Учебный разбор среднего чека V2 за 23–29 ноября 2026 года на синтетических данных: проверка ответа и квитанция в браузере.">
+  <title>Разбор среднего чека · SAS‑02 — Саша Давыдов</title>
+  <link rel="canonical" href="https://davydov.my/office/sas02-demo/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=c41a38686e0b">
+  <link rel="stylesheet" href="/office/experience.css?v=8968bd78571b">
+  <link rel="stylesheet" href="/office/sas02-demo/demo.css?v=085553582b9f">
+  <script src="/main.js" defer></script>
+  <script src="/office/sas02-demo/demo.js?v=76f4ee2d3090" defer></script>
+  <script src="/office/experience.js" defer></script>
+</head>
+<body class="office-v4-page">
+<!-- header:start -->
+<nav class="nav" aria-label="Основное меню">
+  <a href="/" class="logo">
+    <div class="logo-mark"><span>Δ</span></div>
+    <span class="logo-wordmark">davydov</span>
+  </a>
+  <div class="nav-links">
+    <span class="nav-group">
+      <a href="/office/" class="nav-office">Офис</a>
+    </span>
+    <span class="nav-group">
+      <a href="/ai-first/workshop/">AI-мастерская</a>
+      <a href="/materials/">Материалы</a>
+    </span>
+    <span class="nav-group">
+      <a href="/about/">Обо мне</a>
+    </span>
+  </div>
+  <button type="button" class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</nav>
+<div class="nav-drawer-backdrop" id="nav-drawer-backdrop"></div>
+<nav class="nav-drawer" id="nav-drawer" aria-label="Мобильное меню">
+  <div class="nav-drawer-section nav-drawer-section--primary">
+    <div class="nav-drawer-group">
+      <a href="/office/" class="nav-office">Офис</a>
+    </div>
+    <div class="nav-drawer-group">
+      <a href="/ai-first/workshop/">AI-мастерская</a>
+      <a href="/materials/">Материалы</a>
+    </div>
+    <div class="nav-drawer-group">
+      <a href="/about/">Обо мне</a>
+    </div>
+  </div>
+  <hr class="nav-drawer-divider" aria-hidden="true"/>
+  <div class="nav-drawer-section nav-drawer-section--secondary">
+    <a href="/teaching/">Преподаю</a>
+    <a href="/career/">Менторство</a>
+    <a href="/companies/">Для компаний</a>
+    <a href="/career/results/">Результаты менторства</a>
+    <a href="https://null.davydov.my/" rel="noopener">∅ Сад</a>
+  </div>
+</nav>
+<!-- header:end -->
+<div class="office-v4">
+  <a class="skip" href="#office-content">К содержанию Офиса</a>
+  <nav class="office-v4-local" aria-label="Разделы Офиса">
+    <div class="frame">
+      <a href="/office/">Офис</a>
+      <a href="/office/#cases">Кейсы</a>
+      <a href="/office/how-it-works/">Как устроен</a>
+      <a href="/office/year/">Результаты</a>
+    </div>
+  </nav>
+  <div id="office-content"></div>
+<main id="sas02-demo">
+  <div class="frame inner sas02-page">
+    <nav class="crumbs" aria-label="Путь к учебному разбору">
+      <a href="/office/">Офис</a><span aria-hidden="true">/</span>
+      <a href="/office/weeks/week-20261123-final/">Неделя 23–29 ноября</a><span aria-hidden="true">/</span><span>Разбор</span>
+    </nav>
+    <header class="inner-heading">
+      <p class="eyebrow kicker">SAS‑02 · учебная редакция V2</p>
+      <h1>Разбор среднего чека</h1>
+      <p class="lead">В отчёт за 23–29 ноября добавились 7 поздних заказов. Пересчитайте чек и решите, какой вывод можно сделать.</p>
+    </header>
+    <div class="sas02-workspace">
+      <section class="sas02-data" id="sas02-demo-data" aria-labelledby="sas02-data-title">
+        <h2 id="sas02-data-title">Данные для разбора</h2>
+        <p class="meta">24 магазина. Обе недели сравниваем через 11 ч 05 мин после закрытия.</p>
+        <table class="sas02-input-table" aria-label="Продажи и завершённые заказы за две недели">
+          <thead><tr><th scope="col">Ноябрь</th><th scope="col">Продажи, у. е.</th><th scope="col">Заказы</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">16–22</th><td>941 071,23</td><td>2 945</td></tr>
+            <tr><th scope="row">23–29</th><td>1 034 724,26</td><td>3 026</td></tr>
+          </tbody>
+        </table>
+        <p class="sas02-formula">Средний чек = продажи после скидок ÷ завершённые заказы.</p>
+        <dl class="sas02-input-factors" aria-label="Вклады в изменение среднего чека">
+          <div><dt>Чек внутри магазинов</dt><dd>+22,64 у. е.</dd></div>
+          <div><dt>Доли заказов между магазинами</dt><dd>−0,24 у. е.</dd></div>
+        </dl>
+        <details class="terms">
+          <summary>Отсечки двух недель</summary>
+          <p>16–22 ноября — 23.11.2026, 11:05 МСК. 23–29 ноября — 30.11.2026, 11:05 МСК.</p>
+          <a class="text-link" href="/office/receipt/">Квитанция пересмотра выпуска ↗</a>
+        </details>
+      </section>
+      <form id="sas02-form" class="sas02-form" aria-labelledby="sas02-form-title" novalidate>
+        <h2 id="sas02-form-title">Ваш ответ</h2>
+        <div class="sas02-field">
+          <label for="sas02-average">Средний чек 23–29 ноября, у. е.</label>
+          <input id="sas02-average" name="average" type="text" inputmode="decimal" autocomplete="off" required
+            aria-describedby="sas02-average-hint sas02-average-error">
+          <p id="sas02-average-hint" class="meta">Округлите до сотых. Подойдёт запятая или точка.</p>
+          <p id="sas02-average-error" class="sas02-error" hidden></p>
+        </div>
+        <fieldset class="sas02-field">
+          <legend>Какой вклад больше по модулю?</legend>
+          <label class="sas02-option"><input type="radio" name="leading" value="within" required
+            aria-describedby="sas02-leading-error"> Изменение чека внутри магазинов</label>
+          <label class="sas02-option"><input type="radio" name="leading" value="mix" required
+            aria-describedby="sas02-leading-error"> Изменение долей заказов между магазинами</label>
+          <p id="sas02-leading-error" class="sas02-error" hidden></p>
+        </fieldset>
+        <fieldset class="sas02-field">
+          <legend>Какой вывод можно принять?</legend>
+          <label class="sas02-option"><input type="radio" name="conclusion" value="descriptive" required
+            aria-describedby="sas02-conclusion-error"> Чек вырос. Влияние акции требует отдельной проверки.</label>
+          <label class="sas02-option"><input type="radio" name="conclusion" value="causal" required
+            aria-describedby="sas02-conclusion-error"> Рост среднего чека вызвала акция.</label>
+          <p id="sas02-conclusion-error" class="sas02-error" hidden></p>
+        </fieldset>
+        <p id="sas02-feedback" class="sas02-feedback" role="status" tabindex="-1"></p>
+        <div class="sas02-actions">
+          <button class="button" id="sas02-submit" type="submit" disabled>Проверить разбор</button>
+          <a id="sas02-open-receipt" class="button sas02-receipt-link" href="#sas02-demo-receipt" hidden>Открыть квитанцию ↗</a>
+        </div>
+        <p class="meta sas02-scope">Учебная проверка выполняется в этой вкладке.</p>
+        <noscript><p>Для проверки ответа включите JavaScript.</p></noscript>
+      </form>
+    </div>
+  </div>
+</main>
+
+<main id="sas02-demo-receipt" hidden>
+  <article class="frame doc sas02-page">
+    <nav class="transition-back" aria-label="Путь из квитанции">
+      <a id="sas02-back-to-form" class="text-link" href="#sas02-demo">← К форме</a>
+      <a class="text-link" href="/office/weeks/week-20261123-final/">К недельному выпуску</a>
+    </nav>
+    <p class="eyebrow kicker">SAS‑02 · 23–29 ноября 2026 · V2</p>
+    <h1>Учебная квитанция разбора</h1>
+    <section id="sas02-receipt-empty">
+      <p>Квитанция появится после проверки вашего ответа.</p>
+      <a class="button" href="#sas02-demo">Пройти разбор</a>
+    </section>
+    <div id="sas02-receipt-content" hidden>
+      <p class="sas02-feedback" data-state="accepted"><strong>Разбор принят в демо.</strong> Число, вклад и граница вывода совпали с проверкой.</p>
+      <dl class="sas02-receipt-facts">
+        <div><dt>Ваш средний чек V2</dt><dd>341,94 у. е.</dd></div>
+        <div><dt>Рост к 16–22 ноября</dt><dd>+22,40 у. е.</dd></div>
+        <div><dt>Основной вклад</dt><dd>Чек внутри магазинов · +22,64 у. е.</dd></div>
+      </dl>
+      <section class="sas02-receipt-method" aria-labelledby="sas02-method-title">
+        <h2 id="sas02-method-title">Как проверили</h2>
+        <p>1 034 724,26 у. е. продаж ÷ 3 026 завершённых заказов = 341,94 у. е. на заказ.</p>
+        <p>Для обеих недель взяли данные через 11 ч 05 мин после закрытия. Рост +22,40 рассчитан до округления чеков. Разность двух округлённых значений (341,94 − 319,55) даёт +22,39 у. е.</p>
+        <p>Изменение чеков внутри магазинов дало +22,64, долей заказов — −0,24 у. е. Для оценки влияния акции понадобится отдельное сравнение с данными о промо.</p>
+      </section>
+      <details class="terms" id="sas02-demo-basis">
+        <summary>Основание проверки и идентификаторы</summary>
+        <dl class="facts">
+          <div><dt>Выпуск</dt><dd><code>week-20261123-final</code></dd></div>
+          <div><dt>Задача пересмотра</dt><dd><code>SAS-02-R-5d6c827fa31d380b</code></dd></div>
+          <div><dt>Отсечки</dt><dd>23.11.2026, 11:05 МСК и 30.11.2026, 11:05 МСК</dd></div>
+          <div><dt>Правило сравнения</dt><dd><code>sas02/equal-receipt-lag/v1</code></dd></div>
+          <div><dt>Сохранённый допуск учебного прогона</dt><dd><code>4383e716cc46e5d6c57398431dcfaee7ee372fb77ae2942b96313c78026b24ce</code></dd></div>
+          <div><dt>Отчёт V2 · SHA-256</dt><dd><code>2d180423510c497a103c49c842999c42800122ae388385f415e7c2eab4573b86</code></dd></div>
+        </dl>
+      </details>
+      <div class="actions"><a id="sas02-source-receipt" class="text-link" href="/office/receipt/">Квитанция пересмотра выпуска ↗</a></div>
+    </div>
+  </article>
+</main>
+<script type="application/json" id="sas02-demo-input">{"average_cents": 34194, "v1_average_cents": 34228, "leading": "within", "conclusion": "descriptive"}</script>
+</div>
+<!-- footer:start -->
+<footer class="footer">
+  <nav class="footer-links" aria-label="Подвал">
+    <!-- footer:contacts:start -->
+    <a href="https://t.me/Datalake">Telegram</a>
+    <a href="https://www.linkedin.com/in/alexanderdavydow/">LinkedIn</a>
+    <!-- footer:contacts:end -->
+    <a href="/companies/">Для компаний</a>
+  </nav>
+  <span class="footer-center">DAVYDOV.MY — SINCE 2020</span>
+  <span class="footer-right">© 2026</span>
+</footer>
+<script data-goatcounter="https://davydov.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<!-- footer:end -->
+</body>
+</html>

@@ -27,6 +27,7 @@ EXTRA_PATHS = (
     "/office/weeks/week-20261123-final/",
     "/office/returns-retained/",
     "/office/stock-transfer/",
+    "/office/sas02-demo/",
     "/office/how-it-works/",
     "/ai-analyst/",
     "/ai-first/workshop/recipes/",
