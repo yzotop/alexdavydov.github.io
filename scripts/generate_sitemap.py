@@ -21,6 +21,7 @@ EXTRA_PATHS = (
     "/cases/macbook-market/",
     "/materials/",
     "/office/",
+    "/office/overview/",
     "/office/late-release/",
     "/office/returns-leader/",
     "/office/year/",

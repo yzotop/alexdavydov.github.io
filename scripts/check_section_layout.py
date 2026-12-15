@@ -47,6 +47,32 @@ class QuietHandler(SimpleHTTPRequestHandler):
         pass
 
 
+def check_office_desk(page, width):
+    """The accepted Office app has its own frame, navigation and inline Manrope."""
+    page.locator('#briefing h1').wait_for(state='visible')
+    page.evaluate('document.fonts.ready')
+    heading = page.locator('#briefing h1')
+    assert heading.inner_text() == 'Планёрка Офиса'
+    metrics = heading.evaluate('''h => {
+        const box = h.closest('main.wrap').getBoundingClientRect();
+        return {left:box.left, right:box.right, width:box.width,
+            headingLeft:h.getBoundingClientRect().left,
+            headingTop:h.getBoundingClientRect().top,
+            fontSize:parseFloat(getComputedStyle(h).fontSize),
+            fontFamily:getComputedStyle(h).fontFamily,
+            overflow:document.documentElement.scrollWidth-innerWidth};
+    }''')
+    assert metrics['overflow'] == 0, (width,metrics)
+    assert 10 <= metrics['left'] <= width/3, (width,metrics)
+    assert metrics['right'] <= width-10 and metrics['width'] <= 1153, (width,metrics)
+    assert abs(metrics['headingLeft']-metrics['left']) < 1, (width,metrics)
+    assert 50 <= metrics['headingTop'] <= 280, (width,metrics)
+    assert 26 <= metrics['fontSize'] <= 48 and 'Manrope' in metrics['fontFamily'], (width,metrics)
+    assert page.locator('.bar nav button').count() == 9
+    assert page.locator('.desk-home[href="/"]').is_visible()
+    assert page.locator('.desk-site-links a[href="/office/overview/#cases"]').count() == 1
+
+
 def check_pages(browser, origin, width):
     page = browser.new_page(viewport={"width": width, "height": 900})
     page.route("**/*", lambda route: route.continue_()
@@ -69,16 +95,13 @@ def check_pages(browser, origin, width):
     for path in paths:
         if path == REFERENCE:
             continue
+        if path == '/office/':
+            response = page.goto(origin + path)
+            assert response.ok, (path,response.status)
+            check_office_desk(page,width)
+            continue
         metrics = measure(path)
-        if path == "/office/":
-            # The Office's approved lead includes section navigation and its own heading scale.
-            # Its columns and typeface still align with the shared section frame.
-            for key in ("frameWidth", "left", "right", "headingLeft", "fontFamily", "overflow"):
-                assert metrics[key] == reference[key], (width, path, key, metrics, reference)
-            assert 32 <= float(metrics["fontSize"].removesuffix("px")) <= 78, (width, path, metrics)
-            assert reference["headingTop"] <= metrics["headingTop"] <= 250, (width, path, metrics)
-        else:
-            assert metrics == reference, (width, path, metrics, "expected", reference)
+        assert metrics == reference, (width, path, metrics, "expected", reference)
 
     # Breadcrumbs may push the H1 down. The frame and heading scale stay shared.
     reference.pop("headingTop")
@@ -89,7 +112,7 @@ def check_pages(browser, origin, width):
         assert metrics == reference, (width, path, metrics, "expected", reference)
 
     page.close()
-    print(f"{width}px: {len(paths)} menu sections and {len(WORKSHOP_ENTRIES)} Workshop entries match {REFERENCE} {reference}")
+    print(f"{width}px: {len(paths)} menu sections (including the standalone Office) and {len(WORKSHOP_ENTRIES)} Workshop entries PASS; reference {REFERENCE} {reference}")
 
 
 if __name__ == "__main__":
