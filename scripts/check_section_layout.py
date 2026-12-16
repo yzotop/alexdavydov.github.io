@@ -74,6 +74,12 @@ def check_office_desk(page, width):
     assert page.locator('.desk-home[href="/"]').is_visible()
     assert page.locator('.desk-site-links a[href="/office/overview/#cases"]').count() == 1
 
+    # Follow public deep links without reloading the Office document.
+    for fragment, selector in [('tour', '.tour-forward'), ('engineering', '.build-grid'),
+                               ('workday-example', '.day-play'), ('briefing', '#briefing h1')]:
+        page.evaluate('value => { location.hash = value }', fragment)
+        page.locator(selector).first.wait_for(state='visible', timeout=5000)
+
 
 def check_pages(browser, origin, width):
     page = browser.new_page(viewport={"width": width, "height": 900})

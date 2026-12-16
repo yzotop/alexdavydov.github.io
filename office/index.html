@@ -2639,7 +2639,13 @@ dialog form { justify-content:flex-end }
       }
     }
     openArchive();
-    window.addEventListener('hashchange', openArchive);
+    // External links may change only the fragment on an already loaded desk.
+    window.addEventListener('hashchange', () => {
+      const section = location.hash.slice(1);
+      if (section === 'tour' || section === 'engineering' || section === 'briefing') tab(section);
+      else if (section === 'workday-example') tab('workday', 'example');
+      else openArchive();
+    });
   </script>
 </head>
 <body class="office-desk-page" data-start="briefing">
