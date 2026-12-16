@@ -52,7 +52,9 @@ def check_office_desk(page, width):
     page.locator('#briefing h1').wait_for(state='visible')
     page.evaluate('document.fonts.ready')
     heading = page.locator('#briefing h1')
-    assert heading.inner_text() == 'Планёрка Офиса'
+    assert heading.inner_text() == 'Планёрка директора'
+    assert page.locator('#briefing .tour-open').is_visible()
+    assert page.locator('#briefing .engineering-open').is_visible()
     metrics = heading.evaluate('''h => {
         const box = h.closest('main.wrap').getBoundingClientRect();
         return {left:box.left, right:box.right, width:box.width,
@@ -71,6 +73,12 @@ def check_office_desk(page, width):
     assert page.locator('.bar nav button').count() == 9
     assert page.locator('.desk-home[href="/"]').is_visible()
     assert page.locator('.desk-site-links a[href="/office/overview/#cases"]').count() == 1
+
+    # Follow public deep links without reloading the Office document.
+    for fragment, selector in [('tour', '.tour-forward'), ('engineering', '.build-grid'),
+                               ('workday-example', '.day-play'), ('briefing', '#briefing h1')]:
+        page.evaluate('value => { location.hash = value }', fragment)
+        page.locator(selector).first.wait_for(state='visible', timeout=5000)
 
 
 def check_pages(browser, origin, width):
