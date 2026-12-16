@@ -1,89 +1,39 @@
-# Alex Davydov — Systems Gallery
-Status: active
+# Alex Davydov · Applied AI Engineer · Analytics Systems
 
-A minimal static site for exploring system patterns and mathematical visualizations, deployed on GitHub Pages.
+[davydov.my](https://davydov.my/) is my personal site about product analytics, experimentation and AI-assisted decisions. Most of the material is in Russian.
 
-## 🌍 Live site
+## Start with Analytics Office
 
-https://yzotop.github.io/alexdavydov.github.io/
+[Take the 90-second tour](https://davydov.my/office/#tour). A team has checked store 16. Fifteen late records put store 17 at the top of the ranking. Which parts of the previous review still hold?
 
-Deployed via GitHub Pages from `main` branch.
+The [browser demo](office/) uses synthetic data from 24 stores and runs on rules. [Explore the implementation](https://davydov.my/office/#engineering) or [follow the team’s day](https://davydov.my/office/#workday-example).
 
-## What This Is
+## Explore the site
 
-This repository contains a systems gallery inspired by Yan Holtz's approach, but focused on system patterns rather than chart types. The gallery is organized into five categories exploring different aspects of adaptive systems under uncertainty. The site is built with pure HTML, CSS, and JavaScript—no build tools or frameworks required.
+- [AI workshop](https://davydov.my/ai-first/workshop/) — exercises and interactive examples
+- [Writing](https://davydov.my/materials/) — analytics, experiments, monetization and AI
+- [About](https://davydov.my/about/) · [Teaching](https://davydov.my/teaching/) · [Work with me](https://davydov.my/companies/)
 
-## Gallery Categories
+## Local development
 
-The gallery is organized into five conceptual categories:
-
-1. **Distributions of States** — Explore how mass is arranged across possible states, without history or causality. Only the geometry of how mass is distributed.
-
-2. **Pressure & Reshaping** — How external forces reshape distributions. Constraints that compress, expand, or redirect mass across state space.
-
-3. **Transitions & Flows** — Movement between states. How systems evolve, migrate, or transform over time.
-
-4. **Time as State Space** — Temporal dimensions as coordinates. How sequences, histories, and trajectories form geometric structures.
-
-5. **Equilibrium & Breakdown** — Stable configurations and their failure modes. Points where systems hold, and thresholds where they collapse.
-
-## Running Locally
-
-### Option A: Direct File Opening
-Simply open `index.html` in your web browser. Note that some features may be limited when opening files directly (file:// protocol).
-
-### Option B: Local Server (Recommended)
-Run a simple HTTP server:
+From the repository root, serve the static files with Python 3.
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Then open `http://localhost:8000` in your browser.
+Open [the homepage](http://127.0.0.1:8000/). Internal links and assets use root-relative URLs.
 
-## Deployment
+Edit workshop selections in [assets/home-practice.json](assets/home-practice.json), then run `python3 scripts/render_home.py`. The script refreshes the marked blocks on the homepage.
 
-To deploy this site to GitHub Pages:
-
-1. **Create the repository**: Create a new GitHub repository. For a user/organization page, name it `username.github.io` (must match your GitHub username exactly). For a project page, use any repository name.
-
-2. **Push the code**: Push all files to the `main` branch of the repository.
-
-3. **Enable GitHub Pages**:
-   - Go to your repository settings
-   - Navigate to "Pages" in the left sidebar
-   - Under "Source", select "Deploy from a branch"
-   - Choose `main` branch and `/ (root)` folder
-   - Click "Save"
-
-4. **Access your site**: 
-   - For user/organization pages: `https://username.github.io`
-   - For project pages: `https://username.github.io/repository-name`
-   
-   This site is deployed as a project page at `https://yzotop.github.io/alexdavydov.github.io/`
-
-## Structure
-
-```
-alexdavydov.github.io/
-├── index.html                          # Main gallery entry point
-├── lab/
-│   ├── distributions/
-│   │   ├── index.html                  # Category index
-│   │   ├── uniform-1-100.html          # Normal distribution visualization
-│   │   └── divisors-1-100.html         # Divisors matrix visualization
-│   ├── pressure/
-│   │   └── index.html                  # Category index
-│   ├── transitions/
-│   │   └── index.html                  # Category index
-│   ├── time/
-│   │   └── index.html                  # Category index
-│   └── equilibrium/
-│       └── index.html                  # Category index
-└── README.md                           # This file
+```bash
+python3 scripts/render_home.py --check
+python3 scripts/test_site_structure.py
 ```
 
-### Архитектурные принципы
+See [Site QA](.github/workflows/site-qa.yml) for layout, link and publication checks.
+
+## Архитектурные принципы
 
 В проекте зафиксированы архитектурные паттерны,
 определяющие работу с данными, графиками, глоссарием и Decision-блоками.

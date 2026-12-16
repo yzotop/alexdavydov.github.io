@@ -16127,7 +16127,7 @@ function showTour() {
   const page=$('#tour');
   const crumbs=node('div','','ticket-crumbs');
   crumbs.append(link('← Планёрка',()=>tab('briefing')),engineeringLink());
-  const head=meetingHead('Вы директор сети из 24 магазинов','Экскурсия · около 90 секунд · учебные данные · без записи в журнал');
+  const head=meetingHead('Вы директор сети из 24 магазинов','Экскурсия · около 90 секунд · синтетические данные · без записи в журнал');
   const stage=node('section','','card tour-stage');
   const steps=node('div','','tour-steps');
   const labels=['Пересчёт','Обсуждение','Ваше решение'];
@@ -16147,14 +16147,14 @@ function showTour() {
       const table=node('table','','tour-table');
       table.append(node('caption','Рост к предыдущей неделе · 23 февраля – 1 марта 2026 · у. е.'));
       const header=table.createTHead().insertRow();
-      for (const value of ['Магазин','Сначала','После уточнения']) header.append(node('th',value));
+      for (const value of ['Магазин','V1 · сначала','V2 · после уточнения']) header.append(node('th',value));
       const body=table.createTBody();
       for (const [name,first,last] of [['№16',first16,last16],['№17',first17,last17]]) {
         const row=body.insertRow();
         row.append(node('th',name),node('td',signed(first),first===Math.max(first16,first17) ? 'tour-lead' : ''),
           node('td',signed(last),last===Math.max(last16,last17) ? 'tour-lead' : ''));
       }
-      content.append(table,node('p','Теперь у №17 рост на '+gap+' у. е. больше. Сверка №16 сохранилась в первой версии отчёта.','tour-result'));
+      content.append(table,node('p','Лидер сменился с №16 на №17. У №17 рост на '+gap+' у. е. больше. Сверка №16 сохранилась в первой версии отчёта.','tour-result'));
       next.append(link('Что говорит команда →',()=>draw(1),'primary tour-forward'));
     } else if (i===1) {
       title.textContent='Кто перепроверил вывод?';
@@ -16163,7 +16163,7 @@ function showTour() {
         ['AI-003','Расчёт','После уточнения у №17 рост составил '+signed(last17)+' у. е. По прежнему отчёту было '+signed(first17)+' у. е.'],
         ['AI-004','Проверка','Сверил разницу между магазинами. У №17 самый большой рост суммы. Чтобы узнать долю возвратов, нужны ещё и продажи.'],
         ['AI-002','Вопрос директору','На следующей неделе сравниваем тот же магазин или следуем за новым лидером? От этого зависит, какие данные запросить.']
-      ]),node('small','Учебный диалог по данным отчёта. Реплики подготовлены по правилам.'));
+      ]),node('small','Реплики заданы сценарием. Браузер подставляет данные отчёта без обращения к ИИ.'));
       next.append(link('Перейти к решению →',()=>draw(2),'primary tour-forward'));
     } else {
       title.textContent='Какой магазин взять для сравнения за 2–8 марта?';
@@ -16172,7 +16172,7 @@ function showTour() {
       const result=node('div','','tour-result');
       result.setAttribute('role','status');
       const choices=[
-        ['approve','Выбрать №17','Офис запросит суммы возвратов №17 за обе недели. Сверка №16 останется в истории. По одному росту нельзя восстановить сами суммы.'],
+        ['approve','Выбрать №17','По правилам сценария Офис запросит суммы возвратов №17 за обе недели. Сверка №16 останется в истории. По одному росту нельзя восстановить сами суммы.'],
         ['stale','Оставить №16','Проверка остановлена. №16 был первым по старой версии. Продолжить проверку именно №16 можно только с другой целью.'],
         ['wait','Запросить уточнение','Сравнение приостановлено. Укажите в задаче, чего ждёте и при каком условии вернётесь к выбору.']
       ];
@@ -16180,13 +16180,14 @@ function showTour() {
         const b=link(label,()=>draw(2,value),'tour-option');
         b.setAttribute('aria-pressed',String(choice===value));
         options.append(b);
-        if (value===choice) result.append(node('strong',label),node('p',text),node('small','Это пробный выбор. Записи в Офисе не изменились.'));
+        if (value===choice) result.append(node('strong',label),node('p',text),node('small','Пробный выбор проверил код в браузере. Журнал не изменился, запросы не отправлены.'));
       }
       content.append(options);
       if (choice) {
         content.append(result);
-        next.append(link('Открыть задачу №17 →',()=>openTask('returns'),'primary tour-task'),
-          link('Смотреть рабочий день →',()=>tab('workday','example')));
+        next.append(link('Как работает проверка →',()=>tab('engineering'),'primary tour-engineering'),
+          link('Пример рабочего дня →',()=>tab('workday','example'),'tour-day'));
+        if (choice==='approve') next.append(link('Открыть задачу №17 →',()=>openTask('returns'),'tour-task'));
       }
     }
     stage.replaceChildren(content,next);
@@ -16201,8 +16202,10 @@ function showTour() {
 function showEngineering() {
   const page=$('#engineering');
   const crumbs=node('div','','ticket-crumbs');
-  crumbs.append(link('← Планёрка',()=>tab('briefing')),tourLink());
-  const head=meetingHead('Как я это построил','Саша Давыдов · устройство аналитической системы на примере возвратов №17');
+  crumbs.append(link('← Планёрка',()=>tab('briefing')),tourLink(),
+    link('Пример рабочего дня →',()=>tab('workday','example'),'tour-day'));
+  const head=meetingHead('Как я это построил','Александр Давыдов · Applied AI Engineer · Analytics Systems');
+  const boundary=node('p','Рейтинг пересчитывает код. Директор выбирает магазин. Правило останавливает выбор №16 по устаревшей версии и сохраняет прежнюю проверку. В экскурсии ИИ не вызывается.','tour-result');
   const grid=node('div','','build-grid');
   const sections=[
     ['01 · Данные','Сохраняю обе версии отчёта','После 15 поздних записей я сравниваю две версии одной недели. Проверку №16 можно воспроизвести по старому срезу. Для нового сравнения нужны уточнённые данные.','Сверить версии',()=>tab('morning')],
@@ -16217,7 +16220,7 @@ function showEngineering() {
     block.append(node('small',label),node('h2',title),node('p',text),link(button+' →',open));
     grid.append(block);
   }
-  page.replaceChildren(crumbs,head,grid);
+  page.replaceChildren(crumbs,head,boundary,grid);
 }
 
 'use strict';

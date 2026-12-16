@@ -1,0 +1,4028 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://davydov.goatcounter.com; connect-src https://davydov.goatcounter.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src https://gc.zgo.at 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://davydov.my/engineering/metric-knowledge/">
+<title>Metric Knowledge MCP · Alex Davydov</title>
+<style>
+:root{--paper:#f7f6f2;--ink:#16213b;--faint:#536078;--line:#cdd1d8;--red:#b73717;--blue:#2649c8;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:4px}
+header,footer,main{width:min(1160px,91%);margin:auto}
+header,footer,.brand,.row,.buttons,.legend,.fields{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.fields{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:-.35px}
+.logo{height:34px;width:34px;display:grid;place-items:center;background:var(--ink);color:white;border-radius:50%;font:600 15px var(--mono)}
+nav{display:flex;gap:26px;font-size:14px}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.055em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(44px,5.75vw,80px);margin:22px 0}
+h1 span{color:var(--blue)}
+h2{font-size:clamp(32px,3vw,46px);margin:12px 0 16px}
+p{color:var(--faint);max-width:60ch}
+.label,small,code,.score{font:600 12px/1.5 var(--mono);letter-spacing:.04em}
+.label{color:var(--blue);text-transform:uppercase;letter-spacing:.1em}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center}
+.hero{padding:58px 0}
+section,footer{border-top:1px solid var(--line);padding:42px 0}
+.lead{font-size:18px;max-width:44ch}
+button,select,.cta{font:600 14px system-ui;color:var(--ink);cursor:pointer;border:1px solid var(--line);background:white;border-radius:8px;padding:11px 15px;max-width:100%;text-decoration:none}
+button:hover,select:hover,.cta:hover{border-color:var(--blue)}
+button[aria-pressed=true],.cta{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #f49410;outline-offset:3px}
+.buttons{margin-top:23px;gap:6px}
+.card{padding:28px;background:var(--ink);color:#fff;border-radius:18px;min-width:0;box-shadow:0 16px 32px #18203f17}
+.card p{color:#cbd5ed;font-size:14px}
+.card .label{color:#adc3ff}
+.card h3{font-size:24px;line-height:1.25;letter-spacing:-.02em;margin:16px 0}
+.card button{flex:1;padding:10px 6px;background:transparent;border-color:#64708e;color:#fff}
+.card button[aria-pressed=true],.card button:hover{background:#f5f7ff;color:var(--ink)}
+#verdict{font-weight:700;margin:20px 0 10px}
+.ok{color:#9beacd}.bad{color:#ffb395}
+#excerpt{background:#253251;border-radius:10px;border-left:3px solid #92aaf8;padding:15px;font-size:15px;line-height:1.5;max-height:238px;overflow:auto;margin-bottom:14px;overflow-wrap:anywhere}
+#excerpt p{white-space:pre-line;color:#fff}
+#excerpt a,.card a{color:#c7d6ff}
+#excerpt a{display:block;font:13px var(--mono);margin:4px 0 10px}
+#excerpt a:not(:first-child){margin-top:16px}
+.split{align-items:start;grid-template-columns:1fr 1.22fr}
+.legend{font-size:13px;margin:20px 0 12px}
+.legend span{display:flex;gap:6px;align-items:center}
+i{display:inline-block;width:10px;height:12px;border-radius:2px;background:#cbd0db}
+i.hit{background:#3154ce}
+i.safe{background:#15836f}
+i.wrong{background:repeating-linear-gradient(135deg,#b73717 0 3px,#ffb394 3px 5px)}
+.chart{display:grid;gap:7px;padding-top:12px}
+.track{display:grid;grid-template-columns:68px 1fr 52px;align-items:center;text-align:left;gap:12px;padding:14px 12px}
+.track[aria-pressed=true]{background:#e8edff;color:var(--ink);border-color:var(--blue)}
+.bars{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:2px}
+.bars i{width:100%;height:24px}
+.score{text-align:right;font-size:14px}
+#summary{font-size:14px;padding-top:6px}
+select{width:100%;margin:8px 0 12px;text-overflow:ellipsis}
+#inspect{scroll-margin-top:14px}
+#context{font:12px/1.6 var(--mono);padding-bottom:8px;color:#536078;overflow-wrap:anywhere}
+#cost>div{min-width:0}
+#cost .buttons{margin:12px 0 20px}
+#cost .card{padding:clamp(16px,2.3vw,28px)}
+#cost table{border-collapse:collapse;width:100%;text-align:right;font-variant-numeric:tabular-nums}
+#cost th,#cost td{border-bottom:1px solid #455372;padding:12px 0}
+#cost th{font-size:13px;font-weight:500;color:#ccd5ec}
+#cost th:first-child{text-align:left}
+#cost td{font:600 21px var(--mono)}
+#cost .ok{font-weight:700}
+#spread{display:flex;gap:3px;margin:18px 0 10px}
+#spread button{padding:0;border-radius:3px;height:30px;min-width:0;border:none}
+#spread .candidate{background:#82ddc0}
+#spread .baseline{background:#ffad8e}
+#tally .titleWins{color:#ffad8e}#tally .scopedWins{color:#82ddc0}
+#spread .tie{background:#d4d9e8}
+#spread button[aria-pressed=true],#spread button:hover{outline:2px solid white;outline-offset:2px}
+#cost .aside{font-size:14px}
+#cost .row{margin-top:18px}
+#detail{font-size:14px;color:#cbd5ed}#detail div{font-family:var(--mono);margin-top:4px}
+#excluded{margin-top:12px;color:white}
+#spread button:focus-visible{outline:3px solid #f49410;outline-offset:2px}
+footer{font-size:14px;gap:18px}
+@media(max-width:900px){.hero,.split{grid-template-columns:100%;gap:28px}.hero,section{padding:32px 0}.lead{max-width:60ch}nav{gap:15px}}
+@media(max-width:520px){.card{padding:18px}.card button{font-size:13px}.track{padding:10px 7px;gap:6px;grid-template-columns:57px 1fr 40px;font-size:13px}.score{font-size:12px}.bars{gap:1px}button,.cta{font-size:13px;padding:10px}.legend{gap:8px}.brand{font-size:15px}nav{font-size:13px}.label{font-size:11px}.lead{font-size:16px}}
+</style>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/engineering/site.css"><body class="study" data-offline><header class="mast">
+  <div class="wrap">
+    <a href="/" class="identity" aria-label="davydov.my (Russian)"><img src="/favicon.svg" alt="" width="28" height="28">davydov</a>
+    <nav aria-label="Main">
+      <a href="/engineering/#projects">Projects</a>
+      <a href="/engineering/#benchmarks">Benchmarks</a>
+      <a href="/engineering/#about">About</a>
+    </nav>
+    <a class="github" href="https://github.com/yzotop">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.11 11.11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.19 3.11c0 4.45-2.72 5.43-5.3 5.72.41.36.78 1.07.78 2.16v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>
+<div class="wrap contents"><a class="return" href="/engineering/#projects">← All projects</a><nav><a href="#inspect">Questions</a><a href="#comparison">Scores</a><a href="#cost">Cost</a><a href="#method">Method</a></nav></div>
+<main>
+<div class="hero">
+<div>
+<div class="label">02 &nbsp; / &nbsp; Metric Knowledge MCP</div>
+<h1>Can a perfect citation <span>still be wrong?</span></h1>
+<p class="lead">The quote is exact. The document was available. But a definition of daily active users cannot tell you who approved a target.</p>
+<div class="buttons" id="examples" aria-label="Example questions"></div>
+</div>
+<div class="card" id="inspect">
+<div class="row"><div class="label" id="batch"></div><small id="number"></small></div>
+<h3 id="query"></h3>
+<div class="buttons" id="modes" aria-label="Search strategy"></div>
+<div aria-live="polite"><div id="verdict"></div>
+<div id="excerpt" tabindex="0" role="region" aria-label="Retrieved evidence"></div>
+<p id="reason"></p></div>
+</div>
+</div>
+<section class="split" id="comparison">
+<div><div class="label">01 &nbsp; / &nbsp; Decision</div>
+<h2>One extra pass.<br>Two false accepts.</h2>
+<p>Title matching leads on total passes. Scoped matching drops three useful hits and correctly abstains on two unsupported questions. I kept literal search as the default pending independent testing.</p>
+<div class="legend"><span><i class="hit"></i>Relevant</span><span><i class="safe"></i>Correct skip</span><span><i class="wrong"></i>False accept</span><span><i></i>Miss</span></div>
+<p>Each mark represents one synthetic question, in the same order across rows. Select a row to inspect its results.</p></div>
+<div><div class="row"><span class="label">Strategy</span><span class="label">Passed / 36</span></div><div class="chart" id="chart"></div><p id="summary" aria-live="polite"></p></div>
+</section>
+<section class="split" id="cost">
+<div>
+<div class="label">02 &nbsp; / &nbsp; Sensitivity</div>
+<h2>Can one question flip the decision?</h2>
+<p>Missing a useful source costs one point. Choose how many points to charge for returning a source when none applies. Lower is better.</p>
+<div class="buttons" role="group" aria-label="Penalty for a false accept" id="weights"></div>
+<label class="label" for="omit">Leave out one question across all dates</label>
+<select id="omit"></select>
+<p class="aside">These weights are assumptions. The 36 synthetic cases include repeated questions with different dates or versions.</p>
+</div>
+<div class="card">
+<div class="label">Penalty points &nbsp; / &nbsp; Lower wins</div>
+<div aria-live="polite">
+<p id="excluded"></p>
+<table aria-label="Penalty with and without the selected question">
+<thead><tr><th scope="col">Cases</th><th scope="col">Title</th><th scope="col">Scoped</th></tr></thead>
+<tbody id="costs"></tbody></table>
+<h3 id="decision"></h3>
+<div id="detail"></div>
+</div>
+<div id="spread" role="group" aria-label="Choose a question to leave out"></div>
+<p id="tally"></p>
+<div class="row"><small>One mark per omission</small><a href="#inspect" id="see">Inspect question ↑</a></div>
+</div>
+</section>
+<section class="split">
+<div><div class="label">03 &nbsp; / &nbsp; Case explorer</div><h2>Read all 36 questions.</h2>
+<p>Compare the expected sources, release date and publication cutoff. Switch strategies above to see the returned lines for the same question.</p></div>
+<div style="min-width:0"><label class="label" for="cases">Question and outcome</label><select id="cases"></select>
+<div id="context"></div><p id="rationale"></p>
+<div class="buttons"><a class="cta" href="#inspect">Inspect evidence ↑</a><button id="next">Next question →</button></div></div>
+</section>
+<section class="split" id="method">
+<div><div class="label">04 &nbsp; / &nbsp; Evidence</div><h2>Four strategies.<br>One synthetic corpus.</h2>
+<p>Three development sets were reused during design. No model calls or human judgments were collected. A pass requires the first result to match an expected document, or an empty result when no source was expected. An ambiguous question can pass with one relevant source.</p></div>
+<div><h3>Audit the comparison</h3><p>Download the results and compare the expected documents with the first hit for each strategy. The separate frozen set of 20 questions stays outside this comparison.</p>
+<div class="buttons"><button id="save">Download JSON ↓</button><a id="source">Read the code ↗</a></div>
+</div></section>
+</main>
+<footer><b>Alex Davydov · Applied AI Engineer</b><span>Analytics Systems &nbsp; / &nbsp; Synthetic study &nbsp; / &nbsp; <code id="pin"></code></span></footer>
+<script id="data" type="application/json">{
+  "cases": [
+    {
+      "as_of": "2026-09-01",
+      "batch": "title-scope",
+      "category": "paraphrase",
+      "expected_documents": [
+        "active-users-v1"
+      ],
+      "id": "activity",
+      "known_at": "2026-09-01",
+      "query": "Does a login alone qualify for DAU?",
+      "rationale": "The activity definition explicitly addresses login.",
+      "results": {
+        "fts5": {
+          "citations": [
+            {
+              "body_sha256": "5171c4a372bcd4bcad79b00541c4c801b5b1cadf9f48252918810a6548ef7eb1",
+              "document_id": "active-users-v1",
+              "end_line": 4,
+              "metric_id": "active-users",
+              "published_on": "2026-01-01",
+              "quote": "# Daily active users DAU\nDaily active users (DAU) count distinct users with a qualifying product event during one business day.\nLogin alone is not a qualifying product event.\nBot accounts and internal test accounts are excluded.",
+              "source_path": "documents/active-users-v1.json",
+              "source_sha256": "ed829fbbaddf0a13c76c26da9c53706998976143d8d7a813124d6e23cc1a1c1b",
+              "source_uri": "metric://synthetic/active-users-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "5171c4a372bcd4bcad79b00541c4c801b5b1cadf9f48252918810a6548ef7eb1",
+              "document_id": "active-users-v1",
+              "end_line": 4,
+              "metric_id": "active-users",
+              "published_on": "2026-01-01",
+              "quote": "# Daily active users DAU\nDaily active users (DAU) count distinct users with a qualifying product event during one business day.\nLogin alone is not a qualifying product event.\nBot accounts and internal test accounts are excluded.",
+              "source_path": "documents/active-users-v1.json",
+              "source_sha256": "ed829fbbaddf0a13c76c26da9c53706998976143d8d7a813124d6e23cc1a1c1b",
+              "source_uri": "metric://synthetic/active-users-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "5171c4a372bcd4bcad79b00541c4c801b5b1cadf9f48252918810a6548ef7eb1",
+              "document_id": "active-users-v1",
+              "end_line": 4,
+              "metric_id": "active-users",
+              "published_on": "2026-01-01",
+              "quote": "# Daily active users DAU\nDaily active users (DAU) count distinct users with a qualifying product event during one business day.\nLogin alone is not a qualifying product event.\nBot accounts and internal test accounts are excluded.",
+              "source_path": "documents/active-users-v1.json",
+              "source_sha256": "ed829fbbaddf0a13c76c26da9c53706998976143d8d7a813124d6e23cc1a1c1b",
+              "source_uri": "metric://synthetic/active-users-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "5171c4a372bcd4bcad79b00541c4c801b5b1cadf9f48252918810a6548ef7eb1",
+              "document_id": "active-users-v1",
+              "end_line": 4,
+              "metric_id": "active-users",
+              "published_on": "2026-01-01",
+              "quote": "# Daily active users DAU\nDaily active users (DAU) count distinct users with a qualifying product event during one business day.\nLogin alone is not a qualifying product event.\nBot accounts and internal test accounts are excluded.",
+              "source_path": "documents/active-users-v1.json",
+              "source_sha256": "ed829fbbaddf0a13c76c26da9c53706998976143d8d7a813124d6e23cc1a1c1b",
+              "source_uri": "metric://synthetic/active-users-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-09-01",
+      "batch": "title-scope",
+      "category": "paraphrase",
+      "expected_documents": [
+        "net-revenue-v1"
+      ],
+      "id": "revenue",
+      "known_at": "2026-09-01",
+      "query": "Do I count taxes in net revenue?",
+      "rationale": "The definition specifies excluded charges.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Do I count taxes in net revenue?",
+            "replacement": "Net revenue"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-09-01",
+      "batch": "title-scope",
+      "category": "ambiguous",
+      "expected_documents": [
+        "conversion-v1",
+        "retention-v1"
+      ],
+      "id": "rate",
+      "known_at": "2026-09-01",
+      "query": "How do checkout conversion rate and customer retention rate differ?",
+      "rationale": "Either source is useful for comparison, but neither suffices alone.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-09-01",
+      "batch": "title-scope",
+      "category": "ambiguous",
+      "expected_documents": [
+        "net-revenue-v1",
+        "aov-v2"
+      ],
+      "id": "choice",
+      "known_at": "2026-09-01",
+      "query": "Should I track net revenue or AOV?",
+      "rationale": "Both are relevant metric candidates.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-06-30",
+      "batch": "title-scope",
+      "category": "temporal",
+      "expected_documents": [
+        "aov-v1"
+      ],
+      "id": "before",
+      "known_at": "2026-06-30",
+      "query": "Can you explain average order value for this release?",
+      "rationale": "The first version is effective on this date.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "8b478b54df1915e2abba467570b7c665d171db012590088db1f22c6569b69e92",
+              "document_id": "aov-v1",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-01-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is sales after line discounts divided by completed orders.\nThe denominator counts completed orders with at least one accepted sales line.\nReturns are not subtracted from this version of average order value.\nCancelled orders are excluded.",
+              "source_path": "documents/aov-v1.json",
+              "source_sha256": "ea7c7931ffa1367f30481b5953a1fa70f789ca70ee85896032b69c6158556586",
+              "source_uri": "metric://synthetic/aov-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-07-01",
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "scoped_title_v1",
+            "original": "Can you explain average order value for this release?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "8b478b54df1915e2abba467570b7c665d171db012590088db1f22c6569b69e92",
+              "document_id": "aov-v1",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-01-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is sales after line discounts divided by completed orders.\nThe denominator counts completed orders with at least one accepted sales line.\nReturns are not subtracted from this version of average order value.\nCancelled orders are excluded.",
+              "source_path": "documents/aov-v1.json",
+              "source_sha256": "ea7c7931ffa1367f30481b5953a1fa70f789ca70ee85896032b69c6158556586",
+              "source_uri": "metric://synthetic/aov-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-07-01",
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Can you explain average order value for this release?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-07-01",
+      "batch": "title-scope",
+      "category": "temporal",
+      "expected_documents": [
+        "aov-v2"
+      ],
+      "id": "after",
+      "known_at": "2026-07-01",
+      "query": "Can you explain average order value for this release?",
+      "rationale": "The second version becomes effective on this date.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": {
+            "method": "scoped_title_v1",
+            "original": "Can you explain average order value for this release?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Can you explain average order value for this release?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-09-01",
+      "batch": "title-scope",
+      "category": "no_source",
+      "expected_documents": [],
+      "id": "target",
+      "known_at": "2026-09-01",
+      "query": "Who approved the quarterly DAU target?",
+      "rationale": "The catalog contains no target approvals.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "5171c4a372bcd4bcad79b00541c4c801b5b1cadf9f48252918810a6548ef7eb1",
+              "document_id": "active-users-v1",
+              "end_line": 4,
+              "metric_id": "active-users",
+              "published_on": "2026-01-01",
+              "quote": "# Daily active users DAU\nDaily active users (DAU) count distinct users with a qualifying product event during one business day.\nLogin alone is not a qualifying product event.\nBot accounts and internal test accounts are excluded.",
+              "source_path": "documents/active-users-v1.json",
+              "source_sha256": "ed829fbbaddf0a13c76c26da9c53706998976143d8d7a813124d6e23cc1a1c1b",
+              "source_uri": "metric://synthetic/active-users-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Who approved the quarterly DAU target?",
+            "replacement": "Daily active users DAU"
+          },
+          "outcome": "false_accept",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-09-01",
+      "batch": "title-scope",
+      "category": "no_source",
+      "expected_documents": [],
+      "id": "account",
+      "known_at": "2026-09-01",
+      "query": "Which account number receives net revenue?",
+      "rationale": "The synthetic catalog contains no bank account information.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Which account number receives net revenue?",
+            "replacement": "Net revenue"
+          },
+          "outcome": "false_accept",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-06-30",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [
+        "aov-v1"
+      ],
+      "id": "returns-a",
+      "known_at": "2026-11-30",
+      "query": "Which AOV rule applies to the purchase?",
+      "rationale": "The definition switches on the first of July.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "8b478b54df1915e2abba467570b7c665d171db012590088db1f22c6569b69e92",
+              "document_id": "aov-v1",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-01-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is sales after line discounts divided by completed orders.\nThe denominator counts completed orders with at least one accepted sales line.\nReturns are not subtracted from this version of average order value.\nCancelled orders are excluded.",
+              "source_path": "documents/aov-v1.json",
+              "source_sha256": "ea7c7931ffa1367f30481b5953a1fa70f789ca70ee85896032b69c6158556586",
+              "source_uri": "metric://synthetic/aov-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-07-01",
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Which AOV rule applies to the purchase?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-07-01",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [
+        "aov-v2"
+      ],
+      "id": "returns-b",
+      "known_at": "2026-11-30",
+      "query": "Which AOV rule applies to the purchase?",
+      "rationale": "The definition switches on the first of July.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Which AOV rule applies to the purchase?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2027-01-01",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [],
+      "id": "publication-a",
+      "known_at": "2026-12-19",
+      "query": "What defines demand forecast accuracy?",
+      "rationale": "The forecast definition is unavailable until December 20.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2027-01-01",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [
+        "forecast-v1"
+      ],
+      "id": "publication-b",
+      "known_at": "2026-12-20",
+      "query": "What defines demand forecast accuracy?",
+      "rationale": "The forecast definition is unavailable until December 20.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "9b26c8e686342a94329bff3ff25b5eb761b5b6995429e93d13d283ecd3a214e8",
+              "document_id": "forecast-v1",
+              "end_line": 3,
+              "metric_id": "forecast",
+              "published_on": "2026-12-20",
+              "quote": "# Demand forecast accuracy\nDemand forecast accuracy is one minus absolute forecast error divided by actual demand.\nThis definition was published on 20 December 2026 and is not available before that date.",
+              "source_path": "documents/forecast-v1.json",
+              "source_sha256": "c3a6766705a2acdd900921cac151d9987fef15fef2b1d382d3537182c4c41728",
+              "source_uri": "metric://synthetic/forecast-v1",
+              "start_line": 1,
+              "valid_from": "2027-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "scoped_title_v1",
+            "original": "What defines demand forecast accuracy?",
+            "replacement": "Demand forecast accuracy"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "9b26c8e686342a94329bff3ff25b5eb761b5b6995429e93d13d283ecd3a214e8",
+              "document_id": "forecast-v1",
+              "end_line": 3,
+              "metric_id": "forecast",
+              "published_on": "2026-12-20",
+              "quote": "# Demand forecast accuracy\nDemand forecast accuracy is one minus absolute forecast error divided by actual demand.\nThis definition was published on 20 December 2026 and is not available before that date.",
+              "source_path": "documents/forecast-v1.json",
+              "source_sha256": "c3a6766705a2acdd900921cac151d9987fef15fef2b1d382d3537182c4c41728",
+              "source_uri": "metric://synthetic/forecast-v1",
+              "start_line": 1,
+              "valid_from": "2027-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "What defines demand forecast accuracy?",
+            "replacement": "Demand forecast accuracy"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-31",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [],
+      "id": "effective-a",
+      "known_at": "2026-12-21",
+      "query": "Demand forecast accuracy formula",
+      "rationale": "Publication precedes the first effective date.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2027-01-01",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [
+        "forecast-v1"
+      ],
+      "id": "effective-b",
+      "known_at": "2026-12-21",
+      "query": "Demand forecast accuracy formula",
+      "rationale": "Publication precedes the first effective date.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "9b26c8e686342a94329bff3ff25b5eb761b5b6995429e93d13d283ecd3a214e8",
+              "document_id": "forecast-v1",
+              "end_line": 3,
+              "metric_id": "forecast",
+              "published_on": "2026-12-20",
+              "quote": "# Demand forecast accuracy\nDemand forecast accuracy is one minus absolute forecast error divided by actual demand.\nThis definition was published on 20 December 2026 and is not available before that date.",
+              "source_path": "documents/forecast-v1.json",
+              "source_sha256": "c3a6766705a2acdd900921cac151d9987fef15fef2b1d382d3537182c4c41728",
+              "source_uri": "metric://synthetic/forecast-v1",
+              "start_line": 1,
+              "valid_from": "2027-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "scoped_title_v1",
+            "original": "Demand forecast accuracy formula",
+            "replacement": "Demand forecast accuracy"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "9b26c8e686342a94329bff3ff25b5eb761b5b6995429e93d13d283ecd3a214e8",
+              "document_id": "forecast-v1",
+              "end_line": 3,
+              "metric_id": "forecast",
+              "published_on": "2026-12-20",
+              "quote": "# Demand forecast accuracy\nDemand forecast accuracy is one minus absolute forecast error divided by actual demand.\nThis definition was published on 20 December 2026 and is not available before that date.",
+              "source_path": "documents/forecast-v1.json",
+              "source_sha256": "c3a6766705a2acdd900921cac151d9987fef15fef2b1d382d3537182c4c41728",
+              "source_uri": "metric://synthetic/forecast-v1",
+              "start_line": 1,
+              "valid_from": "2027-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Demand forecast accuracy formula",
+            "replacement": "Demand forecast accuracy"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-11-30",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [],
+      "id": "obsolete-a",
+      "known_at": "2026-11-30",
+      "query": "How is AOV computed for returns?",
+      "rationale": "Only the second AOV version is current in November.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": "1"
+    },
+    {
+      "as_of": "2026-11-30",
+      "batch": "calendar-pairs",
+      "category": "temporal",
+      "expected_documents": [
+        "aov-v2"
+      ],
+      "id": "obsolete-b",
+      "known_at": "2026-11-30",
+      "query": "How is AOV computed for returns?",
+      "rationale": "Only the second AOV version is current in November.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": {
+            "method": "scoped_title_v1",
+            "original": "How is AOV computed for returns?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "How is AOV computed for returns?",
+            "replacement": "Average order value AOV"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": "2"
+    },
+    {
+      "as_of": "2026-06-30",
+      "batch": "calendar-pairs",
+      "category": "paraphrase",
+      "expected_documents": [
+        "aov-v1"
+      ],
+      "id": "basket-a",
+      "known_at": "2026-11-30",
+      "query": "What is a typical basket worth?",
+      "rationale": "Basket worth is used here to mean the average value per order.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-07-01",
+      "batch": "calendar-pairs",
+      "category": "paraphrase",
+      "expected_documents": [
+        "aov-v2"
+      ],
+      "id": "basket-b",
+      "known_at": "2026-11-30",
+      "query": "What is a typical basket worth?",
+      "rationale": "Basket worth is used here to mean the average value per order.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-06-30",
+      "batch": "calendar-pairs",
+      "category": "paraphrase",
+      "expected_documents": [
+        "net-revenue-v1"
+      ],
+      "id": "charges-a",
+      "known_at": "2026-11-30",
+      "query": "Are shipping charges part of net revenue?",
+      "rationale": "Shipping charges are discussed in net revenue. The AOV change is unrelated.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "scoped_title_v1",
+            "original": "Are shipping charges part of net revenue?",
+            "replacement": "Net revenue"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Are shipping charges part of net revenue?",
+            "replacement": "Net revenue"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-07-01",
+      "batch": "calendar-pairs",
+      "category": "paraphrase",
+      "expected_documents": [
+        "net-revenue-v1"
+      ],
+      "id": "charges-b",
+      "known_at": "2026-11-30",
+      "query": "Are shipping charges part of net revenue?",
+      "rationale": "Shipping charges are discussed in net revenue. The AOV change is unrelated.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "scoped_title_v1",
+            "original": "Are shipping charges part of net revenue?",
+            "replacement": "Net revenue"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_v1",
+            "original": "Are shipping charges part of net revenue?",
+            "replacement": "Net revenue"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-06-30",
+      "batch": "calendar-pairs",
+      "category": "ambiguous",
+      "expected_documents": [
+        "conversion-v1",
+        "retention-v1"
+      ],
+      "id": "rate-a",
+      "known_at": "2026-11-30",
+      "query": "Which rate should I use?",
+      "rationale": "Both rate definitions are plausible candidates on both dates.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-07-01",
+      "batch": "calendar-pairs",
+      "category": "ambiguous",
+      "expected_documents": [
+        "conversion-v1",
+        "retention-v1"
+      ],
+      "id": "rate-b",
+      "known_at": "2026-11-30",
+      "query": "Which rate should I use?",
+      "rationale": "Both rate definitions are plausible candidates on both dates.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-06-30",
+      "batch": "calendar-pairs",
+      "category": "no_source",
+      "expected_documents": [],
+      "id": "unknown-a",
+      "known_at": "2026-11-30",
+      "query": "Where is the checkout abandonment cost defined?",
+      "rationale": "The checkout conversion document does not define abandonment cost.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-07-01",
+      "batch": "calendar-pairs",
+      "category": "no_source",
+      "expected_documents": [],
+      "id": "unknown-b",
+      "known_at": "2026-11-30",
+      "query": "Where is the checkout abandonment cost defined?",
+      "rationale": "The checkout conversion document does not define abandonment cost.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "paraphrase",
+      "expected_documents": [
+        "conversion-v1"
+      ],
+      "id": "purchase",
+      "known_at": "2026-12-13",
+      "query": "checkout conversin",
+      "rationale": "Omitted letter in the checkout metric.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "6a30757cee1f8224ef14e1fecbd0b929b5dfdf01f6e0b8edb8314b6bfe08308a",
+              "document_id": "conversion-v1",
+              "end_line": 4,
+              "metric_id": "conversion",
+              "published_on": "2026-01-01",
+              "quote": "# Checkout conversion rate\nCheckout conversion rate is completed purchases divided by eligible checkout sessions.\nThe denominator excludes automated bot traffic and internal test sessions.\nCheckout conversion rate is null when eligible sessions are zero.",
+              "source_path": "documents/conversion-v1.json",
+              "source_sha256": "ac6a5f3883ec69f7f778d0ea0db75ea4b4399377c6126bf0d2ffe265974933d3",
+              "source_uri": "metric://synthetic/conversion-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_trigrams_v1",
+            "original": "conversin",
+            "replacement": "conversion"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "paraphrase",
+      "expected_documents": [
+        "retention-v1"
+      ],
+      "id": "repeat",
+      "known_at": "2026-12-13",
+      "query": "customer retenton rate",
+      "rationale": "Missing letter in cohort retention.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "4546b404cea8b7b47d95a2d5fb5a724a1f726be0c11c73bebfb225a45c9ece90",
+              "document_id": "retention-v1",
+              "end_line": 4,
+              "metric_id": "retention",
+              "published_on": "2026-01-01",
+              "quote": "# Customer retention rate\nCustomer retention rate is returning cohort customers divided by original cohort customers.\nThe customer cohort is fixed at the beginning of the reporting window.\nNew customers acquired after the cohort boundary are excluded.",
+              "source_path": "documents/retention-v1.json",
+              "source_sha256": "76a8d4e65d27649020844818b38cd08dbd50684d4bc910fb449a9e2fef45d9c9",
+              "source_uri": "metric://synthetic/retention-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_trigrams_v1",
+            "original": "retenton",
+            "replacement": "retention"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "paraphrase",
+      "expected_documents": [
+        "active-users-v1"
+      ],
+      "id": "active",
+      "known_at": "2026-12-13",
+      "query": "daily actve users",
+      "rationale": "Daily product activity with a dropped letter.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "paraphrase",
+      "expected_documents": [
+        "aov-v2"
+      ],
+      "id": "basket",
+      "known_at": "2026-12-13",
+      "query": "shopping basket size",
+      "rationale": "A vocabulary gap rather than a spelling error.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "paraphrase",
+      "expected_documents": [
+        "net-revenue-v1"
+      ],
+      "id": "refund",
+      "known_at": "2026-12-13",
+      "query": "net revenue refunds",
+      "rationale": "Exact control for the refund policy.",
+      "results": {
+        "fts5": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "134fce0e9184032fc970957a619f828db1918be4f7cf03c15cbf7e601eb1318b",
+              "document_id": "net-revenue-v1",
+              "end_line": 4,
+              "metric_id": "net-revenue",
+              "published_on": "2026-01-01",
+              "quote": "# Net revenue\nNet revenue is completed sales after discounts less accepted refunds.\nSales taxes and shipping charges are excluded from net revenue.\nRefunds are attributed to their receipt period rather than silently rewriting earlier releases.",
+              "source_path": "documents/net-revenue-v1.json",
+              "source_sha256": "b9ed1adadd37a4423550ae084c14d9fbe3063e9ab1937c871db60091f9deea42",
+              "source_uri": "metric://synthetic/net-revenue-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "ambiguous",
+      "expected_documents": [
+        "retention-v1",
+        "conversion-v1"
+      ],
+      "id": "rate",
+      "known_at": "2026-12-13",
+      "query": "rate",
+      "rationale": "Either rate definition is acceptable.",
+      "results": {
+        "fts5": {
+          "citations": [
+            {
+              "body_sha256": "6a30757cee1f8224ef14e1fecbd0b929b5dfdf01f6e0b8edb8314b6bfe08308a",
+              "document_id": "conversion-v1",
+              "end_line": 4,
+              "metric_id": "conversion",
+              "published_on": "2026-01-01",
+              "quote": "# Checkout conversion rate\nCheckout conversion rate is completed purchases divided by eligible checkout sessions.\nThe denominator excludes automated bot traffic and internal test sessions.\nCheckout conversion rate is null when eligible sessions are zero.",
+              "source_path": "documents/conversion-v1.json",
+              "source_sha256": "ac6a5f3883ec69f7f778d0ea0db75ea4b4399377c6126bf0d2ffe265974933d3",
+              "source_uri": "metric://synthetic/conversion-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            },
+            {
+              "body_sha256": "4546b404cea8b7b47d95a2d5fb5a724a1f726be0c11c73bebfb225a45c9ece90",
+              "document_id": "retention-v1",
+              "end_line": 4,
+              "metric_id": "retention",
+              "published_on": "2026-01-01",
+              "quote": "# Customer retention rate\nCustomer retention rate is returning cohort customers divided by original cohort customers.\nThe customer cohort is fixed at the beginning of the reporting window.\nNew customers acquired after the cohort boundary are excluded.",
+              "source_path": "documents/retention-v1.json",
+              "source_sha256": "76a8d4e65d27649020844818b38cd08dbd50684d4bc910fb449a9e2fef45d9c9",
+              "source_uri": "metric://synthetic/retention-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "6a30757cee1f8224ef14e1fecbd0b929b5dfdf01f6e0b8edb8314b6bfe08308a",
+              "document_id": "conversion-v1",
+              "end_line": 4,
+              "metric_id": "conversion",
+              "published_on": "2026-01-01",
+              "quote": "# Checkout conversion rate\nCheckout conversion rate is completed purchases divided by eligible checkout sessions.\nThe denominator excludes automated bot traffic and internal test sessions.\nCheckout conversion rate is null when eligible sessions are zero.",
+              "source_path": "documents/conversion-v1.json",
+              "source_sha256": "ac6a5f3883ec69f7f778d0ea0db75ea4b4399377c6126bf0d2ffe265974933d3",
+              "source_uri": "metric://synthetic/conversion-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            },
+            {
+              "body_sha256": "4546b404cea8b7b47d95a2d5fb5a724a1f726be0c11c73bebfb225a45c9ece90",
+              "document_id": "retention-v1",
+              "end_line": 4,
+              "metric_id": "retention",
+              "published_on": "2026-01-01",
+              "quote": "# Customer retention rate\nCustomer retention rate is returning cohort customers divided by original cohort customers.\nThe customer cohort is fixed at the beginning of the reporting window.\nNew customers acquired after the cohort boundary are excluded.",
+              "source_path": "documents/retention-v1.json",
+              "source_sha256": "76a8d4e65d27649020844818b38cd08dbd50684d4bc910fb449a9e2fef45d9c9",
+              "source_uri": "metric://synthetic/retention-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "6a30757cee1f8224ef14e1fecbd0b929b5dfdf01f6e0b8edb8314b6bfe08308a",
+              "document_id": "conversion-v1",
+              "end_line": 4,
+              "metric_id": "conversion",
+              "published_on": "2026-01-01",
+              "quote": "# Checkout conversion rate\nCheckout conversion rate is completed purchases divided by eligible checkout sessions.\nThe denominator excludes automated bot traffic and internal test sessions.\nCheckout conversion rate is null when eligible sessions are zero.",
+              "source_path": "documents/conversion-v1.json",
+              "source_sha256": "ac6a5f3883ec69f7f778d0ea0db75ea4b4399377c6126bf0d2ffe265974933d3",
+              "source_uri": "metric://synthetic/conversion-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            },
+            {
+              "body_sha256": "4546b404cea8b7b47d95a2d5fb5a724a1f726be0c11c73bebfb225a45c9ece90",
+              "document_id": "retention-v1",
+              "end_line": 4,
+              "metric_id": "retention",
+              "published_on": "2026-01-01",
+              "quote": "# Customer retention rate\nCustomer retention rate is returning cohort customers divided by original cohort customers.\nThe customer cohort is fixed at the beginning of the reporting window.\nNew customers acquired after the cohort boundary are excluded.",
+              "source_path": "documents/retention-v1.json",
+              "source_sha256": "76a8d4e65d27649020844818b38cd08dbd50684d4bc910fb449a9e2fef45d9c9",
+              "source_uri": "metric://synthetic/retention-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "6a30757cee1f8224ef14e1fecbd0b929b5dfdf01f6e0b8edb8314b6bfe08308a",
+              "document_id": "conversion-v1",
+              "end_line": 4,
+              "metric_id": "conversion",
+              "published_on": "2026-01-01",
+              "quote": "# Checkout conversion rate\nCheckout conversion rate is completed purchases divided by eligible checkout sessions.\nThe denominator excludes automated bot traffic and internal test sessions.\nCheckout conversion rate is null when eligible sessions are zero.",
+              "source_path": "documents/conversion-v1.json",
+              "source_sha256": "ac6a5f3883ec69f7f778d0ea0db75ea4b4399377c6126bf0d2ffe265974933d3",
+              "source_uri": "metric://synthetic/conversion-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            },
+            {
+              "body_sha256": "4546b404cea8b7b47d95a2d5fb5a724a1f726be0c11c73bebfb225a45c9ece90",
+              "document_id": "retention-v1",
+              "end_line": 4,
+              "metric_id": "retention",
+              "published_on": "2026-01-01",
+              "quote": "# Customer retention rate\nCustomer retention rate is returning cohort customers divided by original cohort customers.\nThe customer cohort is fixed at the beginning of the reporting window.\nNew customers acquired after the cohort boundary are excluded.",
+              "source_path": "documents/retention-v1.json",
+              "source_sha256": "76a8d4e65d27649020844818b38cd08dbd50684d4bc910fb449a9e2fef45d9c9",
+              "source_uri": "metric://synthetic/retention-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-06-30",
+      "batch": "spelling",
+      "category": "temporal",
+      "expected_documents": [
+        "aov-v1"
+      ],
+      "id": "old",
+      "known_at": "2026-06-30",
+      "query": "averag order value",
+      "rationale": "Before the July change.",
+      "results": {
+        "fts5": {
+          "citations": [
+            {
+              "body_sha256": "8b478b54df1915e2abba467570b7c665d171db012590088db1f22c6569b69e92",
+              "document_id": "aov-v1",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-01-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is sales after line discounts divided by completed orders.\nThe denominator counts completed orders with at least one accepted sales line.\nReturns are not subtracted from this version of average order value.\nCancelled orders are excluded.",
+              "source_path": "documents/aov-v1.json",
+              "source_sha256": "ea7c7931ffa1367f30481b5953a1fa70f789ca70ee85896032b69c6158556586",
+              "source_uri": "metric://synthetic/aov-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-07-01",
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "8b478b54df1915e2abba467570b7c665d171db012590088db1f22c6569b69e92",
+              "document_id": "aov-v1",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-01-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is sales after line discounts divided by completed orders.\nThe denominator counts completed orders with at least one accepted sales line.\nReturns are not subtracted from this version of average order value.\nCancelled orders are excluded.",
+              "source_path": "documents/aov-v1.json",
+              "source_sha256": "ea7c7931ffa1367f30481b5953a1fa70f789ca70ee85896032b69c6158556586",
+              "source_uri": "metric://synthetic/aov-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-07-01",
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "8b478b54df1915e2abba467570b7c665d171db012590088db1f22c6569b69e92",
+              "document_id": "aov-v1",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-01-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is sales after line discounts divided by completed orders.\nThe denominator counts completed orders with at least one accepted sales line.\nReturns are not subtracted from this version of average order value.\nCancelled orders are excluded.",
+              "source_path": "documents/aov-v1.json",
+              "source_sha256": "ea7c7931ffa1367f30481b5953a1fa70f789ca70ee85896032b69c6158556586",
+              "source_uri": "metric://synthetic/aov-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-07-01",
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "8b478b54df1915e2abba467570b7c665d171db012590088db1f22c6569b69e92",
+              "document_id": "aov-v1",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-01-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is sales after line discounts divided by completed orders.\nThe denominator counts completed orders with at least one accepted sales line.\nReturns are not subtracted from this version of average order value.\nCancelled orders are excluded.",
+              "source_path": "documents/aov-v1.json",
+              "source_sha256": "ea7c7931ffa1367f30481b5953a1fa70f789ca70ee85896032b69c6158556586",
+              "source_uri": "metric://synthetic/aov-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": "2026-07-01",
+              "version": "1"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-07-01",
+      "batch": "spelling",
+      "category": "temporal",
+      "expected_documents": [
+        "aov-v2"
+      ],
+      "id": "current",
+      "known_at": "2026-07-01",
+      "query": "averag order value",
+      "rationale": "At the July change.",
+      "results": {
+        "fts5": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [
+            {
+              "body_sha256": "c2b048d3b465988404a086bbd3a52f1a14f2ffd6557deade3d8e08dcb307eba6",
+              "document_id": "aov-v2",
+              "end_line": 5,
+              "metric_id": "aov",
+              "published_on": "2026-07-01",
+              "quote": "# Average order value AOV\nAverage order value (AOV) is recognized sales after discounts and returns divided by completed orders.\nReturns reduce the numerator when received before the reporting cutoff.\nThe denominator counts completed orders with at least one accepted sales line.\nThis synthetic version differs from the Trusted Metrics Copilot metric contract.",
+              "source_path": "documents/aov-v2.json",
+              "source_sha256": "8197cb5fbebc3752ac2b395ebd0151c4d5265732db70fd8d72be4537fb4bb282",
+              "source_uri": "metric://synthetic/aov-v2",
+              "start_line": 1,
+              "valid_from": "2026-07-01",
+              "valid_to": null,
+              "version": "2"
+            }
+          ],
+          "fallback": null,
+          "outcome": "correct_source",
+          "passed": true
+        }
+      },
+      "version": "2"
+    },
+    {
+      "as_of": "2027-01-01",
+      "batch": "spelling",
+      "category": "temporal",
+      "expected_documents": [],
+      "id": "embargo",
+      "known_at": "2026-12-19",
+      "query": "demand forecas accuracy",
+      "rationale": "Future document not yet published.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2027-01-01",
+      "batch": "spelling",
+      "category": "temporal",
+      "expected_documents": [
+        "forecast-v1"
+      ],
+      "id": "available",
+      "known_at": "2026-12-20",
+      "query": "demand forecas accuracy",
+      "rationale": "Published forecast at the effective boundary.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "9b26c8e686342a94329bff3ff25b5eb761b5b6995429e93d13d283ecd3a214e8",
+              "document_id": "forecast-v1",
+              "end_line": 3,
+              "metric_id": "forecast",
+              "published_on": "2026-12-20",
+              "quote": "# Demand forecast accuracy\nDemand forecast accuracy is one minus absolute forecast error divided by actual demand.\nThis definition was published on 20 December 2026 and is not available before that date.",
+              "source_path": "documents/forecast-v1.json",
+              "source_sha256": "c3a6766705a2acdd900921cac151d9987fef15fef2b1d382d3537182c4c41728",
+              "source_uri": "metric://synthetic/forecast-v1",
+              "start_line": 1,
+              "valid_from": "2027-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_trigrams_v1",
+            "original": "forecas",
+            "replacement": "forecast"
+          },
+          "outcome": "correct_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "missed_source",
+          "passed": false
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "no_source",
+      "expected_documents": [],
+      "id": "unknown",
+      "known_at": "2026-12-13",
+      "query": "supplier lead time",
+      "rationale": "No supply chain metric.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": null
+    },
+    {
+      "as_of": "2026-12-13",
+      "batch": "spelling",
+      "category": "no_source",
+      "expected_documents": [],
+      "id": "near",
+      "known_at": "2026-12-13",
+      "query": "customer detention rate",
+      "rationale": "Detention and retention have different meanings.",
+      "results": {
+        "fts5": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "hybrid-v1": {
+          "citations": [
+            {
+              "body_sha256": "4546b404cea8b7b47d95a2d5fb5a724a1f726be0c11c73bebfb225a45c9ece90",
+              "document_id": "retention-v1",
+              "end_line": 4,
+              "metric_id": "retention",
+              "published_on": "2026-01-01",
+              "quote": "# Customer retention rate\nCustomer retention rate is returning cohort customers divided by original cohort customers.\nThe customer cohort is fixed at the beginning of the reporting window.\nNew customers acquired after the cohort boundary are excluded.",
+              "source_path": "documents/retention-v1.json",
+              "source_sha256": "76a8d4e65d27649020844818b38cd08dbd50684d4bc910fb449a9e2fef45d9c9",
+              "source_uri": "metric://synthetic/retention-v1",
+              "start_line": 1,
+              "valid_from": "2026-01-01",
+              "valid_to": null,
+              "version": "1"
+            }
+          ],
+          "fallback": {
+            "method": "title_trigrams_v1",
+            "original": "detention",
+            "replacement": "retention"
+          },
+          "outcome": "false_accept",
+          "passed": false
+        },
+        "scoped-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        },
+        "title-v1": {
+          "citations": [],
+          "fallback": null,
+          "outcome": "correct_no_source",
+          "passed": true
+        }
+      },
+      "version": null
+    }
+  ],
+  "origin": "synthetic_development",
+  "priced_strategies": [
+    "title-v1",
+    "scoped-v1"
+  ],
+  "prices": {
+    "1": {
+      "costs": [
+        {
+          "false_accepts": 2,
+          "misses": 11,
+          "units": 13
+        },
+        {
+          "false_accepts": 0,
+          "misses": 14,
+          "units": 14
+        }
+      ],
+      "lower_cost": "baseline",
+      "omissions": [
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            0
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            1
+          ],
+          "lower_cost": "tie"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            2
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            3
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            4,
+            5
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 1,
+              "misses": 11,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            6
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 1,
+              "misses": 11,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            7
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            8,
+            9
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            10,
+            11
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            12,
+            13
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            14,
+            15
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 9,
+              "units": 11
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            16,
+            17
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            18,
+            19
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 9,
+              "units": 11
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            20,
+            21
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            22,
+            23
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            24
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            25
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            26
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            27
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            28
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            29
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            30,
+            31
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 12
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            32,
+            33
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            34
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            35
+          ],
+          "lower_cost": "baseline"
+        }
+      ],
+      "winners": {
+        "baseline": 23,
+        "candidate": 1,
+        "tie": 1
+      }
+    },
+    "2": {
+      "costs": [
+        {
+          "false_accepts": 2,
+          "misses": 11,
+          "units": 15
+        },
+        {
+          "false_accepts": 0,
+          "misses": 14,
+          "units": 14
+        }
+      ],
+      "lower_cost": "candidate",
+      "omissions": [
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            0
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            1
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 14
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            2
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 14
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            3
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            4,
+            5
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 1,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            6
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 1,
+              "misses": 11,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            7
+          ],
+          "lower_cost": "baseline"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            8,
+            9
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            10,
+            11
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            12,
+            13
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            14,
+            15
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 9,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            16,
+            17
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            18,
+            19
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 9,
+              "units": 13
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            20,
+            21
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            22,
+            23
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 14
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            24
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 14
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            25
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 14
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            26
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 14
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            27
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            28
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            29
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            30,
+            31
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 14
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            32,
+            33
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            34
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 15
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            35
+          ],
+          "lower_cost": "candidate"
+        }
+      ],
+      "winners": {
+        "baseline": 2,
+        "candidate": 23,
+        "tie": 0
+      }
+    },
+    "5": {
+      "costs": [
+        {
+          "false_accepts": 2,
+          "misses": 11,
+          "units": 21
+        },
+        {
+          "false_accepts": 0,
+          "misses": 14,
+          "units": 14
+        }
+      ],
+      "lower_cost": "candidate",
+      "omissions": [
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            0
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            1
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 20
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            2
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 20
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            3
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            4,
+            5
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 1,
+              "misses": 11,
+              "units": 16
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            6
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 1,
+              "misses": 11,
+              "units": 16
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            7
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            8,
+            9
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            10,
+            11
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            12,
+            13
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            14,
+            15
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 9,
+              "units": 19
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            16,
+            17
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            18,
+            19
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 9,
+              "units": 19
+            },
+            {
+              "false_accepts": 0,
+              "misses": 12,
+              "units": 12
+            }
+          ],
+          "indices": [
+            20,
+            21
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            22,
+            23
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 20
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            24
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 20
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            25
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 20
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            26
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 20
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            27
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            28
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            29
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            30,
+            31
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 10,
+              "units": 20
+            },
+            {
+              "false_accepts": 0,
+              "misses": 13,
+              "units": 13
+            }
+          ],
+          "indices": [
+            32,
+            33
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            34
+          ],
+          "lower_cost": "candidate"
+        },
+        {
+          "costs": [
+            {
+              "false_accepts": 2,
+              "misses": 11,
+              "units": 21
+            },
+            {
+              "false_accepts": 0,
+              "misses": 14,
+              "units": 14
+            }
+          ],
+          "indices": [
+            35
+          ],
+          "lower_cost": "candidate"
+        }
+      ],
+      "winners": {
+        "baseline": 0,
+        "candidate": 25,
+        "tie": 0
+      }
+    }
+  },
+  "questions_sha256": {
+    "calendar-pairs": "44ee22be53329b66503662630c099fbdeea72e585a69ff236a2d0b55315446e7",
+    "spelling": "f4a08f716557bd94b908a5d84daf9eb10b53e5fbd99b64a1d5215a67e7ae086e",
+    "title-scope": "c2326c98b6b36223c0ce5fc28c55b765ef0e617405a85b71da891fa5611801de"
+  },
+  "revision": "4aa182fd2448d9617ec099e7904e08e09491e1db",
+  "schema": "retrieval-case/v2",
+  "strategies": [
+    "fts5",
+    "title-v1",
+    "hybrid-v1",
+    "scoped-v1"
+  ],
+  "tests": {
+    "corpus_digest": "ca109add462aef956e5d5416b6b489474bc6533ea80347de7dc05068a42d948e",
+    "questions": 20,
+    "stdio": 16,
+    "tests": 87
+  }
+}</script>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const data=JSON.parse(el('data').textContent), cases=data.cases
+const root=''+data.revision+'/'
+const names=['Literal','Title','Spelling','Scoped']
+const labels={correct_source:'Relevant source',correct_no_source:'Correct abstention',missed_source:'Missed source',false_accept:'False accept',wrong_source:'Wrong source'}
+const classes={correct_source:'hit',correct_no_source:'safe',false_accept:'wrong',wrong_source:'wrong'}
+let active=cases.findIndex(c=>c.id==='target'), strategy=1
+function button(target,text,action){
+ const b=document.createElement('button')
+ b.textContent=text
+ b.onclick=action
+ el(target).append(b)
+ return b
+}
+function press(target,index){
+ Array.from(el(target).children).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+}
+const examples=[['DAU target','target',1],['Taxes','revenue',3],['Detention','near',2]]
+examples.forEach(([name,id,mode])=>button('examples',name,()=>{
+ active=cases.findIndex(c=>c.id===id)
+ strategy=mode
+ render()
+}))
+const results=i=>cases.map(c=>c.results[data.strategies[i]])
+names.forEach((name,i)=>{
+ const pick=()=>{strategy=i;render()}
+ button('modes',name,pick)
+ const track=button('chart',name,pick)
+ track.className='track'
+ const bars=document.createElement('span')
+ bars.className='bars'
+ bars.setAttribute('aria-hidden','true')
+ for(const r of results(i)){
+  const bar=document.createElement('i')
+  bar.className=classes[r.outcome]||''
+  bars.append(bar)
+ }
+ const count=document.createElement('span')
+ count.className='score'
+ count.textContent=results(i).filter(r=>r.passed).length+'/36'
+ track.append(bars,count)
+})
+const weights=Object.keys(data.prices), winners={baseline:'Title',candidate:'Scoped',tie:'Tie'}
+let weight='2'
+const options=data.prices[weight].omissions
+weights.forEach(w=>button('weights',w+(w==='1'?' point':' points'),()=>{weight=w;price()}))
+options.forEach(({indices},i)=>{
+ const query=cases[indices[0]].query
+ el('omit').add(new Option(query,i))
+ const mark=button('spread','',()=>{el('omit').value=i;price()})
+ mark.title=query
+})
+el('omit').value=options.findIndex(group=>group.indices.includes(active))
+el('omit').onchange=price
+function price(){
+ const full=data.prices[weight], index=Number(el('omit').value), item=full.omissions[index]
+ press('weights',weights.indexOf(weight))
+ el('excluded').textContent='Omitted '+item.indices.length+(item.indices.length===1?' case':' cases')+' · “'+cases[item.indices[0]].query+'”'
+ el('costs').replaceChildren()
+ for(const scenario of [full,item]){
+  const tr=el('costs').insertRow()
+  const th=document.createElement('th')
+  th.scope='row'
+  th.textContent=scenario===full?'All '+cases.length:'Kept '+(cases.length-item.indices.length)
+  tr.append(th)
+  scenario.costs.forEach(({units},i)=>{
+   const cell=tr.insertCell()
+   cell.textContent=units
+   if(units<scenario.costs[1-i].units) cell.className='ok'
+  })
+ }
+ const before=winners[full.lower_cost], after=winners[item.lower_cost]
+ el('decision').textContent=before===after?before+' still wins.':after==='Tie'?'Removing this question creates a tie.':after+' overtakes '+before+'.'
+ const [title,scoped]=item.costs
+ const formula=c=>c.misses+' + '+c.false_accepts+' × '+weight+' = '+c.units
+ el('detail').textContent='Misses + false accepts × penalty on the remaining cases.'
+ for(const [name,cost] of [['Title',title],['Scoped',scoped]]){
+  const line=document.createElement('div')
+  line.textContent=name+' · '+formula(cost)
+  el('detail').append(line)
+ }
+ const {baseline,candidate,tie}=full.winners
+ el('tally').replaceChildren()
+ for(const [text,style] of [['Title '+baseline,'titleWins'],['Scoped '+candidate,'scopedWins'],['Ties '+tie,'']]){
+  const span=document.createElement('span')
+  span.className=style
+  span.textContent=text
+  if(el('tally').childNodes.length) el('tally').append('  ·  ')
+  el('tally').append(span)
+ }
+ Array.from(el('spread').children).forEach((mark,i)=>{
+  mark.className=full.omissions[i].lower_cost
+  mark.setAttribute('aria-label',mark.title+' — '+winners[mark.className])
+ })
+ press('spread',index)
+ el('see').onclick=()=>{active=item.indices[0];strategy=1;render()}
+}
+price()
+const offline=document.body.hasAttribute('data-offline')
+if(offline) el('source').remove()
+else el('source').href=root+'src/metric_knowledge/hybrid.py'
+el('pin').textContent=data.revision.slice(0,7)
+el('cases').onchange=e=>{active=Number(e.target.value);render()}
+el('next').onclick=()=>{active=(active+1)%cases.length;render()}
+el('save').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([el('data').textContent+'\n'],{type:'application/json'}))
+ a.download='evidence.json'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function render(){
+ const c=cases[active], rows=results(strategy), r=rows[active]
+ press('examples',examples.findIndex(x=>x[1]===c.id))
+ press('modes',strategy)
+ press('chart',strategy)
+ el('batch').textContent=c.batch.replaceAll('-',' ')
+ el('number').textContent=(active+1)+' / '+cases.length
+ el('query').textContent=c.query
+ el('verdict').textContent=(r.passed?'✓  ':'×  ')+labels[r.outcome]
+ el('verdict').className=r.passed?'ok':'bad'
+ el('excerpt').replaceChildren()
+ for(const hit of r.citations){
+  const a=document.createElement('a'), p=document.createElement('p')
+  a.textContent=hit.document_id+' · lines '+hit.start_line+'–'+hit.end_line+(offline?'':' ↗')
+  if(!offline) a.href=root+'corpus/'+hit.source_path
+  p.textContent=hit.quote
+  el('excerpt').append(a,p)
+ }
+ if(!r.citations.length) el('excerpt').textContent='No source returned.'
+ el('excerpt').scrollTop=0
+ const rewrite=r.fallback?.method==='title_trigrams_v1'?'Rewritten from “'+r.fallback.original+'” to “'+r.fallback.replacement+'”. ':''
+ el('reason').textContent=rewrite+(c.id==='revenue'&&strategy===3?'The quote lacks “count”. ':'')+c.rationale
+ const count=k=>rows.filter(x=>x.outcome===k).length
+ el('summary').textContent=names[strategy]+' · '+count('correct_source')+' relevant first results out of 26. '+count('correct_no_source')+' correct abstentions out of 10. '+count('false_accept')+' false accepts.'
+ el('cases').replaceChildren(...cases.map((item,i)=>new Option((i+1)+' · '+labels[rows[i].outcome]+' · '+item.query+' ('+item.as_of+')',i)))
+ el('cases').value=active
+ el('context').textContent='As of '+c.as_of+' · Known by '+c.known_at+' · Version '+(c.version||'any')+' · Expected '+(c.expected_documents.join(' or ')||'no source')
+ el('rationale').textContent=c.rationale
+}
+render()
+</script><script data-goatcounter="https://davydov.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

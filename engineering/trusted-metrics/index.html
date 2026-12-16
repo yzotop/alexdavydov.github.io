@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://davydov.goatcounter.com; connect-src https://davydov.goatcounter.com; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src https://gc.zgo.at 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://davydov.my/engineering/trusted-metrics/">
+<title>Trusted Metrics Copilot · Alex Davydov</title>
+<style>
+:root{--paper:#f7f6f2;--ink:#16213b;--faint:#536078;--line:#cdd1d8;--red:#b73717;--blue:#2649c8;--mono:ui-monospace,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:4px}
+header,footer,main{width:min(1160px,91%);margin:auto}
+header,footer,.brand,.row,.buttons,.legend,.fields{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.fields{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:750;letter-spacing:-.35px}
+.logo{height:34px;width:34px;display:grid;place-items:center;background:var(--ink);color:white;border-radius:50%;font:600 15px var(--mono)}
+nav{display:flex;gap:26px;font-size:14px}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2{letter-spacing:-.055em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(56px,6.6vw,88px);margin:20px 0 24px}
+h1 span{color:var(--blue);display:block}
+h2{font-size:clamp(30px,3.4vw,44px);margin:10px 0 18px}
+h3{line-height:1.25;letter-spacing:-.02em}
+p{color:var(--faint);max-width:66ch}
+code,.label,.value,.clock,.number,pre{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:1.3px;font-weight:bold;color:var(--blue)}
+.label span{color:var(--faint)}
+.hero,.split{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:6%;align-items:center}
+.hero{padding:58px 0}
+.lead{font-size:18px;max-width:46ch}
+.buttons{margin-top:25px}
+button,.cta,select{cursor:pointer;color:var(--ink);background:white;border:1px solid var(--line);font:600 14px system-ui;padding:11px 16px;border-radius:8px;text-decoration:none}
+button:hover,.cta:hover{border-color:var(--blue)}
+.cta:first-child,button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+:focus-visible{outline:3px solid #e79d3d;outline-offset:4px}
+.receipt{background:#172341;color:white;border-radius:18px;padding:28px;box-shadow:0 16px 32px #18203f17}
+.receipt .label{color:#a4b9fe}
+.receipt p{color:#ccd7ef;font-size:14px}
+.receipt button{background:transparent;color:#dae2f8;border-color:#62719a;padding:9px 14px}
+.receipt button[aria-pressed=true]{background:#f4f6ff;color:var(--ink)}
+.receipt .buttons{gap:7px;margin:19px 0}
+.receipt .fields{border-top:1px solid #394868;padding:10px 0;font-size:14px}
+.receipt .value{font-size:16px}
+.status{color:#96eac6;font:700 13px var(--mono)}
+.bad .status,.bad #sales{color:#ffac8e}
+.bad #sales{text-decoration:underline dotted;text-underline-offset:5px}
+.receipt #explain{margin-top:14px;min-height:48px}
+#checks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#checks span{color:#9ceacd;background:#173e48;border-radius:5px;padding:5px 9px;font:12px var(--mono)}
+#checks .error{color:#ffd2c6;background:#69362f}
+summary{cursor:pointer;font-weight:650}
+.receipt summary{font-size:14px;color:#c4d4ff}
+.receipt details{margin-top:14px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;max-height:250px;overflow:auto}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:24px 0;gap:16px;border-block:1px solid var(--line)}
+.metrics div{display:grid;gap:3px;padding-left:20px;border-left:1px solid var(--line)}
+.metrics div:first-child{padding-left:0;border:0}
+.number{font-size:30px;line-height:1.2;letter-spacing:-.04em}
+small,footer{color:var(--faint);font-size:14px}
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+.switch{display:flex;gap:5px}
+.switch button{font-size:13px;padding:9px 12px}
+.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:26px;margin:30px 0 18px}
+.flow button{position:relative;display:grid;gap:14px;padding:18px;text-align:left;align-content:start;border-radius:12px;font-size:16px}
+.flow button[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
+.flow button:not(:last-child):after{content:'→';position:absolute;top:calc(50% - 13px);right:-24px;color:#627198;font-size:20px}
+.flow .label{color:inherit;font-size:11px}
+.flow svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.panel{border:1px solid #c2cde9;background:#e9edf9;border-radius:12px;padding:22px;display:grid;grid-template-columns:1fr 2.7fr;gap:24px}
+.panel p{color:#323e58}
+.panel a{font-size:14px}
+.queue{background:white;border:1px solid var(--line);border-radius:14px;margin:24px 0 18px;padding:24px}
+.legend{font-size:13px;color:var(--faint);margin:0 0 14px}
+.legend span:before{content:'';display:inline-block;width:11px;height:11px;background:#acbde7;border-radius:3px;margin-right:6px}
+.legend span+span:before{background:var(--blue)}
+.job{display:grid;grid-template-columns:166px minmax(0,1fr) 104px 88px;gap:12px;align-items:center;border-top:1px solid #e7e9ee;padding:14px 0;font-size:14px}
+.track{display:flex;background:#f2f4f9;border-radius:4px;overflow:hidden;height:18px}
+.wait{background:#acbde7}
+.work{background:var(--blue)}
+.clock{text-align:right}
+.job em{font-style:normal;color:#157153;text-align:right;font-weight:620}
+.job .refused{color:var(--red)}
+.job small{display:block;font-size:12px}
+.queue .note{color:var(--faint);font-size:13px;margin-top:8px}
+.split{align-items:start}
+.split p{font-size:15px;margin-top:10px}
+#evidence code{overflow-wrap:anywhere;font-size:13px}
+#evidence p{margin:12px 0}
+#evidence pre{margin:0;background:var(--ink);color:#f1f6ff;padding:22px;border-radius:12px;line-height:1.7;font-size:14px}
+footer{padding:24px 0 38px}
+@media(max-width:900px){
+ .hero,.split{grid-template-columns:1fr;gap:26px}
+ .hero{padding:40px 0}
+ .flow{gap:19px}
+ .flow button{padding:10px;font-size:14px}
+ .flow button:not(:last-child):after{right:-18px;font-size:17px}
+ .metrics div{padding-left:12px}
+}
+@media(max-width:670px){
+ nav{gap:14px;font-size:13px}
+ header{padding:16px 0}
+ .hero,section{padding:32px 0}
+ h1{font-size:clamp(43px,11vw,60px)}
+ .lead{font-size:16px}
+ .receipt,.queue{padding:17px}
+ .cta{padding:10px 12px;font-size:13px}
+ .receipt .value{font-size:14px}
+ .receipt .fields{font-size:13px;gap:5px}
+ .receipt button{font-size:13px;padding:9px}
+ .metrics{grid-template-columns:repeat(2,1fr)}
+ .metrics div:nth-child(3){border:0;padding-left:0}
+ .metrics small{font-size:13px}
+ .flow{grid-template-columns:1fr;gap:18px}
+ .flow button{display:flex;align-items:center;gap:13px;padding:12px}
+ .flow button:not(:last-child):after{content:'↓';top:100%;left:23px;right:auto;line-height:18px}
+ .flow svg{width:25px;height:25px}
+ .panel{display:block;padding:18px}
+ .panel p{margin-top:12px}
+ .job{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .track{grid-area:2/1/3/3}
+ .job em{grid-area:1/2}
+ .job .clock{grid-area:3/1/4/3;font-size:12px}
+ .receipt .status{font-size:12px}
+ .label{font-size:11px;letter-spacing:.8px}
+}
+</style>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/engineering/site.css"><body class="study" data-offline><header class="mast">
+  <div class="wrap">
+    <a href="/" class="identity" aria-label="davydov.my (Russian)"><img src="/favicon.svg" alt="" width="28" height="28">davydov</a>
+    <nav aria-label="Main">
+      <a href="/engineering/#projects">Projects</a>
+      <a href="/engineering/#benchmarks">Benchmarks</a>
+      <a href="/engineering/#about">About</a>
+    </nav>
+    <a class="github" href="https://github.com/yzotop">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.11 11.11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.19 3.11c0 4.45-2.72 5.43-5.3 5.72.41.36.78 1.07.78 2.16v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>
+<div class="wrap contents"><a class="return" href="/engineering/#projects">← All projects</a><nav aria-label="Sections"><a href="#architecture">Architecture</a><a href="#queue">Recorded test</a><a href="#evidence">Evidence</a></nav>
+</div>
+<main>
+<div class="hero">
+ <div>
+  <div class="label">Case study 01 &nbsp; <span>/ &nbsp; Analytics systems</span></div>
+  <h1>Trusted Metrics<span>Copilot</span></h1>
+  <p class="lead">Can an AI analyst defend every number in its answer? I built a local assistant that checks each claim against a verified retail snapshot before showing it to an analyst.</p>
+  <div class="buttons"><a class="cta" href="#architecture">Explore the design ↓</a><a class="cta" href="#queue">See the recorded test</a></div>
+ </div>
+ <article class="receipt" id="receipt">
+  <div class="row"><div class="label">Scripted replay</div><div id="status" class="status"></div></div>
+  <h3 style="margin:14px 0 4px">What was the average order value?</h3>
+  <p>23–29 Nov 2026 · Synthetic currency units</p>
+  <div class="buttons"><button data-version="original" aria-pressed="true">Original draft</button><button data-version="edited" aria-pressed="false">Change sales</button></div>
+  <div class="fields">Sales after discounts <span class="value" id="sales"></span></div>
+  <div class="fields">Completed orders <span class="value" id="orders"></span></div>
+  <div class="fields">Average order value <span class="value" id="average"></span></div>
+  <div id="checks"></div>
+  <p id="explain" aria-live="polite"></p>
+  <details><summary>Inspect the review</summary><pre id="review"></pre></details>
+ </article>
+</div>
+<div class="metrics">
+ <div><b class="number" id="tests"></b><small>Unit tests passed</small></div>
+ <div><b class="number" id="dbt"></b><small>dbt nodes verified</small></div>
+ <div><b class="number" id="replays"></b><small>Scripted replay cases</small></div>
+ <div><b class="number" id="calls"></b><small>Live calls in the queue test</small></div>
+</div>
+<section id="definitions" style="scroll-margin-top:110px">
+ <div class="label">Metric definitions · Illustrative example</div>
+ <h2>One week, two average order values</h2>
+ <p>Both reports cover the same 3,019 completed orders for 23–29 November. The weekly snapshot uses sales after discounts. The catalog also deducts returns received before the cutoff.</p>
+ <div class="split">
+  <div><h3>Weekly snapshot · 342.28</h3><p>1,033,333.12 ÷ 3,019</p></div>
+  <div><h3>Catalog definition · 341.78</h3><p>(1,033,333.12 − 1,504.50) ÷ 3,019</p></div>
+ </div>
+ <p>The 1,504.50 adjustment is a synthetic example. Keep the original report under its historical definition. For a comparison, confirm the definition with the metric owner and recalculate both periods consistently.</p>
+ <p>What if the definition stays the same but a draft misquotes the sales figure? In the separate replay above, select <strong>Change sales</strong> to see which check stops it.</p>
+ <a class="cta" href="#receipt">Try the value check ↑</a>
+</section>
+<section id="architecture">
+ <div class="label">01 &nbsp; / &nbsp; Architecture</div>
+ <div class="row"><h2>Follow a decision</h2>
+ <div class="switch"><button data-path="claim" aria-pressed="true">Claim review</button><button data-path="request" aria-pressed="false">Job lifecycle</button></div></div>
+ <p>Select a stage to inspect the design choice and its implementation.</p>
+ <div class="flow" id="flow"></div>
+ <div class="panel"><div><h3 id="node"></h3><a id="code">Read the code</a></div><p id="description" aria-live="polite"></p></div>
+</section>
+<section id="queue">
+ <div class="label">02 &nbsp; / &nbsp; Measured on CPU · Qwen3 1.7B</div>
+ <h2>One client timed out. Did the job?</h2>
+ <p>The HTTP caller stopped waiting after one second. Its job finished successfully in 11.15 seconds. Four retries with the same key found the original job. Two new requests filled the remaining slots. A fourth key received HTTP 429 and succeeded after the queue drained.</p>
+ <div class="queue">
+  <div class="row"><h3>Time per job</h3><div class="legend"><span>Waiting</span><span>In service</span></div></div>
+  <div id="chart"></div>
+  <div class="note">Each bar starts at its own accepted submission. The last row excludes backoff after HTTP 429. Total time adds server queue wait and service time. The worker executes jobs one at a time.</div>
+ </div>
+ <div class="split">
+  <div><h3>Why one worker?</h3><p>A serial worker limits CPU contention. The trade-off is visible here. <span id="longest"></span> Reusing an idempotency key avoids extra inference when the connection drops.</p></div>
+  <div><h3>What the test leaves open</h3><p>One warm runner and four jobs cannot predict production latency. The refused draft contains a deliberately altered claim. Provider timeout handling is tested separately with a simulated transport failure.</p></div>
+ </div>
+</section>
+<section id="evidence">
+ <div class="label">03 &nbsp; / &nbsp; Evidence</div><h2>Inspect the evidence</h2>
+ <div class="split">
+  <div><p>Switch between the original and edited drafts. Compare the sales figure with the snapshot and inspect each check in the review.</p><p>Snapshot ID <code id="binding"></code></p><button id="download">Download evidence JSON ↓</button></div><div><h3>Inside the file</h3><p><code>replay</code> contains both drafts and their verdicts. <code>live.queue</code> contains timings from a separate CPU run.</p></div>
+ </div>
+</section>
+</main>
+<footer><span>Alex Davydov · Applied AI Engineer · Analytics Systems</span><span>Synthetic data · 15 Dec 2026</span></footer>
+<script id="data" type="application/json">{
+  "evidence": {
+    "arguments": {
+      "snapshot_id": "week-20261123-final-r1"
+    },
+    "data": {
+      "snapshot": {
+        "average_order_value_cents": 34228,
+        "completed_orders": 3019,
+        "item_rows": 6549,
+        "kind": "weekly",
+        "metric_contract_version": "weekly-order-value/v1",
+        "period_end_utc": "2026-11-29T21:00:00",
+        "period_start_utc": "2026-11-22T21:00:00",
+        "receipt_cutoff_utc": "2026-11-29T21:00:00",
+        "release_id": "week-20261123-final",
+        "revision": 1,
+        "sales_cents": 103333312,
+        "snapshot_id": "week-20261123-final-r1",
+        "source_proof_sha256": "deb41fe48641e2483bfdff73910b98768452b5f1b100e6ff439591d5f472900c",
+        "split": "development",
+        "status": "verified"
+      },
+      "unit": "demo_currency_units",
+      "values": {
+        "average_order_value": "342.28",
+        "completed_orders": "3019",
+        "sales_after_discounts": "1033333.12"
+      }
+    },
+    "data_package_sha256": "777993e184aa985b41e1f891caffe6b9a7c6b9aacc94caa497c7cb631b3a1168",
+    "evidence_id": "ev-740518e5321c3c18024a65ff",
+    "metric_contract_version": "weekly-order-value/v1",
+    "results_sha256": "c8c83db121aaaccdd8255ee84405f8728080f969a18c28f729c10fbc2af8d0ec",
+    "tool": "get_metrics"
+  },
+  "live": {
+    "queue": {
+      "capacity": 3,
+      "model_calls": 8,
+      "model_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "overflow_status": 429,
+      "retry_after_s": 2,
+      "rows": [
+        {
+          "admitted": true,
+          "calls": 2,
+          "role": "lost",
+          "service_s": 11.1518,
+          "wait_s": 0.0019,
+          "workflow_s": 11.1492
+        },
+        {
+          "admitted": true,
+          "calls": 2,
+          "role": "clean",
+          "service_s": 11.2402,
+          "wait_s": 10.1383,
+          "workflow_s": 11.2377
+        },
+        {
+          "admitted": false,
+          "calls": 2,
+          "role": "fault",
+          "service_s": 11.3641,
+          "wait_s": 21.3804,
+          "workflow_s": 11.3614
+        },
+        {
+          "admitted": true,
+          "calls": 2,
+          "role": "overflow",
+          "service_s": 11.2022,
+          "wait_s": 0.0023,
+          "workflow_s": 11.1988
+        }
+      ],
+      "same_key_retries": 4,
+      "schema": "live-queue/v1",
+      "timeout_s": 1
+    },
+    "recorded_utc": "2026-12-15T17:21:09.4560477Z",
+    "revision": "7d7e89835c211ab5e71271c52e47ebe439c178ff"
+  },
+  "replay": {
+    "edited": {
+      "draft": {
+        "answer_type": "snapshot_value",
+        "cause": "not_established",
+        "evidence_id": "ev-740518e5321c3c18024a65ff",
+        "facts": [
+          {
+            "field": "values.sales_after_discounts",
+            "value": "999999.99"
+          },
+          {
+            "field": "values.completed_orders",
+            "value": "3019"
+          },
+          {
+            "field": "values.average_order_value",
+            "value": "342.28"
+          }
+        ],
+        "next_step": "inspect_stores"
+      },
+      "review": {
+        "admitted": false,
+        "approved_answer": null,
+        "checks": {
+          "binding": true,
+          "normalization": true,
+          "policy": true,
+          "schema": true,
+          "values": false
+        },
+        "errors": [
+          "Unsupported value: values.sales_after_discounts"
+        ],
+        "normalization_policy": "ascii-edge-whitespace/v1",
+        "normalizations": [],
+        "review_version": "claim-admission/v2"
+      }
+    },
+    "original": {
+      "draft": {
+        "answer_type": "snapshot_value",
+        "cause": "not_established",
+        "evidence_id": "ev-740518e5321c3c18024a65ff",
+        "facts": [
+          {
+            "field": "values.sales_after_discounts",
+            "value": "1033333.12"
+          },
+          {
+            "field": "values.completed_orders",
+            "value": "3019"
+          },
+          {
+            "field": "values.average_order_value",
+            "value": "342.28"
+          }
+        ],
+        "next_step": "inspect_stores"
+      },
+      "review": {
+        "admitted": true,
+        "approved_answer": {
+          "answer_type": "snapshot_value",
+          "cause": "not_established",
+          "evidence_binding": {
+            "data_package_sha256": "777993e184aa985b41e1f891caffe6b9a7c6b9aacc94caa497c7cb631b3a1168",
+            "evidence_id": "ev-740518e5321c3c18024a65ff",
+            "metric_contract_version": "weekly-order-value/v1",
+            "results_sha256": "c8c83db121aaaccdd8255ee84405f8728080f969a18c28f729c10fbc2af8d0ec"
+          },
+          "evidence_id": "ev-740518e5321c3c18024a65ff",
+          "facts": [
+            {
+              "field": "values.sales_after_discounts",
+              "value": "1033333.12"
+            },
+            {
+              "field": "values.completed_orders",
+              "value": "3019"
+            },
+            {
+              "field": "values.average_order_value",
+              "value": "342.28"
+            }
+          ],
+          "next_step": "inspect_stores",
+          "rendered": "Average order value is 342.28 synthetic units, from 1033333.12 sales after discounts across 3019 completed orders."
+        },
+        "checks": {
+          "binding": true,
+          "normalization": true,
+          "policy": true,
+          "schema": true,
+          "values": true
+        },
+        "errors": [],
+        "normalization_policy": "ascii-edge-whitespace/v1",
+        "normalizations": [],
+        "review_version": "claim-admission/v2"
+      }
+    }
+  },
+  "revision": "7d7e89835c211ab5e71271c52e47ebe439c178ff",
+  "schema": "copilot-case/v1",
+  "tests": {
+    "dbt_nodes": 25,
+    "replay": [
+      5,
+      15,
+      22
+    ],
+    "tests": 122
+  }
+}</script>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const data = JSON.parse(el('data').textContent);
+const base = '';
+const queue = data.live.queue;
+const put = (id,value) => el(id).textContent = value;
+function link(id,url) {
+  if (document.body.hasAttribute('data-offline')) {
+    if (id==='code') el(id).hidden=true;
+    return;
+  }
+  el(id).href=url;
+  el(id).target='_blank';
+  el(id).rel='noopener noreferrer';
+}
+function control(key,action) {
+  const items = document.querySelectorAll('[data-'+key+']');
+  items.forEach(item => item.onclick = () => {
+    items.forEach(other => other.setAttribute('aria-pressed',String(other===item)));
+    action(item.dataset[key]);
+  });
+}
+const money = new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function showDraft(version) {
+  const {draft, review} = data.replay[version];
+  const facts = Object.fromEntries(draft.facts.map(x=>[x.field,x.value]));
+  put('sales',money.format(facts['values.sales_after_discounts']));
+  put('orders',Number(facts['values.completed_orders']).toLocaleString('en-US'));
+  put('average',money.format(facts['values.average_order_value']));
+  el('receipt').classList.toggle('bad',!review.admitted);
+  put('status',review.admitted ? 'ADMITTED' : 'REFUSED');
+  el('checks').replaceChildren();
+  for (const key of ['schema','binding','values','policy']) {
+    const ok = review.checks[key];
+    const badge = document.createElement('span');
+    badge.textContent = key + (ok ? ' ✓' : ' ×');
+    if(!ok) badge.className='error';
+    el('checks').append(badge);
+  }
+  put('explain', review.admitted ?
+    'The draft matches the verified snapshot. Change sales to test whether a valid structure is enough.' :
+    'Verified sales are '+money.format(data.evidence.data.values.sales_after_discounts)+'. The wrong value blocks the whole answer, even though the schema passes.');
+  put('review', JSON.stringify(review,null,2));
+}
+control('version',showDraft);
+showDraft('original');
+put('tests',data.tests.tests);
+put('dbt',data.tests.dbt_nodes);
+put('replays',data.tests.replay.reduce((a,b)=>a+b,0));
+put('calls',queue.model_calls);
+put('binding',data.evidence.evidence_id);
+
+const icons={
+  db:'M4 6C4 2 20 2 20 6V18C20 22 4 22 4 18ZM4 6C4 10 20 10 20 6M4 12C4 16 20 16 20 12',
+  sheet:'M5 3H15L19 7V21H5ZM14 3V8H19M8 12H16M8 16H13',
+  tool:'M3 6H12M16 6H21M3 12H6M10 12H21M3 18H14M18 18H21M12 4H16V8H12ZM6 10H10V14H6ZM14 16H18V20H14Z',
+  draft:'M4 4H20V16H11L6 20V16H4ZM8 8H16M8 12H13',
+  shield:'M12 2L20 6V11Q20 18 12 22Q4 18 4 11V6ZM8 12L11 15L16 9',
+  entry:'M12 4H20V20H12M3 12H15M10 7L15 12L10 17',
+  key:'M13 9A5 5 0 1 1 16 13L12 17H9V20H4V16Z M17 7H18V8H17Z',
+  work:'M4 4H20V20H4ZM10 8L16 12L10 16ZM8 2V4M16 2V4M8 20V22M16 20V22M2 8H4M2 16H4M20 8H22M20 16H22'
+};
+const paths={
+ claim:[
+  ['db','Build metrics','dbt/models/marts/weekly_metrics.sql','Aggregate completed orders and sales after discounts in DuckDB. Each weekly result remains tied to its snapshot, contract and receipt cutoff.'],
+  ['sheet','Verify data','src/trusted_metrics/pipeline.py','Check the input package and reconcile the generated tables against independent calculations. A damaged build must stop analysis before drafting.'],
+  ['tool','Read evidence','src/trusted_metrics/tools.py','The permitted tool reads an explicit release and returns values together with an evidence ID. The model cannot supply arbitrary SQL.'],
+  ['draft','Draft facts','src/trusted_metrics/workflow.py#L110','The local model proposes structured fields. Scripted replay exercises the same review path without making a model call.'],
+  ['shield','Check claims','src/trusted_metrics/review.py#L69','Compare values, scope and provenance with verified evidence. A valid JSON response can still contain a wrong number. A refusal leaves no approved answer.']
+ ],
+ request:[
+  ['entry','Submit','src/trusted_metrics/server.py#L180','The synchronous endpoint submits a durable job before waiting. Losing the connection ends the client wait. The job has its own lifecycle.'],
+  ['key','Reuse key','src/trusted_metrics/jobs.py#L114','A transaction checks the idempotency key before checking capacity. Identical input returns the existing job. Reusing the key for different input returns HTTP 409.'],
+  ['db','Queue','src/trusted_metrics/jobs.py#L125','SQLite holds up to three running or queued jobs. At capacity, a new key receives HTTP 429 with a two-second retry hint. Completed jobs do not occupy slots.'],
+  ['work','Run locally','src/trusted_metrics/jobs.py#L167','One worker claims the oldest queued job. A model timeout before review fails the analysis. A deliberately incorrect draft can finish review successfully and still be refused.'],
+  ['sheet','Save trace','src/trusted_metrics/jobs.py#L175','The result, final status and run ID commit together. A client can inspect the saved decision without asking the model again. Interrupted jobs require an explicit decision before rerunning.']
+ ]
+};
+function diagram(key) {
+  const flow=el('flow');
+  flow.replaceChildren();
+  paths[key].forEach(([icon,title,source,body],i)=>{
+    const button=document.createElement('button');
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',icons[icon]);
+    svg.append(path);
+    const index=document.createElement('span');
+    index.className='label';
+    index.textContent='0'+(i+1);
+    button.append(index,svg,title);
+    button.onclick=()=>{
+      Array.from(flow.children).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      put('node',title);
+      put('description',body);
+      link('code',base+'blob/'+data.revision+'/'+source);
+    };
+    flow.append(button);
+  });
+  flow.children[key==='claim'?4:1].click();
+}
+control('path',diagram);
+diagram('claim');
+
+const roles={lost:'Timed-out caller',clean:'New request',fault:'Injected error',overflow:'After HTTP 429'};
+const duration = r => r.wait_s + r.service_s;
+const scale = Math.max(...queue.rows.map(duration));
+const time = n=>n<.01 ? (n*1000).toFixed(1)+' ms' : n.toFixed(2)+' s';
+for (const r of queue.rows) {
+  const row=document.createElement('div');
+  row.className='job';
+  const name=document.createElement('strong');
+  name.textContent=roles[r.role];
+  const track=document.createElement('div');
+  track.className='track';
+  track.setAttribute('aria-hidden','true');
+  for(const [key,size] of [['wait',r.wait_s],['work',r.service_s]]) {
+    const segment=document.createElement('div');
+    segment.className=key;
+    segment.style.width=100*size/scale+'%';
+    track.append(segment);
+  }
+  const value=document.createElement('div');
+  value.className='clock';
+  value.textContent=time(duration(r));
+  const detail=document.createElement('small');
+  detail.textContent=time(r.wait_s)+' wait · '+time(r.service_s)+' service';
+  name.append(detail);
+  const decision=document.createElement('em');
+  decision.textContent=r.admitted?'Admitted':'Refused';
+  if(!r.admitted) decision.className='refused';
+  row.append(name,track,value,decision);
+  el('chart').append(row);
+}
+const longest = Math.max(...queue.rows.map(r=>r.wait_s));
+put('longest','The longest wait before execution was '+time(longest)+'.');
+el('download').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([el('data').textContent+'\n'],{type:'application/json'}));
+  a.download='evidence.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script><script data-goatcounter="https://davydov.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
