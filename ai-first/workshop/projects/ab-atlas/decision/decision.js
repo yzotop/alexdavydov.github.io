@@ -12,7 +12,8 @@ const fields = [
   ["limits", "Ограничения вывода"],
   ["missing", "Каких данных не хватает"],
 ];
-const storageKey = "davydov-atlas-decision-v1";
+const legacyKey = "davydov-atlas-decision-v1";
+const draftKey = "davydov-atlas-decision-v2:";
 
 async function init() {
   const response = await fetch(new URL("../cases.json", import.meta.url), { cache: "no-cache" });
@@ -26,7 +27,43 @@ async function init() {
   let page = 0;
   let matches = [];
   const pageSize = 12;
-  let storageAvailable = true;
+  const drafts = new Map();
+  let attachUnassigned = false;
+  let lastSource = "";
+  let legacyDraft;
+  try {
+    const legacy = JSON.parse(localStorage.getItem(legacyKey) || "null");
+    if (legacy && (byId.has(legacy.source) || legacy.source === "")) {
+      legacyDraft = legacy;
+      lastSource = legacy.source;
+    }
+  } catch {
+    // An unreadable old draft must not prevent loading the current one.
+  }
+  try {
+    lastSource = localStorage.getItem(draftKey + "last") ?? lastSource;
+  } catch {
+    // The in-memory map also works without browser storage.
+  }
+
+  function selectSource(id) {
+    const key = draftKey + "case:" + id;
+    if (!drafts.has(id)) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(key) || "null");
+        if (saved?.source === id) drafts.set(id, saved);
+      } catch {
+        // Leave unavailable drafts empty.
+      }
+    }
+    // A reader may start writing before choosing the first citation.
+    const note = drafts.get(id) ?? (legacyDraft?.source === id ? legacyDraft : null)
+      ?? (attachUnassigned && id ? drafts.get("") : null);
+    for (const [field] of fields)
+      get(field).value = typeof note?.[field] === "string" ? note[field] : "";
+    attachUnassigned = false;
+    sourceSelect.value = id;
+  }
 
   function sourceLinks(item, label = "Первоисточник") {
     const link = element("a", label);
@@ -87,7 +124,8 @@ async function init() {
       get("compare-items").append(box);
     }
   }
-  function updateMemo() {
+  function updateMemo(event) {
+    if (event?.type === "input") attachUnassigned = !sourceSelect.value;
     const note = Object.fromEntries(fields.map(([id]) => [id, get(id).value]));
     note.source = sourceSelect.value;
     const item = byId.get(note.source);
@@ -104,8 +142,11 @@ async function init() {
     } else sections.push("Источник\nВыберите эксперимент");
     get("preview").value = sections.join("\n\n");
     get("copy-status").textContent = "";
+    drafts.set(note.source, note);
+    let storageAvailable;
     try {
-      localStorage.setItem(storageKey, JSON.stringify(note));
+      localStorage.setItem(draftKey + "case:" + note.source, JSON.stringify(note));
+      localStorage.setItem(draftKey + "last", note.source);
       storageAvailable = true;
     } catch {
       storageAvailable = false;
@@ -115,7 +156,7 @@ async function init() {
       : "Браузер запретил сохранение. Скопируйте текст перед закрытием страницы.";
   }
   function useCase(item) {
-    sourceSelect.value = item.id;
+    selectSource(item.id);
     updateMemo();
     history.replaceState(null, "", "?case=" + encodeURIComponent(item.id) + "#memo");
     get("memo").scrollIntoView({ block: "start" });
@@ -204,19 +245,13 @@ async function init() {
     showPage();
     get("matches").scrollIntoView();
   });
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
-    if (saved && typeof saved === "object") {
-      for (const [id] of fields) if (typeof saved[id] === "string") get(id).value = saved[id];
-      if (byId.has(saved.source)) sourceSelect.value = saved.source;
-    }
-  } catch {
-    storageAvailable = false;
-  }
   const requested = new URL(location.href).searchParams.get("case");
-  if (byId.has(requested)) sourceSelect.value = requested;
+  const initial = requested ?? lastSource;
+  selectSource(byId.has(initial) ? initial : "");
+  attachUnassigned = !sourceSelect.value;
   for (const [id] of fields) get(id).addEventListener("input", updateMemo);
   sourceSelect.addEventListener("change", () => {
+    selectSource(sourceSelect.value);
     const url = new URL(location.href);
     url.searchParams.set("case", sourceSelect.value);
     history.replaceState(null, "", url);
