@@ -24,6 +24,16 @@
       label: total => total+' / 36',
       path: '/engineering/metric-knowledge/#comparison'
     },
+    memo: {
+      scope: 'Experiment Reviewer · Synthetic memos',
+      title: 'The reviewer missed or misread 15 of 68 claims.',
+      note: 'It matched all 36 claims in controlled pairs and 17 of 32 in the other memos. Wording and claim types both varied. This breakdown came after the run.',
+      unit: 'Exact extraction and verdict · 24 test memos',
+      series: ['Matched', 'Missed or misread'],
+      rows: metrics.memo,
+      label: (total, matched) => matched+' / '+total,
+      path: '/engineering/experiment-reviewer/#benchmark'
+    },
     rebuild: {
       scope: 'SourceWatch · Simulation',
       title: 'One early snapshot saved a step.',

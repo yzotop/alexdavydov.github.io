@@ -20,6 +20,7 @@ EXTRA_PATHS = (
     "/engineering/trusted-metrics/",
     "/engineering/metric-knowledge/",
     "/engineering/sourcewatch/",
+    "/engineering/experiment-reviewer/",
     "/",
     "/cases/",
     "/cases/macbook-market/",
