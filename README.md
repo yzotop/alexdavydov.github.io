@@ -1,12 +1,24 @@
 # Alex Davydov · Applied AI Engineer · Analytics Systems
 
-[davydov.my](https://davydov.my/) is my personal site about product analytics, experimentation and AI-assisted decisions. Most of the material is in Russian.
+[Engineering portfolio in English](https://davydov.my/engineering/) · [Main site in Russian](https://davydov.my/) · [GitHub profile](https://github.com/yzotop)
 
-## Start with Analytics Office
+I build tools that check AI-generated claims against source data. This repository contains the static site and the interactive examples you can inspect in your browser.
+
+## Try a failure case
+
+| Project | What to try | Browser source |
+| --- | --- | --- |
+| [Trusted Metrics Copilot](https://davydov.my/engineering/trusted-metrics/#receipt) | Change a sales figure. Why does a well-formed answer fail verification? | [Value check](engineering/trusted-metrics/index.html) |
+| [Metric Knowledge MCP](https://davydov.my/engineering/metric-knowledge/) | Compare four search strategies. When does an exact quote answer the wrong question? | [Search comparison](engineering/metric-knowledge/index.html) |
+| [SourceWatch](https://davydov.my/engineering/sourcewatch/) | Swap two deliveries. How far back should the pipeline restart? | [Recovery exercise](engineering/sourcewatch/index.html) |
+
+The examples use synthetic data and recorded results. The [benchmark explorer](engineering/benchmarks.js) runs locally in the browser. For a Python evaluation you can run from a clean checkout, see [AB Factory](https://github.com/yzotop/ab-factory-demo).
+
+## Analytics Office · interactive tour in Russian
 
 [Take the 90-second tour](https://davydov.my/office/#tour). A team has checked store 16. Fifteen late records put store 17 at the top of the ranking. Which parts of the previous review still hold?
 
-The [browser demo](office/) uses synthetic data from 24 stores and runs on rules. [Explore the implementation](https://davydov.my/office/#engineering) or [follow the team’s day](https://davydov.my/office/#workday-example).
+The [browser demo](office/index.html) uses synthetic data from 24 stores and runs on rules. [Explore the implementation](https://davydov.my/office/#engineering) or [follow the team’s day](https://davydov.my/office/#workday-example).
 
 ## Explore the site
 
