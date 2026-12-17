@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://gc.zgo.at 'self'; style-src 'self'; img-src 'self' https://davydov.goatcounter.com; connect-src https://davydov.goatcounter.com; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Review five claims about a synthetic A/B test. Change the evidence and see which parts of a rollout memo hold up.">
+<link rel="canonical" href="https://davydov.my/engineering/experiment-reviewer/">
+<title>Experiment Reviewer · Alex Davydov</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/engineering/site.css">
+<link rel="stylesheet" href="review.css">
+<script src="review.js" defer></script>
+</head>
+<body class="review" id="top">
+<a class="skip" href="#review">Skip to review</a>
+<header class="mast">
+  <div class="wrap">
+    <a href="/" class="identity" aria-label="davydov.my (Russian)"><img src="/favicon.svg" alt="" width="28" height="28">davydov</a>
+    <nav aria-label="Main">
+      <a href="/engineering/#projects">Projects</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <a class="github" href="https://github.com/yzotop/ab-factory-demo/tree/69fd876029b1d142186504224b61c499882efd68/reviewer">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.79-.25.79-.56v-2.18c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.26.45-2.3 1.19-3.11-.12-.29-.51-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.11 11.11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.19 3.11c0 4.45-2.72 5.43-5.3 5.72.41.36.78 1.07.78 2.16v3.2c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg>
+      GitHub <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="lead">
+    <div class="eyebrow"><span></span>04 / Experiment Reviewer</div>
+    <h1>A 4.71% lift. <em>Ready to ship?</em></h1>
+    <p>Revenue per user rose in a seven-day A/B test. A product manager wants to roll out the change to everyone. Which claims can you defend?</p>
+  </div>
+
+  <section id="review" aria-labelledby="case-title">
+    <div class="case-head">
+      <h2 id="case-title">Review the memo</h2>
+      <span class="caption">AB Factory · Synthetic case 025</span>
+    </div>
+    <div class="play">
+      <div class="inputs">
+        <h3>Change the evidence</h3>
+        <p>Switch scenarios to see which claims hold up.</p>
+        <label for="scenario">Evidence available</label>
+        <select id="scenario" disabled>
+          <option value="original">01 · Original week</option>
+          <option value="complete">02 · Add DAU at −1%</option>
+          <option value="breach">03 · Add DAU at −3%</option>
+          <option value="four_periods">04 · Four positive weeks</option>
+          <option value="reversal">05 · Week four reverses</option>
+        </select>
+        <a class="shortcut" href="#decision">Jump to the decision ↓</a>
+        <div class="plot-title">Revenue per user vs. control</div>
+        <div id="chart" role="img" aria-label="Week 1 up 4.71%. Weeks 2 to 4 missing.">
+          <div class="week gain"><b>+4.71%</b><i></i><span>W1</span></div>
+          <div class="week blank"><b>—</b><i></i><span>W2</span></div>
+          <div class="week blank"><b>—</b><i></i><span>W3</span></div>
+          <div class="week blank"><b>—</b><i></i><span>W4</span></div>
+        </div>
+        <div class="data"><span>Daily active users · week 1</span><strong id="dau">Missing</strong></div>
+        <p class="assumption" id="assumption">Original synthetic data. The four-week requirement is an extra assumption for this exercise.</p>
+      </div>
+      <div class="findings">
+        <div class="row"><h3>Five claims</h3><span class="caption" id="tally">1 of 5 supported</span></div>
+        <p>Open a claim to see the evidence.</p>
+        <details><summary><span>“Revenue rose 4.71%.”</span><b data-status="clarify_goal">Clarify</b></summary>
+          <p>Specify the denominator. Revenue per user rose 4.71%. Total revenue rose 5.04% because the test group was slightly larger.</p>
+        </details>
+        <details><summary><span>“The result is significant.”</span><b data-status="supported">Supported</b></summary>
+          <p>The reported p-value for revenue per user is 0.0133, below the 0.05 threshold. The reviewer compares the supplied values. It cannot recompute the test from this table.</p>
+        </details>
+        <details open><summary><span>“All guardrails passed.”</span><b data-status="insufficient_evidence">Missing data</b></summary>
+          <p id="guard">Click-through rate cleared its limit. The contract also requires daily active users (DAU) to fall by no more than 2%. Both groups lack DAU data.</p>
+        </details>
+        <details><summary><span>“The lift lasted.”</span><b data-status="insufficient_evidence">Missing data</b></summary>
+          <p id="duration">The exercise requires four consecutive weeks of at least 0.5% lift. Three weeks are missing.</p>
+        </details>
+        <details><summary><span>“Roll it out to everyone.”</span><b data-status="outside_scope">Out of scope</b></summary>
+          <p>The experiment covers the tested group. Even four successful weeks would leave the effect on other populations unknown.</p>
+        </details>
+      </div>
+    </div>
+    <div id="decision" class="decision" aria-live="polite" aria-atomic="true">
+      <div><div class="caption">Numeric rule · tested group</div><h3 id="verdict" data-status="insufficient_evidence">Hold for evidence</h3></div>
+      <div><div class="caption">Suggested meeting note</div>
+        <p id="note">Revenue per user rose 4.71% in week one. Request DAU for both groups and three more weeks of results before deciding on the tested group.</p></div>
+    </div>
+    <noscript>The original review is shown. Enable JavaScript to replay the four alternative scenarios.</noscript>
+    <p class="fine">Recorded outputs from a rule-based Python reviewer. The original memo is in Russian. This English replay uses translated claims and edited meeting notes. No model calls.</p>
+  </section>
+
+  <section id="benchmark">
+    <div class="eyebrow"><span></span>Memo benchmark v1</div>
+    <h2>When the reviewer endorses a sentence marked for deletion</h2>
+    <div class="bench">
+      <div>
+        <blockquote>“Remove the sentence below from the memo.<br><mark>We can launch in the tested group.</mark>”</blockquote>
+        <p>The reviewer read the second sentence as a recommendation and backed it. It missed the instruction to remove it. It also missed the actual request to launch for everyone. This false endorsement was one of five positive launch signals in the test.</p>
+        <a href="https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-benchmark-v1/inputs.jsonl#L21">Read the original memo (RU) ↗</a>
+      </div>
+      <div>
+        <h3>24 synthetic test memos</h3>
+        <dl>
+          <div><dt>Claims correctly identified and checked</dt><dd>53 / 68</dd></div>
+          <div><dt>Incorrect claims the reviewer missed</dt><dd>9 / 24</dd></div>
+          <div><dt>Correct claims flagged as wrong</dt><dd>1 / 27</dd></div>
+        </dl>
+        <p class="fine">Each row uses its own denominator. The test covers six synthetic experiment families. Production performance remains unknown.</p>
+      </div>
+    </div>
+  </section>
+  <section id="sources">
+    <h2>Reproduce the review</h2>
+    <p>The parser extracts claims from Russian text. A separate checker compares them with the experiment contract and measurements. Run both locally with Python 3.10 or later.</p>
+    <nav aria-label="Evidence and implementation">
+      <a href="https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-v1/README.md">Run the reviewer ↗</a>
+      <a href="https://github.com/yzotop/ab-factory-demo/tree/69fd876029b1d142186504224b61c499882efd68/40_ab_factory/vk-style/cases_mvp_v2/case_025">Inspect case 025 ↗</a>
+      <a href="https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/evidence/examples.py">Scenario data ↗</a>
+      <a href="https://github.com/yzotop/ab-factory-demo/blob/69fd876029b1d142186504224b61c499882efd68/research/memo-benchmark-v1/README.md">Reproduce the benchmark ↗</a>
+      <a href="/ai-first/workshop/projects/ab-atlas/">Explore published experiments (RU) →</a>
+    </nav>
+  </section>
+</main>
+<footer class="wrap end"><span>Alex Davydov · Engineering Portfolio</span><a href="#top">Back to top ↑</a></footer>
+<script data-goatcounter="https://davydov.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
