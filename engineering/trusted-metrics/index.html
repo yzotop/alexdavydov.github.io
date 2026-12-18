@@ -177,7 +177,7 @@ footer{padding:24px 0 38px}
  <div><b class="number" id="replays"></b><small>Scripted replay cases</small></div>
  <div><b class="number" id="calls"></b><small>Live calls in the queue test</small></div>
 </div>
-<section id="definitions" style="scroll-margin-top:110px">
+<section id="definitions">
  <div class="label">Metric definitions · Illustrative example</div>
  <h2>One week, two average order values</h2>
  <p>Both reports cover the same 3,019 completed orders for 23–29 November. The weekly snapshot uses sales after discounts. The catalog also deducts returns received before the cutoff.</p>
@@ -565,6 +565,19 @@ el('download').onclick=()=>{
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
+
+// Featured links can lose their fragment. Only choose a default on initial entry.
+function linkedInEntry() {
+  if (location.hash || location.search || !document.referrer) return false;
+  try {
+    const {protocol, hostname} = new URL(document.referrer);
+    return (protocol === 'https:' || protocol === 'http:') &&
+      (hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com'));
+  } catch {
+    return false;
+  }
+}
+if (linkedInEntry()) location.replace('#definitions');
 </script><script data-goatcounter="https://davydov.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </body>

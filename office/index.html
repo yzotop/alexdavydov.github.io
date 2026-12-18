@@ -18921,7 +18921,20 @@ initSignals();
 initMemory();
 initMorning();
 initOverview();
-const startView = location.hash.slice(1) || (proposalsDemo ? 'proposals' : daybreakDemo ? 'daybreak' : portfolioDemo ? 'portfolio' : dispatchDemo || crewDemo || lifecycleDemo ? 'projects-PRJ-001' : projectsDemo ? 'projects-stock' : executionDemo ? 'execution' : document.body.dataset.start==='council-demo' ? 'council' : rehearsal ? 'briefing' : document.body.dataset.start) || '';
+// Featured links can lose their fragment. Only choose a default on initial entry.
+function linkedInEntry() {
+  if (location.hash || location.search || !document.referrer) return false;
+  try {
+    const {protocol, hostname} = new URL(document.referrer);
+    return (protocol === 'https:' || protocol === 'http:') &&
+      (hostname === 'linkedin.com' || hostname.endsWith('.linkedin.com'));
+  } catch {
+    return false;
+  }
+}
+const defaultView = document.body.dataset.start === 'briefing' && linkedInEntry()
+  ? 'tour' : document.body.dataset.start;
+const startView = location.hash.slice(1) || (proposalsDemo ? 'proposals' : daybreakDemo ? 'daybreak' : portfolioDemo ? 'portfolio' : dispatchDemo || crewDemo || lifecycleDemo ? 'projects-PRJ-001' : projectsDemo ? 'projects-stock' : executionDemo ? 'execution' : document.body.dataset.start==='council-demo' ? 'council' : rehearsal ? 'briefing' : defaultView) || '';
 const recallRoute=/^recall-(AI-00[1-5])-(returns|stock)(-demo)?$/.exec(startView);
 if (startView.startsWith('projects-') && projectRoute(startView.slice(9))) tab('projects',startView.slice(9));
 else if (startView.startsWith('proposals-') && caseById(startView.slice(10))) tab('proposals',startView.slice(10));
