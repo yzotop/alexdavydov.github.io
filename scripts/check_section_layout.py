@@ -49,6 +49,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 def check_office_desk(page, width):
     """The accepted Office app has its own frame, navigation and inline Manrope."""
+    page.locator('.welcome-start').wait_for(state='visible')
+    assert page.locator('.welcome-person').count() == 5
+    assert page.locator('.welcome-route').count() == 3
+    page.locator('#briefing-tab').click()
     page.locator('#briefing h1').wait_for(state='visible')
     page.evaluate('document.fonts.ready')
     heading = page.locator('#briefing h1')
@@ -71,11 +75,14 @@ def check_office_desk(page, width):
     assert 50 <= metrics['headingTop'] <= 280, (width,metrics)
     assert 26 <= metrics['fontSize'] <= 48 and 'Manrope' in metrics['fontFamily'], (width,metrics)
     assert page.locator('.bar nav button').count() == 9
-    assert page.locator('.desk-home[href="/"]').is_visible()
+    assert page.locator('.wordmark').is_visible()
+    assert page.locator('.desk-site-links a[href="/"]').is_visible()
     assert page.locator('.desk-site-links a[href="/office/overview/#cases"]').count() == 1
 
     # Follow public deep links without reloading the Office document.
     for fragment, selector in [('tour', '.tour-forward'), ('engineering', '.build-grid'),
+                               ('investigate', '.inv-vote'), ('rounds', '.round-grid'),
+                               ('welcome', '.welcome-start'),
                                ('workday-example', '.day-play'), ('briefing', '#briefing h1')]:
         page.evaluate('value => { location.hash = value }', fragment)
         page.locator(selector).first.wait_for(state='visible', timeout=5000)
