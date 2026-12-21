@@ -60,7 +60,7 @@ def graphic(name, instance):
 
 
 def project_cards(instance, english=False):
-    template = (PARTS / "card.html").read_text().strip()
+    template = (PARTS / "card.html.tmpl").read_text().strip()
     result = []
     for art, slug, title, label, description, stack in PROJECTS:
         destination = f"/engineering/{slug}/"
@@ -91,7 +91,7 @@ def home_block():
 
 
 def hub_page(url, title, description, content):
-    return Template((PARTS / "page.html").read_text()).substitute(
+    return Template((PARTS / "page.html.tmpl").read_text()).substitute(
         url=url, title=escape(title), description=escape(description), content=content, styles=styles(),
         stylesheet_version=sha256((ROOT / "style.css").read_bytes()).hexdigest()[:12],
         header=current((ROOT / "_partials/site-header.html").read_text().strip(), url),
