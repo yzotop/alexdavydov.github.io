@@ -73,6 +73,8 @@ def page_url(rel: str) -> str:
 
 def current(block: str, url: str) -> str:
     """Отметить пункт основного меню, ведущий на эту же страницу."""
+    if url in ("/", "/about/", "/companies/") or url.startswith(("/projects/", "/research/")):
+        block = (Path(ROOT) / "_partials/dv2/header.html").read_text().strip()
     link = re.compile(r'(<a href="' + re.escape(url) + r'")')
 
     def mark(m: re.Match) -> str:

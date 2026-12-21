@@ -85,7 +85,7 @@ class PublicationChecks(unittest.TestCase):
             target = cls.fixture / rel
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(path, target)
-        for name in ["site_materials.py", "render_materials.py", "render_home.py",
+        for name in ["site_materials.py", "render_materials.py", "render_home.py", "render_davydov_v2.py",
                      "render_ai_analyst_hub.py", "render_shared_memory_hub.py", "check_class_collisions.py",
                      "render_site_header.py"]:
             target = cls.fixture / "scripts" / name
@@ -94,6 +94,7 @@ class PublicationChecks(unittest.TestCase):
         (cls.fixture / "assets").mkdir(exist_ok=True)
         for name in ["search-index.json", "home-practice.json"]:
             shutil.copy2(ROOT / "assets" / name, cls.fixture / "assets" / name)
+        shutil.copytree(ROOT / "assets/dv2/svg", cls.fixture / "assets/dv2/svg")
         shutil.copy2(ROOT / "style.css", cls.fixture / "style.css")
         shutil.copytree(ROOT / "_partials", cls.fixture / "_partials")
 
@@ -114,7 +115,7 @@ class PublicationChecks(unittest.TestCase):
                               cwd=self.root, capture_output=True, text=True)
 
     def test_current_outputs_match_sources(self):
-        for name in ["render_home.py", "render_materials.py"]:
+        for name in ["render_home.py", "render_materials.py", "render_davydov_v2.py"]:
             result = self.run_script(name, "--check")
             self.assertEqual(result.returncode, 0, result.stderr)
 
