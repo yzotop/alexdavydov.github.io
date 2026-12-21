@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 from hashlib import sha256
-from html import escape, unescape
+from html import escape
 import re
 from string import Template
 
@@ -27,25 +27,27 @@ PROJECTS = (
      "Swap two deliveries and choose a safe place to restart when saved state hides a change in order.",
      "Python · JSON Schema · SHA-256"),
 )
-RESEARCH = (
-    ("experiments", "https://github.com/yzotop/ab-factory-demo/blob/9bc061a1c676453ef7c5d83d404ac42d0b6161da/README.md#reproduce-the-result"),
-    ("verification", "/ai-first/workshop/tournament/"),
-    ("verification", "/ai-first/workshop/inventory/comparison/"),
-    ("experiments", "/ai-first/workshop/projects/upworthy/"),
-    ("architecture", "/workspace/articles/harness-by-type/"),
-    ("architecture", "/workspace/articles/question-paths/"),
-    ("architecture", "/workspace/articles/metrics-layer/"),
-    ("verification", "/workspace/articles/quiet-wrong-answers/"),
-    ("experiments", "/cases/llm-ab-case/"),
-)
-TOPICS = {"architecture": "Архитектура", "verification": "Проверка ИИ", "experiments": "Эксперименты"}
+PAGES = {
+    'about': ('/about/', 'Обо мне', 'Опыт Саши Давыдова в аналитике, разработке AI-систем и обучении команд.'),
+    'case-metrics': ('/projects/trusted-metrics/', 'Trusted Metrics Copilot', 'В исходном отчёте 3 019 заказов. В ответе ИИ указаны число заказов, сумма продаж и средний чек. Проверим, что произойдёт, если подменить только сумму.'),
+    'case-office': ('/projects/office/', 'Аналитический офис', 'В сети 24 магазина. Аналитик уже проверил №16, когда пришли ещё 15 записей за ту же неделю. Нужно ли звонить в другой магазин?'),
+    'case-recovery': ('/projects/sourcewatch/', 'SourceWatch', 'Вакансия появилась в выдаче. Затем пришли повторная запись и неполный список вакансий. Неполный список не доказывает, что вакансию сняли. Изменится ли результат, если поменять эти два события местами?'),
+    'case-retrieval': ('/projects/metric-knowledge/', 'Metric Knowledge MCP', 'Продакт спрашивает, кто утвердил квартальную цель по дневной аудитории. Поиск находит документ с определением DAU. Формула в нём есть, имени ответственного нет.'),
+    'case-review': ('/projects/experiment-reviewer/', 'Experiment Reviewer', 'В записке по A/B-тесту пять утверждений. За первую неделю известен прирост выручки на пользователя. А что с дневной аудиторией?'),
+    'companies': ('/companies/', 'Для компаний', 'Рабочая сессия для команд аналитики. Разберём отчёт, A/B-тест или поиск по базе знаний.'),
+    'projects': ('/projects/', 'Проекты', 'Аналитический офис и четыре инженерных проекта Саши Давыдова.'),
+    'research': ('/research/', 'Исследования', 'Исследования AI-аналитиков, расчёта метрик и интерпретации A/B-тестов.'),
+    'study-asos': ('/research/asos/', 'Сколько побед на слайде — 24 или 16?', 'В учебном отчёте по открытым данным ASOS вариант значимо опередил контроль в 24 из 99 сравнений. Я попросил агента восстановить расчёт и показать, где меняется вывод.'),
+    'study-check': ('/research/average-check/', 'Стоит ли искать причину падения среднего чека?', 'Средний чек известных клиентов оказался ниже 360 ₽. По моему правилу пора искать причину падения. SQL выполнился без ошибок, а три повтора дали одно число. Я проверил, чьи возвраты попали в расчёт.'),
+    'study-paths': ('/research/question-paths/', '105 прогонов, 20 совпадений. Где ошибся ИИ?', 'Я задал 35 вопросов по три раза на синтетических данных. Для 29 вопросов заранее написал эталонные запросы. У остальных шести единственного верного ответа нет.'),
+}
 
 
 def styles():
     return "\n  ".join(
         f'<link rel="stylesheet" href="{ASSETS}{file}.css">'
-        for file in ("tokens", "components", "motion", "site")
-    ) + f'\n  <script defer src="{ASSETS}motion.js"></script>\n  <script defer src="{ASSETS}research.js"></script>'
+        for file in ("tokens", "components", "motion", "site", "about", "case", "study", "company")
+    ) + f'\n  <script defer src="{ASSETS}motion.js"></script>\n  <script defer src="{ASSETS}research.js"></script>\n  <script defer src="{ASSETS}scenarios.js"></script>\n  <script defer src="{ASSETS}company.js"></script>'
 
 
 def graphic(name, instance):
@@ -79,69 +81,13 @@ def project_cards(instance, english=False):
     return "\n".join(result)
 
 
-def office_feature():
-    return f'''<section class="dv-feature dv-office dv-interact" id="office-entry" aria-labelledby="office-entry-title">
-  <div class="dv-figure">{graphic("office", "office-entry")}</div>
-  <div>
-    <span class="dv-label">Аналитический офис</span>
-    <h2 id="office-entry-title">Кого проверить первым?</h2>
-    <p>Команда уже проверила магазин №16. Когда пришли новые данные, Офис пересчитал рейтинг и сохранил результат проверки.</p>
-    <p class="dv-caption">24 магазина · Синтетические данные</p>
-    <a class="dv-button" id="open-office" href="/office/#tour">Экскурсия за 90 секунд <span aria-hidden="true">→</span></a>
-  </div>
-</section>'''
-
-
-def title_and_description(url):
-    validate_url(url)
-    document = (ROOT / url.strip("/") / "index.html").read_text()
-    title = re.search(r"<title>(.*?)</title>", document, re.S)[1]
-    title = re.split(r"\s+[—·|]\s+(?:Саша Давыдов|davydov\.my)\b", title, maxsplit=1)[0]
-    description = re.search(r'<meta name="description" content="([^"]*)"', document)
-    return unescape(title.strip()), unescape(description[1]) if description else ""
-
-
-def research_rows(limit=None):
-    rows = []
-    for topic, url in RESEARCH[:limit]:
-        if url.startswith("/"):
-            title, description = title_and_description(url)
-        else:
-            title, description = "AB Factory · Case 025", "Сравнение правила запуска с эталонным решением."
-        rows.append(f'''<a class="dv-row" data-topic="{topic}" href="{escape(url)}">
-  <span class="dv-label">{TOPICS[topic]}</span>
-  <div><h3>{escape(title)}</h3><p>{escape(description)}</p></div>
-  <span aria-hidden="true">→</span>
-</a>''')
-    return "\n".join(rows)
+def fragment(name):
+    content = (PARTS / f"{name}.html").read_text().strip()
+    return re.sub(r"{{(\w+)}}", lambda m: graphic(m[1], name), content)
 
 
 def home_block():
-    return f'''<div class="dv">
-  <div class="dv-wrap">
-    <section class="dv-hero" aria-labelledby="name">
-      <div><span class="dv-label dv-role" lang="en">Applied AI Engineer · Analytics Systems</span>
-      <h1 id="name">Саша Давыдов</h1>
-      <div class="dv-actions"><a class="dv-link" href="/projects/">Мои проекты →</a>
-      <a class="dv-link" href="/engineering/" lang="en">Engineering portfolio →</a></div></div>
-      <p>Строю системы, которые проверяют выводы ИИ по данным и показывают, когда решение нужно пересмотреть.</p>
-    </section>
-    {office_feature()}
-    <section class="dv-section" id="projects" aria-labelledby="engineering-title">
-      <div class="dv-heading"><h2 id="engineering-title">Инженерные проекты</h2><a class="dv-link" href="/projects/">Все проекты →</a></div>
-      <div class="dv-grid">{project_cards("home")}</div>
-    </section>
-    <section class="dv-section" id="research" aria-labelledby="research-title">
-      <div class="dv-heading"><h2 id="research-title">Исследования</h2><a class="dv-link" href="/research/">Все исследования →</a></div>
-      <div class="dv-rows">{research_rows(3)}</div>
-    </section>
-    <section class="dv-section dv-company" aria-labelledby="company-title">
-      <div><h2 id="company-title">Для компаний</h2>
-      <p>Помогаю командам перевести аналитику на AI-first: разобрать бэклог, записать решения, которые живут в головах, и выстроить проверку, чтобы работе агента можно было доверять.</p></div>
-      <a class="dv-button" href="/companies/">Посмотреть форматы работы <span aria-hidden="true">→</span></a>
-    </section>
-  </div>
-</div>'''
+    return fragment("home")
 
 
 def hub_page(url, title, description, content):
@@ -154,36 +100,11 @@ def hub_page(url, title, description, content):
 
 
 def outputs():
-    projects = f'''<header class="dv-page-head"><a class="dv-link" href="/">← Главная</a><h1>Проекты</h1>
-    <p>Аналитический офис и инженерные инструменты</p></header>
-    {office_feature()}
-    <p class="dv-actions dv-route-links">
-      <a class="dv-link" href="/office/#welcome">Знакомство с Офисом</a>
-      <a class="dv-link" href="/office/#investigate">Начать расследование</a>
-      <a class="dv-link" href="/office/#engineering">Как я это построил</a>
-      <a class="dv-link" href="/office/overview/">Выпуски и разборы</a>
-    </p>
-    <section class="dv-section" aria-labelledby="tools-title">
-      <div class="dv-heading"><h2 id="tools-title">Инженерные проекты</h2><a class="dv-link" href="/engineering/" lang="en">Engineering portfolio →</a></div>
-      <div class="dv-grid">{project_cards("projects")}</div>
-    </section>'''
-    topics = {"all": "Все", **TOPICS}
-    controls = "\n".join(
-        f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>'
-        for key, label in topics.items()
-    )
-    research = f'''<header class="dv-page-head"><a class="dv-link" href="/">← Главная</a><h1>Исследования</h1>
-      <a class="dv-link" href="/materials/">Все материалы сайта →</a></header>
-    <section class="dv-section dv-research" data-research aria-label="Разборы">
-      <div class="dv-actions dv-filters" role="group" aria-label="Фильтр по теме" hidden>{controls}</div>
-      <div class="dv-rows">{research_rows()}</div>
-    </section>'''
+    pages = {ROOT / url.strip("/") / "index.html": hub_page(url, title, desc, fragment(key))
+             for key, (url, title, desc) in PAGES.items()}
     english = ROOT / "engineering/index.html"
-    return {
-        ROOT / "projects/index.html": hub_page("/projects/", "Проекты", "Аналитический офис и инженерные инструменты Саши Давыдова.", projects),
-        ROOT / "research/index.html": hub_page("/research/", "Исследования", "Разборы по архитектуре аналитики, проверке ИИ и экспериментам.", research),
-        english: replace_block(english.read_text(), "dv2:projects", project_cards("english", english=True)),
-    }
+    pages[english] = replace_block(english.read_text(), "dv2:projects", project_cards("english", english=True))
+    return pages
 
 
 def main():
