@@ -3,7 +3,22 @@
   <section class="p4intro dv-interact"><div><h1>SourceWatch</h1><h2>Можно ли восстановить историю по сохранённому состоянию?</h2><p>Вакансия появилась в выдаче. Затем пришли повторная запись и неполный список вакансий. Неполный список не доказывает, что вакансию сняли. Изменится ли результат, если поменять эти два события местами?</p></div><div class="dv-figure">{{recovery}}
 </div></section>
   <section class="p4lab"><div><span class="dv-label">Учебные данные · готовые сценарии</span><h2>Поменяйте события 2 и 3 местами</h2><div class="choices" hidden><button type="button" aria-pressed="true" data-step="0">Исходный порядок</button><button type="button" aria-pressed="false" data-step="1">Поменять 2 и 3</button></div></div><div aria-live="polite" aria-atomic="true"><div class="state"><span class="printopt">Исходный порядок</span><dl><div><dt>Второе событие</dt><dd>Повтор</dd></div><div><dt>Третье событие</dt><dd>Неполный список</dd></div><div><dt>Состояние</dt><dd>Совпадает</dd></div><div><dt>История, начало SHA-256</dt><dd>950d60d2ac</dd></div></dl><div class="finding"><h3>Порядок подтверждён</h3><p>Состояние и история первых трёх событий совпадают с исходной последовательностью.</p></div></div><div class="state"><span class="printopt">Поменять 2 и 3</span><dl><div><dt>Второе событие</dt><dd>Неполный список</dd></div><div><dt>Третье событие</dt><dd>Повтор</dd></div><div><dt>Состояние</dt><dd>Совпадает</dd></div><div><dt>История, начало SHA-256</dt><dd>92b128c510</dd></div></dl><div class="finding"><h3>Порядок изменился</h3><p>Карточка вакансии выглядит так же, но последовательность событий другая. Перед восстановлением нужно найти последнюю подтверждённую точку.</p></div></div></div></section>
-  <section class="p4details"><div><h2>Что я сделал</h2><p>В прототипе на Python сравнил две проверки после перезапуска. Одна сверяет сохранённое состояние, вторая дополнительно проверяет порядок входных событий по контрольной сумме.</p><p class="flow">Поток событий → контрольная точка → сверка истории</p></div><div><h2>Границы проверки</h2><p>В этой модели данные сохраняются в JSON и читаются обратно в памяти. Она проверяет логику восстановления, но не имитирует аварийное отключение диска.</p></div></section>
-  <div class="dv-actions"><a class="dv-button" href="/engineering/sourcewatch/">Повторить перестановку · EN</a><a class="dv-link" href="/engineering/#benchmarks">Другие проверки · EN</a></div>
+  <section class="dv-process" id="architecture" aria-labelledby="process-title">
+    <div class="dv-heading"><h2 id="process-title">Как устроена проверка</h2><span class="dv-label">Python · JSON Schema · SHA-256</span></div>
+    <ol role="list">
+      <li><h3>Получить события</h3><p>Вакансия появилась, пришла повторная запись, затем неполный список. Эти события обрабатываются по порядку.</p></li>
+      <li><h3>Сохранить состояние</h3><p>После третьего события сохраняем карточку, обработанные идентификаторы и позицию в потоке.</p></li>
+      <li><h3>Проверить историю</h3><p>При восстановлении код сверяет порядок событий с отдельным эталоном и определяет, с какой точки можно продолжать.</p></li>
+    </ol>
+  </section>
+  <section class="p4details">
+    <div><h2>Почему одной карточки мало</h2><p>Два разных пути привели к одной карточке. Поэтому я добавил сверку истории. Чтобы при расхождении восстановить данные без полного пересчёта, нужны доверенный эталон и более ранние сохранённые состояния. В демо восстановление идёт в памяти.</p></div>
+    <div><h2>Как повторить</h2><p>Нажмите «Поменять 2 и 3». Карточка останется прежней, но проверка истории обнаружит перестановку. Верните исходный порядок и сравните оба результата.</p><p class="dv-replay">В английском демо выберите Swap 2 and 3. Сравните Checkpoint и Ordered history. В разделе Rebuild выберите доступные копии и проверьте, сколько событий придётся обработать заново. На странице показаны сохранённые результаты запуска программы.</p></div>
+  </section>
+  <div class="dv-actions">
+      <a class="dv-button" href="/engineering/sourcewatch/">Сравнить историю · EN</a>
+      <a class="dv-link" href="/engineering/sourcewatch/#rebuild">Выбрать точку восстановления · EN</a>
+      <a class="dv-link" href="/engineering/sourcewatch/#method">Данные проверки · EN</a>
+  </div>
   <nav><a href="/projects/">← К проектам</a><a class="dv-link" href="/projects/office/">Далее · Аналитический офис →</a></nav>
   </article></main>
