@@ -102,8 +102,23 @@
 </svg>
 </div></section>
   <section class="p4lab"><div><span class="dv-label">Учебные данные · готовые сценарии</span><h2>Измените сумму в черновике</h2><div class="choices" hidden><button type="button" aria-pressed="true" data-step="0">Исходный ответ</button><button type="button" aria-pressed="false" data-step="1">Подменить сумму</button></div></div><div aria-live="polite" aria-atomic="true"><div class="state"><span class="printopt">Исходный ответ</span><dl><div><dt>Продажи в отчёте</dt><dd>1 033 333,12</dd></div><div><dt>Продажи в ответе</dt><dd>1 033 333,12</dd></div><div><dt>Средний чек в ответе</dt><dd>342,28</dd></div></dl><div class="finding"><h3>Ответ проходит проверку</h3><p>Все три числа совпадают с исходным отчётом. Суммы приведены в условных единицах.</p></div></div><div class="state"><span class="printopt">Подменить сумму</span><dl><div><dt>Продажи в отчёте</dt><dd>1 033 333,12</dd></div><div><dt>Продажи в ответе</dt><dd>999 999,99</dd></div><div><dt>Средний чек в ответе</dt><dd>342,28</dd></div></dl><div class="finding"><h3>Публикация остановлена</h3><p>Сумма продаж в ответе занижена на 33 333,13 у. е. Формат ответа остался правильным, поэтому одной проверки структуры мало.</p></div></div></div></section>
-  <section class="p4details"><div><h2>Что я сделал</h2><p>В локальном прототипе на Python, DuckDB и dbt разделил генерацию ответа и проверку. Код сверяет значения, период и источник с зафиксированной версией данных. Ответ доходит до аналитика, только если проходит проверку.</p><p class="flow">Снимок данных → черновик → сверка каждого числа</p></div><div><h2>Границы проверки</h2><p>Совпадение со снимком ещё не гарантирует, что выбрана подходящая формула. Если вычесть возвраты на 1 504,50 у. е., средний чек по тем же заказам составит 341,78.</p></div></section>
-  <div class="dv-actions"><a class="dv-button" href="/engineering/trusted-metrics/#receipt">Повторить проверку · EN</a><a class="dv-link" href="/engineering/trusted-metrics/#definitions">Сравнить формулы · EN</a></div>
+  <section class="dv-process" id="architecture" aria-labelledby="process-title">
+    <div class="dv-heading"><h2 id="process-title">Как устроена проверка</h2><span class="dv-label">Python · DuckDB · dbt · Qwen</span></div>
+    <ol role="list">
+      <li><h3>Собрать отчёт</h3><p>dbt считает заказы и продажи в DuckDB. У каждой версии отчёта есть свой идентификатор.</p></li>
+      <li><h3>Подготовить ответ</h3><p>Модель получает цифры через инструмент чтения. В черновике каждое значение связано с источником.</p></li>
+      <li><h3>Сверить факты</h3><p>Код сравнивает значения, период и источник с отчётом. Одного расхождения достаточно, чтобы остановить публикацию.</p></li>
+    </ol>
+  </section>
+  <section class="p4details">
+    <div><h2>Почему я отделил сверку от генерации</h2><p>Проверка формата пропустит и 999 999,99, и 1 033 333,12. Оба значения допустимы как числа. Поэтому я проверяю каждый факт по сохранённой версии отчёта. Если в самом отчёте выбрана неверная формула, такая сверка её не обнаружит.</p></div>
+    <div><h2>Как повторить</h2><p>Выберите «Подменить сумму». Продажи в черновике уменьшатся на 33 333,13 у. е. Средний чек останется прежним, а проверка остановит публикацию.</p><p class="dv-replay">В английском демо нажмите Change sales и раскройте Inspect the review. В файле JSON раздел replay содержит оба ответа и результаты сверки. Модель при просмотре не запускается.</p></div>
+  </section>
+  <div class="dv-actions">
+      <a class="dv-button" href="/engineering/trusted-metrics/#receipt">Открыть проверку · EN</a>
+      <a class="dv-link" href="/engineering/trusted-metrics/#evidence">Данные проверки · EN</a>
+      <a class="dv-link" href="/engineering/trusted-metrics/#definitions">Сравнить формулы · EN</a>
+  </div>
   <nav><a href="/projects/">← К проектам</a><a class="dv-link" href="/projects/experiment-reviewer/">Далее · Experiment Reviewer →</a></nav>
   </article></main>
 <!-- footer:start -->

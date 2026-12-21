@@ -64,3 +64,31 @@
 .dv .experience details{padding:16px 0}
 .dv .experience summary{font-weight:700;cursor:pointer}
 .dv .experience p{max-width:70ch;margin:12px 0}
+
+/* Keep the introduction ahead of navigation in the mobile reading order. */
+.dv .dv-intro{row-gap:0}
+.dv .dv-intro>p{grid-column:2;grid-row:1 / 3}
+.dv .dv-intro .dv-identity{align-self:end}
+.dv .dv-intro .dv-actions{align-self:start;gap:4px 20px}
+.dv .dv-office .dv-actions{gap:6px 20px}
+.dv .dv-office h2{font-size:clamp(30px,3vw,46px)}
+.dv .dv-office .dv-caption{line-height:1.5}
+.dv .p4 button,.dv .c6 summary,.dv .bio3 summary{min-height:44px}
+.dv .p4 nav a,body:has(.dv-intro) .dv-contact a,
+body:has(main .dv-wrap) .footer-links a{
+  display:inline-flex;align-items:center;min-height:44px
+}
+@media(max-width:760px){
+  .dv .dv-intro{row-gap:12px}
+  .dv .dv-intro>p{grid-area:auto}
+  .dv .dv-intro h1{font-size:clamp(34px,10.5vw,62px);margin-bottom:0}
+  .dv .dv-intro .dv-actions{font-size:14px;gap:2px 14px}
+  .dv .dv-intro .dv-label{font-size:clamp(10px,2.9vw,12px)}
+  .dv .dv-office .dv-actions{gap:4px 16px}
+  .dv .dv-office .dv-button{padding:12px 14px;gap:8px;font-size:15px}
+}
+@media(max-width:760px){
+  body:has(.dv-intro) .dv-archive :is(.dv-resources,.dv-people-grid,.dv-curiosity-grid>div:first-child,.dv-section-heading) a{
+    display:inline-flex;align-items:center;min-height:44px
+  }
+}
