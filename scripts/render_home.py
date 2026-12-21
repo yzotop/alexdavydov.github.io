@@ -11,6 +11,7 @@ import json
 import sys
 
 from site_materials import ROOT, cases, materials, replace_block, validate_url
+from render_davydov_v2 import home_block
 
 SELECTED = [
     ("/workspace/articles/how-agent-sees-decisions/", "Контекст и решения",
@@ -76,7 +77,8 @@ def main() -> int:
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     try:
-        blocks = {"practice": projects_block(), "selected": selected_block(), "curiosity": curiosity_block()}
+        blocks = {"lines": home_block(), "practice": projects_block(), "selected": selected_block(),
+                  "curiosity": curiosity_block()}
         path = ROOT / "index.html"
         old = path.read_text()
         new = old

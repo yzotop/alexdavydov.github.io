@@ -22,6 +22,8 @@ EXTRA_PATHS = (
     "/engineering/sourcewatch/",
     "/engineering/experiment-reviewer/",
     "/",
+    "/projects/",
+    "/research/",
     "/cases/",
     "/cases/macbook-market/",
     "/materials/",
