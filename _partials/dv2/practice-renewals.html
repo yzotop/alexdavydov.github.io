@@ -1,0 +1,41 @@
+<main class="dv"><article class="dv-wrap">
+  <header class="dv-page-head">
+    <a class="dv-link" href="/research/?topic=practice#research-list">← Из практики</a>
+    <p class="dv-label">Из инженерной практики</p>
+    <h1>Три продления, три разные суммы</h1>
+    <p>При переносе отчёта в SQL я предложил сверить результат с эталоном. Количество продлений совпало, а денежные показатели разошлись. Мы восстановили правила учёта доплат и исключений и повторили сверку по периодам.</p>
+  </header>
+  <section class="dv-reading ep-proof">
+    <h2>Что удалось проверить</h2>
+    <p>На проверенных срезах суммы сошлись. Для нового периода я бы сначала сравнил списки продлений и причины включения каждого платежа.</p>
+  </section>
+  <section class="dv-section dv-reading">
+    <h2>Учебный пример</h2>
+    <span class="dv-label">Вымышленные данные</span>
+    <p>У трёх клиентов по одному продлению за 1 000 ₽. Один из них доплатил 200 ₽ за расширение подписки. Другой заплатил 100 ₽ за разовую услугу. По условию расширение входит в сумму продлений, разовая услуга — нет.</p>
+  </section>
+  <section class="dv-section dv-reading" aria-labelledby="compare-renewals">
+    <h2 id="compare-renewals">Что меняется при сверке</h2>
+    <dl class="dv-practice-values">
+      <div><dt>Только базовые платежи</dt><dd>3 продления · 3 000 ₽</dd></div>
+      <div><dt>Все платежи</dt><dd>3 продления · 3 300 ₽</dd></div>
+      <div><dt>Базовые платежи и расширение</dt><dd>3 продления · 3 200 ₽</dd></div>
+    </dl>
+    <p>Сначала сверяем идентификаторы продлений, затем состав платежей и причину включения каждой строки. Совпавшее количество само по себе не подтверждает сумму или состав клиентов.</p>
+  </section>
+  <section class="dv-section dv-reading" aria-labelledby="next-renewals">
+    <h2 id="next-renewals">Как повторить проверку</h2>
+    <div class="ep-lab" data-exercise="renewals" hidden>
+      <h3 id="prompt-renewals">Какой платёж подорожал на 50 ₽?</h3>
+      <div class="ep-options" role="group" aria-labelledby="prompt-renewals">
+        <button type="button" data-pick="base" aria-pressed="true">Без изменений</button>
+        <button type="button" data-pick="extra" aria-pressed="false">Расширение</button>
+        <button type="button" data-pick="service" aria-pressed="false">Разовая услуга</button>
+      </div>
+      <div class="ep-answer" role="status" aria-atomic="true"><strong></strong><p></p></div>
+    </div>
+    <noscript><p>Отдельно увеличьте каждый из дополнительных платежей на 50 ₽. Изменение разовой услуги не влияет на итог. Изменение расширения даёт 3 250 ₽. В обоих случаях остаются те же три продления.</p></noscript>
+    <a class="dv-link" href="/projects/trusted-metrics/">Разбор Trusted Metrics Copilot →</a>
+    <a class="dv-button" href="/engineering/trusted-metrics/#receipt">Проверить подмену суммы в демо · EN</a>
+  </section>
+</article></main>

@@ -27,6 +27,12 @@ PROJECTS = (
      "Swap two deliveries and choose a safe place to restart when saved state hides a change in order.",
      "Python · JSON Schema · SHA-256"),
 )
+PRACTICE = (
+    ("practice-renewals", "Три продления, три разные суммы",
+     "Как сверка с эталоном помогла найти ошибку в составе платежей."),
+    ("practice-interval", "Интервал включает ноль. Что можно утверждать?",
+     "Как проверить вывод аналитика, если расчёт верен, а рекомендация спорная."),
+)
 PAGES = {
     'about': ('/about/', 'Обо мне', 'Опыт Саши Давыдова в аналитике, разработке AI-систем и обучении команд.'),
     'case-metrics': ('/projects/trusted-metrics/', 'Trusted Metrics Copilot', 'В исходном отчёте 3 019 заказов. В ответе ИИ указаны число заказов, сумма продаж и средний чек. Проверим, что произойдёт, если подменить только сумму.'),
@@ -40,6 +46,7 @@ PAGES = {
     'study-asos': ('/research/asos/', 'Сколько побед на слайде — 24 или 16?', 'В учебном отчёте по открытым данным ASOS вариант значимо опередил контроль в 24 из 99 сравнений. Я попросил агента восстановить расчёт и показать, где меняется вывод.'),
     'study-check': ('/research/average-check/', 'Стоит ли искать причину падения среднего чека?', 'Средний чек известных клиентов оказался ниже 360 ₽. По моему правилу пора искать причину падения. SQL выполнился без ошибок, а три повтора дали одно число. Я проверил, чьи возвраты попали в расчёт.'),
     'study-paths': ('/research/question-paths/', '105 прогонов, 20 совпадений. Где ошибся ИИ?', 'Я задал 35 вопросов по три раза на синтетических данных. Для 29 вопросов заранее написал эталонные запросы. У остальных шести единственного верного ответа нет.'),
+    **{slug: (f"/research/{slug}/", title, description) for slug, title, description in PRACTICE},
 }
 
 
@@ -81,8 +88,21 @@ def project_cards(instance, english=False):
     return "\n".join(result)
 
 
+def practice_rows(heading):
+    return "\n".join(
+        f'''<a class="dv-row" data-topic="practice" href="/research/{slug}/">
+  <span class="dv-label">Разбор решения</span>
+  <div><{heading}>{escape(title)}</{heading}><p>{escape(description)}</p></div>
+  <span aria-hidden="true">→</span>
+</a>'''
+        for slug, title, description in PRACTICE
+    )
+
+
 def fragment(name):
     content = (PARTS / f"{name}.html").read_text().strip()
+    if name in {"home", "research"}:
+        content = content.replace("{{practice_rows}}", practice_rows("h3" if name == "home" else "h2"))
     return re.sub(r"{{(\w+)}}", lambda m: graphic(m[1], name), content)
 
 
@@ -91,12 +111,13 @@ def home_block():
 
 
 def hub_page(url, title, description, content):
-    return Template((PARTS / "page.html.tmpl").read_text()).substitute(
+    page = Template((PARTS / "page.html.tmpl").read_text()).substitute(
         url=url, title=escape(title), description=escape(description), content=content, styles=styles(),
         stylesheet_version=sha256((ROOT / "style.css").read_bytes()).hexdigest()[:12],
         header=current((ROOT / "_partials/site-header.html").read_text().strip(), url),
         footer=(ROOT / "_partials/site-footer.html").read_text().strip(),
     )
+    return page
 
 
 def outputs():

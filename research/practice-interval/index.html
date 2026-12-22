@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="Саша Давыдов">
+  <meta name="description" content="Как проверить вывод аналитика, если расчёт верен, а рекомендация спорная.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; img-src 'self' https://davydov.goatcounter.com; connect-src 'self' https://davydov.goatcounter.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Интервал включает ноль. Что можно утверждать? — Саша Давыдов</title>
+  <link rel="canonical" href="https://davydov.my/research/practice-interval/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css?v=c41a38686e0b">
+  <link rel="stylesheet" href="/assets/dv2/tokens.css">
+  <link rel="stylesheet" href="/assets/dv2/components.css">
+  <link rel="stylesheet" href="/assets/dv2/motion.css">
+  <link rel="stylesheet" href="/assets/dv2/site.css">
+  <link rel="stylesheet" href="/assets/dv2/about.css">
+  <link rel="stylesheet" href="/assets/dv2/case.css">
+  <link rel="stylesheet" href="/assets/dv2/study.css">
+  <link rel="stylesheet" href="/assets/dv2/company.css">
+  <script defer src="/assets/dv2/motion.js"></script>
+  <script defer src="/assets/dv2/research.js"></script>
+  <script defer src="/assets/dv2/scenarios.js"></script>
+  <script defer src="/assets/dv2/company.js"></script>
+</head>
+<body>
+<!-- header:start -->
+<nav class="nav" aria-label="Основное меню">
+  <a href="/" class="logo">
+    <div class="logo-mark"><span>Δ</span></div>
+    <span class="logo-wordmark">davydov</span>
+  </a>
+  <div class="nav-links">
+    <span class="nav-group">
+      <a href="/projects/">Проекты</a>
+    </span>
+    <span class="nav-group">
+      <a href="/research/">Исследования</a>
+    </span>
+    <span class="nav-group">
+      <a href="/about/">Обо мне</a>
+      <a href="/companies/">Для компаний</a>
+    </span>
+  </div>
+  <button type="button" class="nav-burger" id="nav-burger" aria-expanded="false" aria-controls="nav-drawer" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+</nav>
+<div class="nav-drawer-backdrop" id="nav-drawer-backdrop"></div>
+<nav class="nav-drawer" id="nav-drawer" aria-label="Мобильное меню">
+  <div class="nav-drawer-section nav-drawer-section--primary">
+    <div class="nav-drawer-group">
+      <a href="/projects/">Проекты</a>
+    </div>
+    <div class="nav-drawer-group">
+      <a href="/research/">Исследования</a>
+    </div>
+    <div class="nav-drawer-group">
+      <a href="/about/">Обо мне</a>
+      <a href="/companies/">Для компаний</a>
+    </div>
+  </div>
+  <hr class="nav-drawer-divider" aria-hidden="true"/>
+  <div class="nav-drawer-section nav-drawer-section--secondary">
+    <a href="/teaching/">Преподаю</a>
+    <a href="/career/">Менторство</a>
+    <a href="/materials/">Материалы</a>
+    <a href="/career/results/">Результаты менторства</a>
+    <a href="https://null.davydov.my/" rel="noopener">∅ Сад</a>
+  </div>
+</nav>
+<!-- header:end -->
+<main class="dv"><article class="dv-wrap">
+  <header class="dv-page-head">
+    <a class="dv-link" href="/research/?topic=practice#research-list">← Из практики</a>
+    <p class="dv-label">Из инженерной практики</p>
+    <h1>Интервал включает ноль. Что можно утверждать?</h1>
+    <p>При разборе A/B-тестов я поставил задачу отделить вывод аналитика от данных для расчёта. Условия эксперимента и агрегаты поступают в программу отдельно. Пояснение модели можно сверить с сохранённым результатом.</p>
+  </header>
+  <section class="dv-reading ep-proof">
+    <h2>Что удалось проверить</h2>
+    <p>На знакомых примерах мы меняли заключение автора при тех же числах. Решение в коде сохранялось. Как поведёт себя модель на новом эксперименте, ещё предстоит проверить.</p>
+  </section>
+  <section class="dv-section dv-reading">
+    <h2>Учебный пример</h2>
+    <span class="dv-label">Вымышленные данные</span>
+    <p>В эксперименте с независимыми группами в контроле купили 100 из 1 000 участников, в варианте — 110 из 1 000. Наблюдаемая разница составляет +1&nbsp;п.&nbsp;п.</p>
+  </section>
+  <section class="dv-section dv-reading" aria-labelledby="read-interval">
+    <h2 id="read-interval">Что позволяет сказать интервал</h2>
+    <dl class="dv-practice-values">
+      <div><dt>Конверсия в выборке</dt><dd>10% и 11%</dd></div>
+      <div><dt>95%-й интервал Вальда</dt><dd>−1,69…+3,69 п. п.</dd></div>
+      <div><dt>90%-й интервал для проверки эквивалентности</dt><dd>−1,25…+3,25 п. п.</dd></div>
+    </dl>
+    <p>С этими данными совместимы и рост, и снижение. Ноль входит в 95%-й интервал. Для эквивалентности при заранее заданном допуске ±0,5 п. п. весь 90%-й интервал должен уложиться в эти границы. Здесь он выходит за них.</p>
+  </section>
+  <section class="dv-section dv-reading" aria-labelledby="next-interval">
+    <h2 id="next-interval">Как проверить рекомендацию</h2>
+    <p>Сначала запишите критерий запуска и пороги защитных метрик. Затем проверьте числа и формулировку по одному набору данных. Решение о запуске остаётся открытым, пока условия не подтверждены.</p>
+    <div class="ep-lab" data-exercise="interval" hidden>
+      <h3 id="prompt-interval">Какую фразу оставить в отчёте?</h3>
+      <div class="ep-options" role="group" aria-labelledby="prompt-interval">
+        <button type="button" data-pick="observed" aria-pressed="true">В выборке +1 п. п.</button>
+        <button type="button" data-pick="equal" aria-pressed="false">Эффекта нет</button>
+        <button type="button" data-pick="ship" aria-pressed="false">Можно запускать</button>
+      </div>
+      <div class="ep-answer" role="status" aria-atomic="true"><strong></strong><p></p></div>
+    </div>
+    <a class="dv-link" href="/projects/experiment-reviewer/">Разбор Experiment Reviewer →</a>
+    <a class="dv-button" href="/engineering/experiment-reviewer/#review">Проверить записку в демо · EN</a>
+  </section>
+</article></main>
+<!-- footer:start -->
+<footer class="footer">
+  <nav class="footer-links" aria-label="Подвал">
+    <!-- footer:contacts:start -->
+    <a href="https://t.me/Datalake">Telegram</a>
+    <a href="https://www.linkedin.com/in/alexanderdavydow/">LinkedIn</a>
+    <!-- footer:contacts:end -->
+    <a href="/companies/">Для компаний</a>
+  </nav>
+  <span class="footer-center">DAVYDOV.MY — SINCE 2020</span>
+  <span class="footer-right">© 2026</span>
+</footer>
+<script data-goatcounter="https://davydov.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<!-- footer:end -->
+<script defer src="/main.js"></script>
+</body>
+</html>
