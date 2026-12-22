@@ -2,6 +2,7 @@
 """Собрать тематические полки каталога. --check проверяет без записи."""
 import argparse
 import html
+import re
 import sys
 
 from render_shared_memory_hub import READING_ORDER
@@ -70,6 +71,37 @@ def route_blocks(routes):
     return '<div class="reading-grid">' + "\n".join(blocks) + '</div>'
 
 
+def evidence_block(step):
+    """Keep the diagram readable without scripts and the labels selectable."""
+    e = {key: html.escape(value) for key, value in step["evidence"].items()}
+    for key in ("source", "first", "second", "observation", "finding", "action"):
+        e[key] = re.sub(r"(?<=\d) (?=\d|₽)", " ", e[key])
+    return f"""<div class="dv-proof" id="evidence">
+  <div class="dv-proof-kind">{e['kind']}</div>
+  <div class="dv-proof-title" role="heading" aria-level="2">{e['title']}</div>
+  <div class="dv-proof-source">{e['source']}</div>
+  <svg class="dv-proof-fork" aria-hidden="true" viewBox="0 0 320 54" fill="none">
+    <g stroke="#575955" stroke-linejoin="round">
+      <path d="M160 21v5l-80 15v10m80-25 80 15v10"/>
+      <path d="M148 7l12-6 12 6v12l-12 6-12-6Z" fill="#fff"/>
+      <path d="M148 7l12 6 12-6-12-6Z" fill="#E63946"/>
+      <path d="M160 13v12l12-6V7Z" fill="#e4e5e2"/>
+      <path d="M75 48l5 5 5-5m150 0 5 5 5-5"/>
+    </g>
+  </svg>
+  <div class="dv-proof-pair">
+    <div>{e['left']}<b>{e['first']}</b></div>
+    <div>{e['right']}<b>{e['second']}</b></div>
+  </div>
+  <div class="dv-proof-note">{e['observation']}</div>
+  <details class="dv-proof-detail"><summary>{e['question']}</summary>
+    <div class="dv-proof-note">{e['finding']}</div>
+    <div class="dv-proof-note">{e['action']}</div>
+    <a href="{e['href']}">Перейти к разбору →</a>
+  </details>
+</div>"""
+
+
 def reading_pages(routes):
     for route in routes:
         steps = route["steps"]
@@ -84,7 +116,15 @@ def reading_pages(routes):
                      '</aside>')
             path = ROOT / step["path"].strip("/") / "index.html"
             old = path.read_text()
-            yield path, old, replace_block(old, "reading", block)
+            href = step["evidence"]["href"]
+            if href.startswith("#"):
+                if old.count(f'id="{href[1:]}"') != 1:
+                    raise ValueError(f"Не найден уникальный якорь {href} в {path}")
+            elif not (href.startswith("/") and not href.startswith("//") and ".." not in href
+                      and href.endswith(".html") and (ROOT / href[1:]).is_file()):
+                raise ValueError(f"Неверная ссылка на разбор: {href}")
+            new = replace_block(old, "evidence", evidence_block(step))
+            yield path, old, replace_block(new, "reading", block)
 
 
 def main():
@@ -109,7 +149,7 @@ def main():
             print(f"Страница расходится с источниками: {path}", file=sys.stderr)
             return 1
         path.write_text(after)
-    print(f"  /materials/: {len(rows)} материалов; " + ("без изменений" if old == new else "обновлён"))
+    print(f"Каталог · {len(rows)} материалов, {len(outputs)-1} разборов")
     return 0
 
 

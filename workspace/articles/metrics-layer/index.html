@@ -19,7 +19,7 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
     <link rel="icon" href="/favicon.ico" sizes="any"/>
     <link rel="stylesheet" href="/style.css?v=c41a38686e0b"/>
-  <link rel="stylesheet" href="/assets/reading.css?v=1"/>
+  <link rel="stylesheet" href="/assets/reading.css?v=2"/>
 </head>
 <body>
 <!-- header:start -->
@@ -102,7 +102,33 @@
 
   <hr/>
 
-  <h2>Как устроен файл</h2>
+  <!-- evidence:start -->
+<div class="dv-proof" id="evidence">
+  <div class="dv-proof-kind">Проверка кода</div>
+  <div class="dv-proof-title" role="heading" aria-level="2">Кто применяет правило о гостях?</div>
+  <div class="dv-proof-source">revenue.guests</div>
+  <svg class="dv-proof-fork" aria-hidden="true" viewBox="0 0 320 54" fill="none">
+    <g stroke="#575955" stroke-linejoin="round">
+      <path d="M160 21v5l-80 15v10m80-25 80 15v10"/>
+      <path d="M148 7l12-6 12 6v12l-12 6-12-6Z" fill="#fff"/>
+      <path d="M148 7l12 6 12-6-12-6Z" fill="#E63946"/>
+      <path d="M160 13v12l12-6V7Z" fill="#e4e5e2"/>
+      <path d="M75 48l5 5 5-5m150 0 5 5 5-5"/>
+    </g>
+  </svg>
+  <div class="dv-proof-pair">
+    <div>Сборщик SQL<b>Запрос прежний</b></div>
+    <div>Модель<b>Два ответа</b></div>
+  </div>
+  <div class="dv-proof-note">У одного файла два читателя. Сборщик обращается к ключам по имени. Модель видит весь текст, включая комментарии.</div>
+  <details class="dv-proof-detail"><summary>Почему результаты различаются?</summary>
+    <div class="dv-proof-note">Я менял значение ключа, и запрос сборщика оставался прежним. Когда я убрал у модели и ключ, и комментарий, она предложила два варианта расчёта. В этой проверке нельзя отделить влияние комментария от влияния самого ключа.</div>
+    <div class="dv-proof-note">При каждом прогоне сохранять версию файла и проверять, что меняется в SQL при смене правила.</div>
+    <a href="#evidence-source">Перейти к разбору →</a>
+  </details>
+</div>
+<!-- evidence:end -->
+<h2>Как устроен файл</h2>
 
   <p>Сто семь строк. Но не всякая строка что-то объявляет, и не всякое объявление влияет на ответ. Отсюда три ступени, и дальше вся статья про них.</p>
 
@@ -220,7 +246,7 @@
 
   <hr/>
 
-  <h2>Два исполнителя</h2>
+  <h2 id="evidence-source">Два исполнителя</h2>
 
   <figure>
 <div class="table-wrap">

@@ -251,6 +251,19 @@ class PublicationChecks(unittest.TestCase):
         self.assertNotEqual(self.run_script("render_materials.py", "--check").returncode, 0)
         self.assertEqual(page.read_bytes(), before)
 
+    def test_broken_evidence_target_prevents_all_writes(self):
+        config = self.root / "assets/home-practice.json"
+        routes = json.loads(config.read_text())
+        routes["projects"][0]["steps"][0]["evidence"]["title"] = "Правка"
+        routes["projects"][-1]["steps"][-1]["evidence"]["href"] = "#missing-proof"
+        config.write_text(json.dumps(routes))
+        first = self.root / routes["projects"][0]["steps"][0]["path"].strip("/") / "index.html"
+        before = first.read_bytes()
+        result = self.run_script("render_materials.py")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("missing-proof", result.stderr)
+        self.assertEqual(first.read_bytes(), before)
+
     def test_invalid_project_url_does_not_publish(self):
         config = self.root / "assets/home-practice.json"
         data = json.loads(config.read_text())

@@ -52,7 +52,7 @@
 .ags .article-sections nav{position:static;margin:0;padding:0 0 12px;border:0}
 .ags .article-sections .h{display:none}
 </style>
-  <link rel="stylesheet" href="/assets/reading.css?v=1"/>
+  <link rel="stylesheet" href="/assets/reading.css?v=2"/>
 </head>
 <body>
 <!-- header:start -->
@@ -131,6 +131,32 @@
 </nav>
 </details>
 
+<!-- evidence:start -->
+<div class="dv-proof" id="evidence">
+  <div class="dv-proof-kind">Повторное исполнение SQL</div>
+  <div class="dv-proof-title" role="heading" aria-level="2">Почему разошлись два подсчёта активных клиентов?</div>
+  <div class="dv-proof-source">Один вопрос</div>
+  <svg class="dv-proof-fork" aria-hidden="true" viewBox="0 0 320 54" fill="none">
+    <g stroke="#575955" stroke-linejoin="round">
+      <path d="M160 21v5l-80 15v10m80-25 80 15v10"/>
+      <path d="M148 7l12-6 12 6v12l-12 6-12-6Z" fill="#fff"/>
+      <path d="M148 7l12 6 12-6-12-6Z" fill="#E63946"/>
+      <path d="M160 13v12l12-6V7Z" fill="#e4e5e2"/>
+      <path d="M75 48l5 5 5-5m150 0 5 5 5-5"/>
+    </g>
+  </svg>
+  <div class="dv-proof-pair">
+    <div>Сырые таблицы<b>15 030</b></div>
+    <div>Готовые витрины<b>21 580</b></div>
+  </div>
+  <div class="dv-proof-note">Я менял по одному условию запроса и исполнял его без модели. Из разрыва в 6 550 клиентов выбор поля для гостя объяснил 6 549, приведение времени к UTC добавило одного.</div>
+  <details class="dv-proof-detail"><summary>Как отличить потерю контекста от ошибки расчёта?</summary>
+    <div class="dv-proof-note">В промпт попало правило об исключении гостей. Вопрос в том, какое поле реализует это правило. Сравнение двух запросов с заменой одного условия позволяет проверить конкретную развилку.</div>
+    <div class="dv-proof-note">Передать агенту имя поля вместе с определением и повторить вопрос на обеих схемах. Разложение разницы относится к этому запросу.</div>
+    <a href="#s6">Перейти к разбору →</a>
+  </details>
+</div>
+<!-- evidence:end -->
 <h2 id="s1">Семь артефактов</h2>
 
 <p>Чтобы AI-аналитик посчитал число, человек до него пишет семь вещей. Вот они, с путями — чтобы не путать похожее.</p>
@@ -327,7 +353,7 @@
 </table>
 </div>
 
-<p>Одна развилка дала весь разрыв.</p>
+<p>Выбор поля для гостя объяснил 6 549 из 6 550 клиентов разницы. Ещё одного добавил перевод времени в UTC.</p>
 
 <h2 id="s7">Словами и полем</h2>
 
