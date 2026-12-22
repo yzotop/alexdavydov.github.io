@@ -24,6 +24,8 @@ EXTRA_PATHS = (
     "/",
     "/projects/",
     "/research/",
+    "/research/practice-renewals/",
+    "/research/practice-interval/",
     "/projects/office/",
     "/projects/trusted-metrics/",
     "/projects/experiment-reviewer/",

@@ -1,0 +1,41 @@
+<main class="dv"><article class="dv-wrap">
+  <header class="dv-page-head">
+    <a class="dv-link" href="/research/?topic=practice#research-list">← Из практики</a>
+    <p class="dv-label">Из инженерной практики</p>
+    <h1>Интервал включает ноль. Что можно утверждать?</h1>
+    <p>При разборе A/B-тестов я поставил задачу отделить вывод аналитика от данных для расчёта. Условия эксперимента и агрегаты поступают в программу отдельно. Пояснение модели можно сверить с сохранённым результатом.</p>
+  </header>
+  <section class="dv-reading ep-proof">
+    <h2>Что удалось проверить</h2>
+    <p>На знакомых примерах мы меняли заключение автора при тех же числах. Решение в коде сохранялось. Как поведёт себя модель на новом эксперименте, ещё предстоит проверить.</p>
+  </section>
+  <section class="dv-section dv-reading">
+    <h2>Учебный пример</h2>
+    <span class="dv-label">Вымышленные данные</span>
+    <p>В эксперименте с независимыми группами в контроле купили 100 из 1 000 участников, в варианте — 110 из 1 000. Наблюдаемая разница составляет +1&nbsp;п.&nbsp;п.</p>
+  </section>
+  <section class="dv-section dv-reading" aria-labelledby="read-interval">
+    <h2 id="read-interval">Что позволяет сказать интервал</h2>
+    <dl class="dv-practice-values">
+      <div><dt>Конверсия в выборке</dt><dd>10% и 11%</dd></div>
+      <div><dt>95%-й интервал Вальда</dt><dd>−1,69…+3,69 п. п.</dd></div>
+      <div><dt>90%-й интервал для проверки эквивалентности</dt><dd>−1,25…+3,25 п. п.</dd></div>
+    </dl>
+    <p>С этими данными совместимы и рост, и снижение. Ноль входит в 95%-й интервал. Для эквивалентности при заранее заданном допуске ±0,5 п. п. весь 90%-й интервал должен уложиться в эти границы. Здесь он выходит за них.</p>
+  </section>
+  <section class="dv-section dv-reading" aria-labelledby="next-interval">
+    <h2 id="next-interval">Как проверить рекомендацию</h2>
+    <p>Сначала запишите критерий запуска и пороги защитных метрик. Затем проверьте числа и формулировку по одному набору данных. Решение о запуске остаётся открытым, пока условия не подтверждены.</p>
+    <div class="ep-lab" data-exercise="interval" hidden>
+      <h3 id="prompt-interval">Какую фразу оставить в отчёте?</h3>
+      <div class="ep-options" role="group" aria-labelledby="prompt-interval">
+        <button type="button" data-pick="observed" aria-pressed="true">В выборке +1 п. п.</button>
+        <button type="button" data-pick="equal" aria-pressed="false">Эффекта нет</button>
+        <button type="button" data-pick="ship" aria-pressed="false">Можно запускать</button>
+      </div>
+      <div class="ep-answer" role="status" aria-atomic="true"><strong></strong><p></p></div>
+    </div>
+    <a class="dv-link" href="/projects/experiment-reviewer/">Разбор Experiment Reviewer →</a>
+    <a class="dv-button" href="/engineering/experiment-reviewer/#review">Проверить записку в демо · EN</a>
+  </section>
+</article></main>
