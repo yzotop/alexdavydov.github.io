@@ -96,8 +96,19 @@ def check_pages(browser, origin, width):
     paths = page.locator(".nav-links a").evaluate_all(
         "links => links.filter(a => a.origin === location.origin).map(a => a.pathname)"
     )
-    if REFERENCE not in paths:
-        raise AssertionError("Materials missing from primary navigation")
+    expected = ["/projects/", "/research/", "/about/", "/companies/"]
+    assert paths == expected, (width, paths)
+    assert page.locator('#nav-drawer a[href="/materials/"][aria-current="page"]').count() == 1
+    for path in ["/", *expected, WORKSHOP, "/workspace/articles/question-paths/"]:
+        assert page.goto(origin + path).ok
+        for selector in (".nav-links", ".nav-drawer-section--primary"):
+            links = page.locator(selector + " a").evaluate_all("links => links.map(a => a.pathname)")
+            assert links == expected, (path, width, links)
+        assert page.locator('#nav-drawer a[href="/materials/"]').count() == 1
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (path, width)
+    # Retain the existing frame checks, including pages outside the primary menu.
+    paths = [REFERENCE, "/office/", WORKSHOP, "/about/"]
+
     def measure(path):
         response = page.goto(origin + path)
         assert response.ok, (path, response.status)

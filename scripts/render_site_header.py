@@ -73,14 +73,13 @@ def page_url(rel: str) -> str:
 
 def current(block: str, url: str) -> str:
     """Отметить пункт основного меню, ведущий на эту же страницу."""
-    if url in ("/", "/about/", "/companies/") or url.startswith(("/projects/", "/research/")):
-        block = (Path(ROOT) / "_partials/dv2/header.html").read_text().strip()
     link = re.compile(r'(<a href="' + re.escape(url) + r'")')
 
     def mark(m: re.Match) -> str:
         links = link.sub(r'\1 aria-current="page"', m.group(2), count=1)
         return m.group(1) + links + m.group(3)
-    return NAV_LINKS.sub(mark, block, count=1)
+    block = NAV_LINKS.sub(mark, block, count=1)
+    return re.sub(r'(<nav class="nav-drawer"[^>]*>)(.*?)(</nav>)', mark, block, count=1, flags=re.S)
 
 
 def footer_for_page(block: str, url: str) -> str:
