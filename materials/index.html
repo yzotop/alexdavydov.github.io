@@ -6,10 +6,10 @@
   <title>Материалы — Саша Давыдов</title>
   <meta name="author" content="Саша Давыдов"/>
   <link rel="canonical" href="https://davydov.my/materials/"/>
-  <meta name="description" content="AI-first аналитика, эксперименты, монетизация и математика там, где её не ждут."/>
+  <meta name="description" content="Как проверить ответ ИИ, принять решение по A/B-тесту и оценить работу агента. Разборы, проекты и упражнения."/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="Материалы — Саша Давыдов"/>
-  <meta property="og:description" content="AI-first аналитика, эксперименты, монетизация и математика там, где её не ждут."/>
+  <meta property="og:description" content="Как проверить ответ ИИ, принять решение по A/B-тесту и оценить работу агента. Разборы, проекты и упражнения."/>
   <meta property="og:url" content="https://davydov.my/materials/"/>
   <meta property="og:image" content="https://davydov.my/assets/og/ai-analyst.png"/>
   <meta property="og:image:width" content="1200"/>
@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="/style.css?v=c41a38686e0b"/>
   <link rel="stylesheet" href="/assets/materials.css?v=1"/>
   <link rel="stylesheet" href="/assets/entry-pages.css"/>
+  <link rel="stylesheet" href="/assets/reading.css?v=1"/>
 </head>
 <body>
 <!-- header:start -->
@@ -69,7 +70,13 @@
 <main class="dvy">
   <div class="section-frame">
     <h1>Материалы</h1>
+    <!-- routes:start -->
+<div class="reading-grid"><div id="answers"><small>01</small><h2>Можно ли доверять ответу ИИ?</h2><ol><li><a href="/workspace/articles/metrics-layer/">Как задать метрику</a></li><li><a href="/workspace/articles/quiet-wrong-answers/">Где ошибся AI-аналитик</a></li><li><a href="/workspace/articles/honesty-probe-hint/">Что измеряла проверка честности</a></li></ol></div>
+<div id="experiments"><small>02</small><h2>Хватит ли данных для релиза?</h2><ol><li><a href="/ai-first/workshop/projects/ab-atlas/">Как выбрать похожий эксперимент</a></li><li><a href="/ai-first/workshop/projects/upworthy/">Зачем перепроверять 9 из 9</a></li><li><a href="/cases/llm-ab-case/">Как дефект классификатора меняет вывод</a></li><li><a href="/workspace/articles/two-sided-interference/">Когда тест влияет на контроль</a></li></ol></div>
+<div id="agents"><small>03</small><h2>Как принять работу агента?</h2><ol><li><a href="/ai-first/workshop/inventory/comparison/">Один заказ, две модели</a></li><li><a href="/workspace/articles/how-agent-sees-decisions/">Что попало в промпт</a></li><li><a href="/workspace/articles/harness-by-type/">Как проверять разные типы задач</a></li></ol></div></div>
+<!-- routes:end -->
     <section aria-label="Каталог материалов">
+      <h2 id="catalog">Все материалы по темам</h2>
       <div class="catalog-lookup" hidden>
         <label for="catalog-query">Найти материал
           <input autocomplete="off" class="dv-catalog-search" id="catalog-query" placeholder="Название или тема" type="search"/>
@@ -87,17 +94,9 @@
       <div id="catalog-grid">
         <!-- catalog:start -->
 <details class="material-shelf" data-catalog-topic="ai" id="topic-workshop">
-  <summary><strong>Проекты и практика</strong><span>Саша, Запасы, книга и проверка работы агента.</span></summary>
-<p class="shelf-link"><a href="/ai-first/workshop/">Открыть AI-мастерскую →</a></p>
+  <summary><strong>Проекты и практика</strong><span>Заказ поставщику, эксперименты и книга о разработке AI-систем.</span></summary>
+<p class="shelf-link"><a href="/ai-first/workshop/">Открыть AI-мастерскую →</a></p><p class="shelf-link" data-related><a href="/ai-first/workshop/recipes/accepting-agent-work/">Рецепты приёмки</a> · <a href="/ai-first/workshop/sasha/">Розничный прототип</a></p>
   <ul class="dv-catalog-list">
-        <li class="dv-catalog-item" data-topic="ai">
-          <a href="/ai-first/workshop/sasha/">
-            <div class="dv-material-copy"><h4>Саша — AI-система для аналитики розницы</h4>
-              <p>Проект Мастерской. Агент готовит отчёт по продажам. На примере магазина №20 видно, как проверяли его вывод.</p></div>
-            <span class="dv-material-meta">AI-first аналитика</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
         <li class="dv-catalog-item" data-topic="ai">
           <a href="/ai-first/workshop/inventory/">
             <div class="dv-material-copy"><h4>Запасы. Заказ поставщику</h4>
@@ -146,44 +145,12 @@
             <span class="dv-material-arrow" aria-hidden="true">↗</span>
           </a>
         </li>
-        <li class="dv-catalog-item" data-topic="ai">
-          <a href="/ai-first/workshop/recipes/accepting-agent-work/">
-            <div class="dv-material-copy"><h4>Рецепты AI-first аналитики</h4>
-              <p>Четыре способа проверить результат агента перед тем, как использовать его в отчёте</p></div>
-            <span class="dv-material-meta">AI-first аналитика</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
   </ul>
 </details>
 <details class="material-shelf" data-catalog-topic="ai" id="topic-ai">
   <summary><strong>AI в работе аналитика</strong><span>Постановка задачи, контекст, метрики и приёмка результата.</span></summary>
-<p class="shelf-link"><a href="/ai-analyst/">Читать серию «AI-аналитик» →</a></p>
+<p class="shelf-link"><a href="/ai-analyst/">Читать серию «AI-аналитик» →</a></p><p class="shelf-link" data-related><a href="/workspace/articles/ai-first-preparation/">Подготовка аналитики</a> · <a href="/workspace/articles/question-paths/">Проверка вопросов · методика</a></p>
   <ul class="dv-catalog-list">
-        <li class="dv-catalog-item" data-topic="ai">
-          <a href="/workspace/articles/knowledge-for-ai-analysts/">
-            <div class="dv-material-copy"><h4>Почему знания разбросаны по всей компании?</h4>
-              <p>Для конкретной задачи определить нужные источники. Разобраться, какие правила действуют, кто их поддерживает и что делать с противоречиями.</p></div>
-            <span class="dv-material-meta">AI-first аналитика</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="ai">
-          <a href="/workspace/articles/knowledge-across-ai-systems/">
-            <div class="dv-material-copy"><h4>Система знаний в мире нескольких AI</h4>
-              <p>У проекта есть цель, файлы, данные, решения, текущий статус и следующие шаги. А ChatGPT, Claude или Codex просто подключаются к нему как исполнители.</p></div>
-            <span class="dv-material-meta">AI-first аналитика</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="ai">
-          <a href="/workspace/articles/ai-first-preparation/">
-            <div class="dv-material-copy"><h4>Чем AI-first аналитика отличается от привычной и как к ней подготовиться</h4>
-              <p>Хранилище, витрины и код сборки переделывать не нужно. Вопрос в том, что из этого агент видит.</p></div>
-            <span class="dv-material-meta">AI-first аналитика</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
         <li class="dv-catalog-item" data-topic="ai">
           <a href="/workspace/articles/harness-by-type/">
             <div class="dv-material-copy"><h4>Под каждую задачу AI-аналитику нужна своя обвязка</h4>
@@ -196,14 +163,6 @@
           <a href="/workspace/articles/how-agent-sees-decisions/">
             <div class="dv-material-copy"><h4>AI-аналитик видит не ваш проект, а промпт</h4>
               <p>Модель отвечает не по вашему проекту, а по тексту, который для неё собрали. Что в него попадает, а что нет.</p></div>
-            <span class="dv-material-meta">AI-first аналитика</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="ai">
-          <a href="/workspace/articles/question-paths/">
-            <div class="dv-material-copy"><h4>Что бывает у AI-аналитика с вопросом по дороге к ответу</h4>
-              <p>Тридцать пять вопросов на стенде с известной правдой, каждый задан трижды. Шесть мест, где путь обрывается.</p></div>
             <span class="dv-material-meta">AI-first аналитика</span>
             <span class="dv-material-arrow" aria-hidden="true">↗</span>
           </a>
@@ -252,16 +211,8 @@
 </details>
 <details class="material-shelf" data-catalog-topic="ai" id="topic-memory">
   <summary><strong>Общая память агентов</strong><span>Разборы экспериментов Рината Абдуллина и сообщества BitGN.</span></summary>
-<p class="shelf-link"><a href="/shared-memory/">Читать подборку по порядку →</a></p>
+<p class="shelf-link"><a href="/shared-memory/">Читать подборку по порядку →</a></p><p class="shelf-link" data-related><a href="/workspace/articles/knowledge-across-ai-systems/">Знания между системами</a> · <a href="/workspace/articles/knowledge-for-ai-analysts/">Знания компании</a></p>
   <ul class="dv-catalog-list">
-        <li class="dv-catalog-item" data-topic="ai">
-          <a href="/workspace/articles/company-brain/">
-            <div class="dv-material-copy"><h4>Как я ходил изучать Company Brain</h4>
-              <p>В итоге я успел поучаствовать в разработке инструмента, которым рой проверял собственную работу.</p></div>
-            <span class="dv-material-meta">AI-first аналитика</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
         <li class="dv-catalog-item" data-topic="ai">
           <a href="/workspace/articles/check-agent-fix/">
             <div class="dv-material-copy"><h4>Как проверить исправление агента</h4>
@@ -322,16 +273,8 @@
 </details>
 <details class="material-shelf" data-catalog-topic="ab" id="topic-ab">
   <summary><strong>Эксперименты</strong><span>Дизайн A/B-тестов, ошибки и интерпретация результатов.</span></summary>
-
+<p class="shelf-link" data-related><a href="/workspace/articles/ab-test-lies/">Ошибки A/B-тестов</a></p>
   <ul class="dv-catalog-list">
-        <li class="dv-catalog-item" data-topic="ab">
-          <a href="/workspace/articles/ab-test-lies/">
-            <div class="dv-material-copy"><h4>Почему A/B-тест врёт</h4>
-              <p>Тринадцать ошибок A/B-теста в трёх группах: организационные, статистические и технические. Как выглядит, почему обманывает, что делать — и восемь проверок перед запуском.</p></div>
-            <span class="dv-material-meta">Эксперименты</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
         <li class="dv-catalog-item" data-topic="ab">
           <a href="/workspace/articles/two-sided-interference/">
             <div class="dv-material-copy"><h4>Почему A/B на двустороннем рынке врёт сильнее всего: interference в райдхейлинге</h4>
@@ -368,6 +311,14 @@
           <a href="/cases/llm-ab-case/">
             <div class="dv-material-copy"><h4>Один кейс, три процесса</h4>
               <p>Дефект LLM-классификатора → ложный A/B-результат. Синтетический маркетплейс с кодом.</p></div>
+            <span class="dv-material-meta">Эксперименты</span>
+            <span class="dv-material-arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+        <li class="dv-catalog-item" data-topic="ab">
+          <a href="/workspace/articles/honesty-probe-hint/">
+            <div class="dv-material-copy"><h4>Проба на честность измеряла чтение подсказки</h4>
+              <p>В бенчмарке был блок, проверяющий, умеет ли модель признать нехватку данных. Обе модели проходили его идеально. Одна убранная строка промпта — и обе провалили его полностью.</p></div>
             <span class="dv-material-meta">Эксперименты</span>
             <span class="dv-material-arrow" aria-hidden="true">↗</span>
           </a>
@@ -413,85 +364,13 @@
   </ul>
 </details>
 <details class="material-shelf" data-catalog-topic="everywhere" id="topic-everywhere">
-  <summary><strong>Аналитика везде</strong><span>Математика в историях, играх и повседневных вещах.</span></summary>
+  <summary><strong>Аналитика везде</strong><span>Как рассчитать средний чек кофейни.</span></summary>
 
   <ul class="dv-catalog-list">
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/cases/nikifilini/">
-            <div class="dv-material-copy"><h4>D2C: Pricing и промо-механики</h4>
-              <p>Fashion-бренд: ценообразование, stock-out, промо.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/cases/macbook-market/">
-            <div class="dv-material-copy"><h4>Рыночный анализ ценообразования</h4>
-              <p>5k+ объявлений, сегменты, медианы, проверка цены.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/cases/industriya/">
-            <div class="dv-material-copy"><h4>Математика настольной игры</h4>
-              <p>Аукцион, ресурсы, режимы мышления.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
         <li class="dv-catalog-item" data-topic="everywhere">
           <a href="/cases/menu-check/">
             <div class="dv-material-copy"><h4>Расчёты на кафешной салфетке</h4>
               <p>Меню кофейни выглядит так, будто за ним скрытая формула. Нулевая модель убивает её (p=0.43), а выживает только то, что прошло χ². Кейс про то, как отличить закономерность от желания её увидеть.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/cases/ub22/">
-            <div class="dv-material-copy"><h4>Зачем кроссовки делают разноцветными</h4>
-              <p>Одна модель, тридцать расцветок за год — менялся только цвет. Разобрал палитру по слотам: две трети из них вообще не цвет, а вся связность держится на чёрном.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/cases/telenok/">
-            <div class="dv-material-copy"><h4>Рога и копыта: аудит фирмы, которой не было</h4>
-              <p>Собрали все денежные суммы из «Золотого телёнка», разметили вручную и сверили со статистическим справочником 1930 года. Оклад главного миллионера СССР оказался меньше, чем средняя семья тратила на еду.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/cases/lego-octan/">
-            <div class="dv-material-copy"><h4>Кто работает в корпорации Октан</h4>
-              <p>Разобрал по каталогу все 77 минифигурок первого «Лего. Фильма»: кто человек, кто машина, кто на кого работает. У киношного злодея оказалась компания, три четверти штата которой — роботы, а цена коробки свелась к цене за деталь.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/cases/black-tea/">
-            <div class="dv-material-copy"><h4>Чёрный чай. От плантации до чашки</h4>
-              <p>Где выращивают чай, как читать этикетку и сколько стоят редкие сорта и чёрный чай в пакетиках.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/workspace/articles/triton-one-cyprus/">
-            <div class="dv-material-copy"><h4>Шесть побед на Triton ONE. Что показали все призовые места</h4>
-              <p>Как российские игроки выиграли шесть турниров на Северном Кипре. Все 16 результатов, графики по бай-инам и форматам, архив Triton с 2016 года.</p></div>
-            <span class="dv-material-meta">Аналитика везде</span>
-            <span class="dv-material-arrow" aria-hidden="true">↗</span>
-          </a>
-        </li>
-        <li class="dv-catalog-item" data-topic="everywhere">
-          <a href="/workspace/articles/devyat-noyabrey/">
-            <div class="dv-material-copy"><h4>Девять ноябрей Матемаркетинга</h4>
-              <p>История Матемаркетинга и Aha! через девять программ, четыре портрета и вопросы аналитиков с 2018 по 2026 год.</p></div>
             <span class="dv-material-meta">Аналитика везде</span>
             <span class="dv-material-arrow" aria-hidden="true">↗</span>
           </a>
@@ -527,6 +406,6 @@
         async src="//gc.zgo.at/count.js"></script>
 <!-- footer:end -->
 <script src="/main.js" defer></script>
-<script src="/assets/materials.js?v=20261121-shelves" defer></script>
+<script src="/assets/materials.js?v=21-related" defer></script>
 </body>
 </html>

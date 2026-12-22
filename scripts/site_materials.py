@@ -68,8 +68,34 @@ WORKSHOP_MATERIALS = (
 NOT_PROMOTED = {
     "/workspace/articles/analytics-community-map/", "/workspace/articles/tools-map/",
     "/workspace/articles/ab-traps-factory/", "/workspace/articles/ai-evals-production/",
-    "/workspace/articles/honesty-probe-hint/", "/workspace/articles/llm-decisions-two-metrics/",
+    "/workspace/articles/llm-decisions-two-metrics/",
     "/workspace/articles/sgr-ab-decisions/",
+}
+
+
+# Страницы остаются доступными по прежним адресам.
+ARCHIVE_ONLY = {
+    "/cases/black-tea/",
+    "/cases/industriya/",
+    "/cases/lego-octan/",
+    "/cases/macbook-market/",
+    "/cases/nikifilini/",
+    "/cases/telenok/",
+    "/cases/ub22/",
+    "/workspace/articles/company-brain/",
+    "/workspace/articles/devyat-noyabrey/",
+    "/workspace/articles/triton-one-cyprus/",
+}
+
+# Ссылки из тематических подборок вместо отдельных карточек.
+SUPPLEMENTS = {
+    "/ai-first/workshop/recipes/accepting-agent-work/": ("workshop", "Рецепты приёмки"),
+    "/ai-first/workshop/sasha/": ("workshop", "Розничный прототип"),
+    "/workspace/articles/ab-test-lies/": ("ab", "Ошибки A/B-тестов"),
+    "/workspace/articles/ai-first-preparation/": ("ai", "Подготовка аналитики"),
+    "/workspace/articles/knowledge-across-ai-systems/": ("memory", "Знания между системами"),
+    "/workspace/articles/knowledge-for-ai-analysts/": ("memory", "Знания компании"),
+    "/workspace/articles/question-paths/": ("ai", "Проверка вопросов · методика"),
 }
 
 
@@ -145,7 +171,9 @@ def materials() -> list[dict]:
         validate_url(a["url"])
         if a["url"] in NOT_PROMOTED:
             raise ValueError(f"Скрытый материал попал в каталог: {a['url']}")
-    return out
+    if missing := SUPPLEMENTS.keys() - set(urls):
+        raise ValueError(f"Дополнительные материалы отсутствуют: {sorted(missing)}")
+    return [a for a in out if a["url"] not in ARCHIVE_ONLY and a["url"] not in SUPPLEMENTS]
 
 
 def catalog_item(a: dict) -> str:
@@ -167,3 +195,21 @@ def replace_block(source: str, name: str, value: str) -> str:
     if i > j:
         raise ValueError(f"Неверный порядок маркеров {name}")
     return source[:i] + "\n" + value + "\n" + source[j:]
+
+
+def reading_routes(rows):
+    known = {row["url"] for row in rows}
+    seen = set()
+    routes = json.loads((ROOT / "assets/home-practice.json").read_text())["projects"]
+    for route in routes:
+        validate_url(route["url"])
+        steps = route["steps"]
+        if not steps or route["url"] != steps[0]["path"]:
+            raise ValueError("Начало маршрута расходится с первым шагом")
+        for step in steps:
+            url = step["path"]
+            if url not in known or url in seen:
+                raise ValueError(f"Материал отсутствует в каталоге или повторяется: {url}")
+            seen.add(url)
+            validate_url(step["project"])
+    return routes

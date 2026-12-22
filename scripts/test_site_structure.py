@@ -233,6 +233,24 @@ class PublicationChecks(unittest.TestCase):
         self.assertEqual(self.run_script("render_materials.py", "--check").returncode, 0)
         self.assertNotIn(f'href="{url}"', (self.root / "materials/index.html").read_text())
 
+    def test_reading_routes_match_catalog_and_articles(self):
+        source = (self.root / "materials/index.html").read_text()
+        paths = re.findall(r'<li class="dv-catalog-item".*?<a href="([^"]+)"', source, re.S)
+        self.assertNotIn("/cases/ub22/", paths)
+        self.assertIn("/workspace/articles/honesty-probe-hint/", paths)
+        self.assertIn('href="/workspace/articles/question-paths/"', source)
+        self.assertNotIn("/workspace/articles/question-paths/", paths)
+        routes = json.loads((self.root / "assets/home-practice.json").read_text())["projects"]
+        for route in routes:
+            for step in route["steps"]:
+                self.assertIn(step["path"], paths)
+                page = self.root / step["path"].strip("/") / "index.html"
+                self.assertIn(f'href="{step["project"]}"', page.read_text())
+        page.write_text(page.read_text().replace('class="reading-check"', 'class="changed"'))
+        before = page.read_bytes()
+        self.assertNotEqual(self.run_script("render_materials.py", "--check").returncode, 0)
+        self.assertEqual(page.read_bytes(), before)
+
     def test_invalid_project_url_does_not_publish(self):
         config = self.root / "assets/home-practice.json"
         data = json.loads(config.read_text())

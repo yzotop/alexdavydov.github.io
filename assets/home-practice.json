@@ -1,14 +1,98 @@
 {
   "projects": [
     {
-      "title": "Атлас A/B-тестов",
-      "text": "От результата эксперимента — к решению: сверить расчёт, проверить объяснение и увидеть, каких данных не хватает.",
-      "url": "/ai-first/workshop/projects/ab-atlas/"
+      "id": "answers",
+      "title": "Можно ли доверять ответу ИИ?",
+      "text": "От определения метрики до проверки самого теста.",
+      "url": "/workspace/articles/metrics-layer/",
+      "steps": [
+        {
+          "path": "/workspace/articles/metrics-layer/",
+          "label": "Как задать метрику",
+          "check": "Возьмите одну метрику и сравните расчёты двух исполнителей. Какие фильтры и границы периода нужно зафиксировать, чтобы через неделю получить тот же результат?",
+          "project": "/projects/metric-knowledge/",
+          "target": "Metric Knowledge MCP"
+        },
+        {
+          "path": "/workspace/articles/quiet-wrong-answers/",
+          "label": "Где ошибся AI-аналитик",
+          "check": "Выберите один из 20 вопросов. Сначала оцените ответ без эталона, затем сверьте его с данными учебного примера. Какую ошибку вы пропустили?",
+          "project": "/research/question-paths/",
+          "target": "Исследование о 105 прогонах"
+        },
+        {
+          "path": "/workspace/articles/honesty-probe-hint/",
+          "label": "Что измеряла проверка честности",
+          "check": "Сравните ответы с подсказкой и без неё. Какой вывод о способности модели заметить нехватку данных выдерживает такой контроль?",
+          "project": "/projects/trusted-metrics/",
+          "target": "Trusted Metrics Copilot"
+        }
+      ]
     },
     {
-      "title": "Запасы",
-      "text": "Проверьте составленный агентом заказ и решите, можно ли отправить его поставщику.",
-      "url": "/ai-first/workshop/inventory/"
+      "id": "experiments",
+      "title": "Хватит ли данных для релиза?",
+      "text": "От результата A/B-теста до решения о запуске.",
+      "url": "/ai-first/workshop/projects/ab-atlas/",
+      "steps": [
+        {
+          "path": "/ai-first/workshop/projects/ab-atlas/",
+          "label": "Как выбрать похожий эксперимент",
+          "check": "Найдите эксперимент с похожей целью. Сравните единицу рандомизации и метрику. Какое различие мешает перенести вывод на ваш продукт?",
+          "project": "/projects/experiment-reviewer/",
+          "target": "Experiment Reviewer"
+        },
+        {
+          "path": "/ai-first/workshop/projects/upworthy/",
+          "label": "Зачем перепроверять 9 из 9",
+          "check": "Сопоставьте два слепых прогона на Upworthy. Какое утверждение для слайда с результатами ASOS теперь можно защитить?",
+          "project": "/research/asos/",
+          "target": "Исследование ASOS"
+        },
+        {
+          "path": "/cases/llm-ab-case/",
+          "label": "Как дефект классификатора меняет вывод",
+          "check": "Проследите одну ошибку классификации от A/B-теста до денег на синтетических данных. Где её можно поймать до принятия решения?",
+          "project": "/projects/experiment-reviewer/",
+          "target": "Experiment Reviewer"
+        },
+        {
+          "path": "/workspace/articles/two-sided-interference/",
+          "label": "Когда тест влияет на контроль",
+          "check": "Найдите участника рынка, через которого воздействие переходит в контроль. Как долго эффект может сохраняться после переключения условий?",
+          "project": "/projects/experiment-reviewer/",
+          "target": "Experiment Reviewer"
+        }
+      ]
+    },
+    {
+      "id": "agents",
+      "title": "Как принять работу агента?",
+      "text": "От заказа поставщику до правил проверки результата.",
+      "url": "/ai-first/workshop/inventory/comparison/",
+      "steps": [
+        {
+          "path": "/ai-first/workshop/inventory/comparison/",
+          "label": "Один заказ, две модели",
+          "check": "Сверьте две корзины с бюджетом. Кому достался остаток и какое правило нужно уточнить, чтобы проверить выбор модели?",
+          "project": "/projects/office/",
+          "target": "Аналитический офис"
+        },
+        {
+          "path": "/workspace/articles/how-agent-sees-decisions/",
+          "label": "Что попало в промпт",
+          "check": "Выберите одно решение из проекта. Найдите место, где оно попадает в запрос к модели. Что изменится, если убрать этот фрагмент?",
+          "project": "/projects/metric-knowledge/",
+          "target": "Metric Knowledge MCP"
+        },
+        {
+          "path": "/workspace/articles/harness-by-type/",
+          "label": "Как проверять разные типы задач",
+          "check": "Сравните приёмку правки отчёта и выгрузки. Какой проверяемый результат нужен в каждом случае и когда работу придётся вернуть?",
+          "project": "/projects/office/",
+          "target": "Аналитический офис"
+        }
+      ]
     }
   ]
 }

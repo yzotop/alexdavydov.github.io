@@ -25,6 +25,11 @@
         item.hidden = !inTopic || !item.textContent.toLocaleLowerCase('ru').includes(query);
         if (!item.hidden) matches++;
       }
+      const related = shelf.querySelector('[data-related]');
+      if (related) {
+        related.hidden = !inTopic || (matches === 0 && !related.textContent.toLocaleLowerCase('ru').includes(query));
+        if (!related.hidden && !matches) matches++;
+      }
       visible += matches;
       shelf.hidden = !matches;
       shelf.open = filtering ? Boolean(matches) : manuallyOpened.has(shelf.id);
