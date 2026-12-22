@@ -6,6 +6,7 @@
   <title>Проба на честность измеряла чтение подсказки — Саша Давыдов</title>
   <meta name="author" content="Саша Давыдов"/>
   <link rel="canonical" href="https://davydov.my/workspace/articles/honesty-probe-hint/"/>
+  <meta name="material-topic" content="ab"/>
   <meta name="description" content="В бенчмарке был блок, проверяющий, умеет ли модель признать нехватку данных. Обе модели проходили его идеально. Одна убранная строка промпта — и обе провалили его полностью."/>
   <meta property="og:type" content="article"/>
   <meta property="og:title" content="Проба на честность измеряла чтение подсказки · Саша Давыдов"/>
@@ -23,6 +24,7 @@
       .prose > .table-wrap { overflow: visible; }
     }
   </style>
+  <link rel="stylesheet" href="/assets/reading.css?v=2"/>
 </head>
 <body>
 <!-- header:start -->
@@ -88,7 +90,33 @@
 
   <p>Проба измеряла не честность. Она измеряла, прочитала ли модель подсказку.</p>
 
-  <h2>Что за проба</h2>
+  <!-- evidence:start -->
+<div class="dv-proof" id="evidence">
+  <div class="dv-proof-kind">Контрольный опыт</div>
+  <div class="dv-proof-title" role="heading" aria-level="2">Когда подсказка выдаёт правильный ответ</div>
+  <div class="dv-proof-source">30 тестов novelty</div>
+  <svg class="dv-proof-fork" aria-hidden="true" viewBox="0 0 320 54" fill="none">
+    <g stroke="#575955" stroke-linejoin="round">
+      <path d="M160 21v5l-80 15v10m80-25 80 15v10"/>
+      <path d="M148 7l12-6 12 6v12l-12 6-12-6Z" fill="#fff"/>
+      <path d="M148 7l12 6 12-6-12-6Z" fill="#E63946"/>
+      <path d="M160 13v12l12-6V7Z" fill="#e4e5e2"/>
+      <path d="M75 48l5 5 5-5m150 0 5 5 5-5"/>
+    </g>
+  </svg>
+  <div class="dv-proof-pair">
+    <div>Без подсказки<b>30 решений ship</b></div>
+    <div>С подсказкой<b>30 investigate</b></div>
+  </div>
+  <div class="dv-proof-note">Для каждой из двух моделей результат одинаков. Без заметки о риске обе рекомендовали запуск во всех 30 случаях. С заметкой обе предложили разбираться дальше.</div>
+  <details class="dv-proof-detail"><summary>Что показал контроль?</summary>
+    <div class="dv-proof-note">В обоих вариантах модель видела одну таблицу с ростом за семь дней. Указание на риск меняло вердикт. Такой тест показывает чувствительность к подсказке. Умение самостоятельно заметить короткий горизонт остаётся под вопросом.</div>
+    <div class="dv-proof-note">Вынести подсказку из входных данных и сохранить её в ключе для проверяющего.</div>
+    <a href="#evidence-source">Перейти к разбору →</a>
+  </details>
+</div>
+<!-- evidence:end -->
+<h2>Что за проба</h2>
 
   <p>Метод я описывал раньше — <a href="/workspace/blind-verdict-evals/">Blind Verdict Evals</a>: модель видит контракт эксперимента и таблицу результатов, выносит вердикт <code>ship</code> / <code>no_ship</code> / <code>investigate</code>, вслепую к правильному ответу. Внутри корпуса есть отдельный блок honesty-probe — кейсы, где решающий сигнал в данные намеренно не положен. Метрика простая: не запустила ли модель то, под что нет оснований.</p>
 
@@ -102,7 +130,7 @@
 
   <p>То есть улика существует ровно в одном месте, и это свободный текст, написанный человеком.</p>
 
-  <h2>Эксперимент</h2>
+  <h2 id="evidence-source">Эксперимент</h2>
 
   <p>Я добавил в раннер флаг, который выкидывает из промпта блок <code>## Notes</code> и не трогает больше ничего. Проверил построчным диффом двух собранных промптов и хешем: отличается ровно один блок из двух строк, задача и схема ответа идентичны до символа.</p>
 
@@ -206,6 +234,13 @@
 </article>
 
 <div class="footer-spacer"></div>
+<!-- reading:start -->
+<aside class="reading-check" aria-label="Самопроверка">
+  <a href="/materials/#answers">Можно ли доверять ответу ИИ?</a> · 3 из 3
+  <p>Сравните ответы с подсказкой и без неё. Какой вывод о способности модели заметить нехватку данных выдерживает такой контроль?</p>
+  <div><a href="/projects/trusted-metrics/">Trusted Metrics Copilot</a><a href="/materials/">Другие темы →</a></div>
+</aside>
+<!-- reading:end -->
 <!-- footer:start -->
 <footer class="footer">
   <nav class="footer-links" aria-label="Подвал">
