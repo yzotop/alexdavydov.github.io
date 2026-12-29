@@ -4,7 +4,7 @@
   const [job, wait, service] = metrics.queue.reduce((a,b)=>a[1]>b[1]?a:b)
   const studies = {
     queue: {
-      scope: 'Copilot · Recorded CPU run',
+      scope: 'Copilot · Earlier CPU run · Not RET-09',
       title: 'Waiting took longer than execution.',
       note: 'The “'+job+'” request waited '+wait.toFixed(2)+' s before running for '+service.toFixed(2)+' s. One warm CPU worker processed four jobs. Totals exclude client backoff.',
       unit: 'Total time per accepted job · seconds',

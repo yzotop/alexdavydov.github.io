@@ -16,6 +16,7 @@ EXCLUDED_FROM_SITEMAP = ()
 
 # Paths not guaranteed to appear in search-index (add when new hubs ship).
 EXTRA_PATHS = (
+    "/analyst-2027/",
     "/engineering/",
     "/engineering/trusted-metrics/",
     "/engineering/metric-knowledge/",

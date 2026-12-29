@@ -33,12 +33,12 @@ def check(root=ROOT):
     with tempfile.TemporaryDirectory(prefix='davy-build-') as tmp:
         target=Path(tmp)/'site'
         shutil.copytree(root,target,ignore=shutil.ignore_patterns('.git','__pycache__','.venv','node_modules','_site'))
-        for name in ['generate_sitemap','render_ai_analyst_hub','render_series_block','render_davydov_v2','render_home','render_site_header']:
+        for name in ['generate_sitemap','render_ai_analyst_hub','render_series_block','render_davydov_v2','render_home','render_site_header','render_black_tea']:
             subprocess.run([sys.executable,str(target/'scripts'/f'{name}.py')],check=True,capture_output=True,text=True,cwd=target)
         after=snapshot(target)
     changed=sorted(k for k in set(before)|set(after) if before.get(k)!=after.get(k))
     if changed: raise ValueError('Generated build drift: '+', '.join(changed))
-    print(f'Static identity build: {len(after)} publishable files; six current generators reproducible; no Jekyll transforms required PASS')
+    print(f'Static identity build: {len(after)} publishable files; seven generators reproducible; no Jekyll transforms required PASS')
     return after
 
 if __name__=='__main__': check()
