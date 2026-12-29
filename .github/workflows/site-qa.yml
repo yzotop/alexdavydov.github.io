@@ -1,180 +1,111 @@
 name: Site QA
-
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: "17 6 * * 1"
-
+    inputs:
+      qa_failure_probe:
+        description: 'Proof only: deliberately fail QA; build and deploy must be skipped'
+        type: boolean
+        default: false
+permissions:
+  contents: read
 jobs:
-  section-layout:
+  required-local:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - name: Compare menu sections in Chromium
-        run: |
-          python3 -m venv "$RUNNER_TEMP/layout-env"
-          "$RUNNER_TEMP/layout-env/bin/pip" install playwright==1.59.0
-          "$RUNNER_TEMP/layout-env/bin/playwright" install --with-deps chromium
-          "$RUNNER_TEMP/layout-env/bin/python" scripts/check_section_layout.py
-
-  seo-artifacts:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # courses/index.html больше не генерируется: пять курсов уехали
-      # в архив, страница стала заглушкой на /teaching/, а генератор
-      # render_courses_hub.py удалён. Проверяются карта сайта, каталог,
-      # хаб серии, главная, блок серии в статьях и шапка с подвалом.
-      # Правило у всех одно — regenerate, затем git diff --exit-code:
-      # расхождение валит сборку.
-      - name: Regenerate sitemap
-        run: python3 scripts/generate_sitemap.py
-      - name: Ensure sitemap matches generator
-        run: git diff --exit-code sitemap.xml
-      # Класс, объявленный во встроенном <style> страницы и в /style.css,
-      # незаметно получает чужое оформление: в прототипе .badge стал капсом,
-      # .tag — с рамкой; в /cases/industriya/ плитки получили чужую сетку.
-      # Ошибка — если протекает вид; одни отступы — предупреждение.
-      - name: Page classes do not inherit site styles
-        run: python3 scripts/check_class_collisions.py
-      # Список разборов на /ai-analyst/ собирался руками и отставал:
-      # восьмой разбор вышел 28.09 и на хаб не попал, потому что добавить
-      # карточку было отдельным действием, о котором никто не напомнил.
-      # Теперь хаб выводится из самих статей, а этот шаг ловит расхождение.
-      - name: Regenerate /ai-analyst/ hub
-        run: python3 scripts/render_ai_analyst_hub.py
-      - name: Ensure hub matches generator
-        run: git diff --exit-code ai-analyst/index.html
-      # Каталог собран из источников статей и кейсов, а не из ручных копий.
-      # --check ловит и правку карточки, и изменение исходной страницы.
-      - name: Ensure materials catalog matches sources
-        run: python3 scripts/render_materials.py --check
-      - name: Ensure shared-memory reading list matches sources
-        run: python3 scripts/render_shared_memory_hub.py --check
-      - name: Publication negative checks on temporary copies
-        run: python3 scripts/test_site_structure.py
-      # Избранное и авторские разборы главной выводятся из тех же источников,
-      # что каталог. Текущая практика — из assets/home-practice.json. Карточка,
-      # поправленная руками, или кейс, пропавший с /cases/, — сборка падает.
-      - name: Ensure homepage matches generator
-        run: python3 scripts/render_home.py && git diff --exit-code index.html
-      # Блок «Вся серия» в конце статей выводится из того же источника,
-      # что и хаб. Правка номера, заголовка или подводки без перегенерации
-      # оставила бы блоки в остальных статьях устаревшими — шаг это ловит.
-      - name: Ensure series blocks match generator
-        run: python3 scripts/render_series_block.py && git diff --exit-code workspace/articles
-      # Шапка (меню и шторка) и подвал выводятся из _partials/site-header.html
-      # и _partials/site-footer.html. Правку, сделанную руками в одной
-      # странице, генератор вернёт к шаблону, и diff уронит сборку. Шапка
-      # или подвал вне маркеров — ОСТАНОВ.
-      - name: Ensure site header and footer match templates
-        run: python3 scripts/render_site_header.py && git diff --exit-code -- '*.html'
-
-  verification-file:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # Файл подтверждения владения доменом в Google Search Console.
-      # Google перепроверяет подтверждение периодически, поэтому порча
-      # или удаление файла = молчаливая потеря доступа к данным поиска
-      # через недели. Раньше файл был защищён только косвенно: массовый
-      # проход promote_articles_navbar.py по ROOT.rglob("*.html") его
-      # не трогает лишь потому, что внутри нет блока nav-links.
-      # sha256sum -c валит сборку и при изменении, и при отсутствии файла.
-      - name: Google verification file intact
-        run: |
-          echo "ddcd5ce0ab04a37986ed1edaaa1b7ce1ea764c806a52f85fdc1e21af264578c1  google9b84a06f40ea405c.html" \
-            | sha256sum -c -
-
-  redirect-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # lychee читает <a href> и не читает <meta http-equiv="refresh">:
-      # заглушка, ведущая в 404, и цепочка из двух заглушек для него
-      # выглядят как обычные живые ссылки. Этот скрипт смотрит на url=
-      # внутри meta refresh — то, по чему на самом деле уезжает браузер.
-      - name: Redirect stubs resolve in one hop
-        run: python3 scripts/check_redirects.py
-
-  meta-css-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # Ещё два места, которые lychee не читает: content у <meta> (og:url,
-      # og:image) и url() в CSS. Битая og:image даёт превью без картинки,
-      # битый шрифт — системный вместо своего; ни то ни другое страницу
-      # не роняет, поэтому и не замечается. Цели проверяются как файлы.
-      - name: og:url, og:image and CSS url() resolve to files
-        run: python3 scripts/check_meta_css_refs.py
-
-  goatcounter-check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      # Счётчик приходит из шаблона подвала, но на страницах без него
-      # вписан руками. Живая страница без счётчика не видна в статистике,
-      # заглушка со счётчиком считает визит дважды.
-      - name: GoatCounter — one on every live page, none on stubs
-        run: python3 scripts/check_goatcounter.py
-
-  link-check:
-    runs-on: ubuntu-latest
-    # Первый проход проверяет все ссылки один раз; следующий шаг повторяет
-    # временные внешние ошибки через HTTP/1.1, сохраняя проверку TLS и кодов.
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - name: Link retry negative tests
-        run: python3 scripts/test_retry_link_check.py
-      - name: Link check (HTML)
-        id: lychee
-        uses: lycheeverse/lychee-action@v2
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          # Итог job выставляет следующий шаг по коду выхода и отчёту.
-          fail: false
-          format: json
-          output: ${{ runner.temp }}/site-links.json
-          # Версия закреплена намеренно. Без неё action тянет свою, и числа
-          # прогона меняются без единой правки в репозитории: 0.22 и 0.24.2
-          # на одном коммите дали 2172 и 2853 проверки. Закрепление делает
-          # локальный прогон воспроизводимым — это дороже автообновлений.
-          lycheeVersion: v0.24.2
-          # --remap переводит абсолютные https://davydov.my/… в файлы
-          # checkout'а: canonical и ссылки полным адресом проверяются так же,
-          # как относительные. Раньше домен стоял в exclude целиком, и опечатка
-          # в абсолютной ссылке проходила CI. Путь нужен абсолютный, поэтому
-          # remap здесь, а не в lychee.toml; github.workspace — путь раннера,
-          # не данные из PR.
-          args: >-
-            --config lychee.toml
-            --verbose
-            --cache=false
-            --max-retries 0
-            --remap '^https://davydov\.my/(.*)$ file://${{ github.workspace }}/$1'
-            './**/*.html'
-      - name: Retry transient external link failures and check result
+          fetch-depth: 0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Intentional QA failure proof
+        if: github.event_name == 'workflow_dispatch' && inputs.qa_failure_probe
+        run: |
+          python -c 'import json,os;from pathlib import Path;Path(os.environ["RUNNER_TEMP"],"required.json").write_text(json.dumps({"intentional_qa_failure_probe":True,"source_sha":os.environ["GITHUB_SHA"]}));raise SystemExit("Intentional QA failure: build and deploy must stay skipped")'
+      - name: Install pinned browser dependencies
+        run: python -m pip install -r .github/requirements-ci.txt
+      - name: Cache browser binaries
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-1.59.0
+      - name: Install browser and system dependencies
+        run: python -m playwright install --with-deps chromium
+      - name: Mandatory build, integrity and diff-dependent browser checks
         env:
-          LYCHEE_EXIT_CODE: ${{ steps.lychee.outputs.exit_code }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/retry_link_check.py "$RUNNER_TEMP/site-links.json" "$LYCHEE_EXIT_CODE"
-
-  lighthouse-sample:
-    if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Lighthouse (production sample)
-        uses: treosh/lighthouse-ci-action@v12
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD' }}
+        run: |
+          if ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then BASE=HEAD; fi
+          python scripts/check_site_policy.py --mode release --base-ref "$BASE" --output "$RUNNER_TEMP/required.json"
+      - name: Preserve mandatory QA report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          # /courses/ и /lab/ стали заглушками — мерить на них нечего.
-          urls: |
-            https://davydov.my/
-            https://davydov.my/ai-analyst/
-            https://davydov.my/cases/
-          uploadArtifacts: true
-        continue-on-error: true
+          name: required-qa-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/required.json
+          if-no-files-found: warn
+          retention-days: 30
+  build:
+    needs: required-local
+    permissions:
+      contents: read
+      pages: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Configure existing Pages site
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        id: pages
+        with:
+          enablement: false
+      - name: Record checked public identity and pinned Pages-generated asset
+        run: python scripts/check_delivery.py expected --root . --manifest "$RUNNER_TEMP/expected-build.json"
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
+        with:
+          source: ./
+          destination: ./_site
+          base_path: ${{ steps.pages.outputs.base_path }}
+      - name: Check exact artifact matches required source
+        run: python scripts/check_delivery.py verify --root _site --manifest "$RUNNER_TEMP/expected-build.json"
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: ./_site
+  deploy:
+    needs: [required-local, build]
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Reject stale source before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/${{ github.repository }}/git/ref/heads/main --jq .object.sha)" = "${{ github.sha }}"
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        id: deployment
+      - name: Public availability AFTER successful deployment
+        run: |
+          python scripts/check_delivery.py expected --root . --manifest "$RUNNER_TEMP/expected-live.json"
+          python scripts/check_delivery.py live --manifest "$RUNNER_TEMP/expected-live.json"

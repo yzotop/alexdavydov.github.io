@@ -63,10 +63,10 @@ def excluded(rel: str, patterns: list[str]) -> bool:
 
 def published(root: str) -> list[str]:
     files = subprocess.check_output(
-        ["git", "ls-files", "*.html"], cwd=root, text=True).split()
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z", "--", "*.html"], cwd=root, text=True).split("\0")
     pats = excludes(root)
-    return [f for f in files
-            if not re.search(r"(^|/)[_.]", f) and not excluded(f, pats)]
+    return [f for f in sorted(set(files))
+            if f and os.path.isfile(os.path.join(root,f)) and not re.search(r"(^|/)[_.]", f) and not excluded(f, pats)]
 
 
 def main() -> int:
