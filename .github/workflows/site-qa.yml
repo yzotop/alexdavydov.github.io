@@ -67,10 +67,8 @@ jobs:
         id: pages
         with:
           enablement: false
-      - name: Record checked public identity before Jekyll
-        run: |
-          python -c 'import sys,json;sys.path.insert(0,"scripts");from check_static_build import snapshot;from pathlib import Path;Path("expected-build.json").write_text(json.dumps(snapshot(Path("."))))'
-          mv expected-build.json "$RUNNER_TEMP/expected-build.json"
+      - name: Record checked public identity and pinned Pages-generated asset
+        run: python scripts/check_delivery.py expected --root . --manifest "$RUNNER_TEMP/expected-build.json"
       - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1
         with:
           source: ./
@@ -109,5 +107,5 @@ jobs:
         id: deployment
       - name: Public availability AFTER successful deployment
         run: |
-          python -c 'import sys,json;sys.path.insert(0,"scripts");from check_static_build import snapshot;from pathlib import Path;Path("expected-live.json").write_text(json.dumps(snapshot(Path("."))))'
-          python scripts/check_delivery.py live --manifest expected-live.json
+          python scripts/check_delivery.py expected --root . --manifest "$RUNNER_TEMP/expected-live.json"
+          python scripts/check_delivery.py live --manifest "$RUNNER_TEMP/expected-live.json"

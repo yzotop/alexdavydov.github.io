@@ -62,6 +62,17 @@ class FastReliable(unittest.TestCase):
     def test_partial_transfer_is_not_success(self):
         from site_link_policy import classify
         self.assertEqual(classify([{'code':200,'transport_exit':18}]),'unverified')
+    def test_generated_asset_is_exact_and_cannot_override_checked_source(self):
+        from check_delivery import include_generated,verify,digest
+        path='assets/css/style.css';data=b'body{color:black}';sha=digest(data)
+        expected=include_generated({}, {path:sha})
+        with TemporaryDirectory() as output:
+            built=Path(output);(built/'assets/css').mkdir(parents=True);(built/path).write_bytes(data)
+            verify(built,expected)
+            (built/path).write_bytes(b'changed')
+            with self.assertRaises(ValueError):verify(built,expected)
+        with self.assertRaises(ValueError):include_generated({path:'0'*64},{path:sha})
+        with self.assertRaises(ValueError):include_generated({}, {'../escape.css':sha})
     def test_artifact_drift_and_postdeploy_body_mismatch_fail(self):
         from check_delivery import manifest,verify,live
         from check_release_demos import DemoServer,Quiet
