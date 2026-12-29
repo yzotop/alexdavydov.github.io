@@ -56,7 +56,8 @@ def decide_external(required, archive, observations):
     return [r for r in rows if r['status']=='confirmed_broken'], rows
 
 STATIC=[['scripts/render_davydov_v2.py','--check'],['scripts/render_materials.py','--check'],
-        ['scripts/render_shared_memory_hub.py','--check'],['scripts/test_site_structure.py'],
+        ['scripts/render_shared_memory_hub.py','--check'],['scripts/render_black_tea.py','--check'],
+        ['scripts/test_black_tea.py'],['scripts/test_site_structure.py'],
         ['scripts/check_redirects.py'],['scripts/check_meta_css_refs.py'],
         ['scripts/check_goatcounter.py'],['scripts/check_class_collisions.py']]
 

@@ -62,6 +62,21 @@
 </figure>
 
   </section>
+  <section class="contribution" id="verification-path" aria-labelledby="verification-title">
+    <h2 id="verification-title">From source to a checked answer</h2>
+    <ol class="ep-flow">
+      <li><h3>Fix the source</h3><p>In Trusted Metrics Copilot, dbt aggregates orders in DuckDB. A versioned snapshot fixes the period, values and evidence ID.</p></li>
+      <li><h3>Trace the draft</h3><p>The assistant receives values through a bounded tool. Each claim points back to the snapshot used for the answer.</p></li>
+      <li><h3>Check with code</h3><p>The review compares the claims with that snapshot. A mismatched sales total is refused even when the average order value is correct.</p></li>
+    </ol>
+    <p>To repeat the browser example, open the replay, select <strong>Change sales</strong>, then <strong>Inspect the review</strong>. Restore <strong>Original draft</strong> and compare both verdicts in the downloadable evidence JSON.</p>
+    <p>These are saved synthetic scenarios. Viewing them makes no model calls and starts no server or database. The browser replay demonstrates the two saved verdicts.</p>
+    <h3>Separate service trials · RET-09</h3>
+    <p>Local container trials checked two-user access, request retries, restart and snapshot recovery on a separate service build. Those results do not describe the browser replay or a standalone export. Marker checks do not exclude every leak; same-host recovery does not test host loss.</p>
+    <p>The Queue benchmark below is an earlier recorded CPU run, not RET-09. It does not show production capacity or a speed improvement. A ready-to-distribute service package is not offered here.</p>
+    <a class="text-link" href="/engineering/trusted-metrics/#receipt">Repeat the review →</a>
+    <a class="text-link" href="/engineering/trusted-metrics/#repeat">Steps and evidence limits →</a>
+  </section>
   <section class="contribution" aria-labelledby="contribution-title">
     <h2 id="contribution-title">Experience and contribution</h2>
     <div class="contribution-grid">

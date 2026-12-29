@@ -130,7 +130,7 @@ footer{padding:24px 0 38px}
  .label{font-size:11px;letter-spacing:.8px}
 }
 </style>
-<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/engineering/site.css"><link rel="stylesheet" href="/assets/dv2/site.css"><body class="study dv2-study" data-offline><header class="mast">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/engineering/site.css"><link rel="stylesheet" href="/assets/dv2/site.css"><body class="study dv2-study"><header class="mast">
   <div class="wrap">
     <a href="/" class="identity" aria-label="davydov.my (Russian)"><img src="/favicon.svg" alt="" width="28" height="28">davydov</a>
     <nav aria-label="Main">
@@ -171,6 +171,7 @@ footer{padding:24px 0 38px}
   <details><summary>Inspect the review</summary><pre id="review"></pre></details>
  </article>
 </div>
+<p class="note">The counts and CPU timings below belong to an earlier recorded project revision. They are not RET-09 results or measurements of this browser session.</p>
 <div class="metrics">
  <div><b class="number" id="tests"></b><small>Unit tests passed</small></div>
  <div><b class="number" id="dbt"></b><small>dbt nodes verified</small></div>
@@ -193,12 +194,12 @@ footer{padding:24px 0 38px}
  <div class="label">01 &nbsp; / &nbsp; Architecture</div>
  <div class="row"><h2>Follow a decision</h2>
  <div class="switch"><button data-path="claim" aria-pressed="true">Claim review</button><button data-path="request" aria-pressed="false">Job lifecycle</button></div></div>
- <p>Select a stage to inspect the design choice and its implementation.</p>
+ <p>Select a stage to inspect the design choice. The source link opens the published browser replay; it does not expose the server implementation.</p>
  <div class="flow" id="flow"></div>
- <div class="panel"><div><h3 id="node"></h3><a id="code">Read the code</a></div><p id="description" aria-live="polite"></p></div>
+ <div class="panel"><div><h3 id="node"></h3><a id="code" href="https://github.com/yzotop/alexdavydov.github.io/blob/9348b7f5e2523ca1b5a1d5ee7566c03003d7b77a/engineering/trusted-metrics/index.html">Browser replay source</a></div><p id="description" aria-live="polite"></p></div>
 </section>
 <section id="queue">
- <div class="label">02 &nbsp; / &nbsp; Measured on CPU · Qwen3 1.7B</div>
+ <div class="label">02 &nbsp; / &nbsp; Earlier CPU run · Qwen3 1.7B · Not RET-09</div>
  <h2>One client timed out. Did the job?</h2>
  <p>The HTTP caller stopped waiting after one second. Its job finished successfully in 11.15 seconds. Four retries with the same key found the original job. Two new requests filled the remaining slots. A fourth key received HTTP 429 and succeeded after the queue drained.</p>
  <div class="queue">
@@ -210,6 +211,20 @@ footer{padding:24px 0 38px}
   <div><h3>Why one worker?</h3><p>A serial worker limits CPU contention. The trade-off is visible here. <span id="longest"></span> Reusing an idempotency key avoids extra inference when the connection drops.</p></div>
   <div><h3>What the test leaves open</h3><p>One warm runner and four jobs cannot predict production latency. The refused draft contains a deliberately altered claim. Provider timeout handling is tested separately with a simulated transport failure.</p></div>
  </div>
+</section>
+<section id="repeat">
+ <div class="label">Repeat the browser demo</div><h2>From the source to a checked claim</h2>
+ <ol class="replay-steps">
+  <li><strong>Source → snapshot.</strong> The recorded pipeline aggregates orders in DuckDB through dbt. Its snapshot fixes the week, values and evidence ID.</li>
+  <li><strong>Snapshot → draft.</strong> At <a href="#receipt">the replay</a>, select Original draft, then Change sales. Only the quoted sales total changes; the order count and average order value stay the same.</li>
+  <li><strong>Draft → review.</strong> Open Inspect the review. Compare each claim with the snapshot, then restore Original draft. Download both recorded verdicts under <a href="#evidence">Evidence</a>.</li>
+ </ol>
+ <h3>What you can reproduce here</h3>
+ <p>This browser switches between saved synthetic scenarios. It makes no model calls and does not rebuild dbt or rerun the CPU queue test. The displayed timings belong to the earlier <a href="#queue">CPU queue test</a>, not your browser session or RET-09.</p>
+ <p>The evidence supports these examples of value and provenance checks. It does not establish a correct business definition or production readiness. Server source and a full pipeline reproduction package are not published with this demo.</p>
+ <h3>Separate service trials · RET-09</h3>
+ <p>Local container trials checked two-user access, retries, restart and snapshot recovery on a separate service build. This browser page does not run that service. The earlier CPU timings above and the saved review JSON are separate evidence.</p>
+ <p>The RET-09 results cannot be transferred to a standalone demo export, which needs its own review. Marker checks do not exclude every leak, same-host recovery does not test host loss, and no production capacity or speed improvement is established here.</p>
 </section>
 <section id="evidence">
  <div class="label">03 &nbsp; / &nbsp; Evidence</div><h2>Inspect the evidence</h2>
@@ -423,7 +438,7 @@ footer{padding:24px 0 38px}
 'use strict';
 const el = id => document.getElementById(id);
 const data = JSON.parse(el('data').textContent);
-const base = '';
+const replaySource = 'https://github.com/yzotop/alexdavydov.github.io/blob/9348b7f5e2523ca1b5a1d5ee7566c03003d7b77a/engineering/trusted-metrics/index.html';
 const queue = data.live.queue;
 const put = (id,value) => el(id).textContent = value;
 function link(id,url) {
@@ -517,7 +532,7 @@ function diagram(key) {
       Array.from(flow.children).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
       put('node',title);
       put('description',body);
-      link('code',base+'blob/'+data.revision+'/'+source);
+      link('code',replaySource);
     };
     flow.append(button);
   });

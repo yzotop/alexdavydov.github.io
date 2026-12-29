@@ -41,6 +41,7 @@ def check(browser,origin,width):
     page.go_back();expect(page.locator('#sas02-average')).to_have_value('341,94')
     page.locator('#sas02-average').fill('342,28');expect(link).to_be_hidden()
     page.goto(origin+'/cases/black-tea/');page.locator('article details').evaluate_all('(all)=>all.forEach(d=>d.open=true)')
+    assert page.locator('article a[href^="http"],article a[href^="//"],article [onclick],article button:empty').count()==0
     assert page.evaluate('document.documentElement.scrollWidth <= document.documentElement.clientWidth')
     # Exact dynamic hashes are validated against dataset IDs, not ignored by prefix.
     with page.expect_response(lambda r:'/ai-first/workshop/projects/ab-atlas/cases.json' in r.url,timeout=30000) as loaded:
